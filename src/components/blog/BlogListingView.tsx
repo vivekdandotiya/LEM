@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { blogPosts, blogCategories, BlogCategory } from '@/data/posts';
 import { ArrowUpRight, ArrowRight, Sparkles } from 'lucide-react';
+import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 
 const blogCovers: Record<string, string> = {
   'modern-organic-search-architecture': '/images/pages/P13-blog-seo-16x10.webp',
@@ -65,13 +66,16 @@ export function BlogListingView() {
   const featuredPost = blogPosts[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 select-none">
-      {/* 1. Featured Article Hero */}
-      <section className="mb-20">
-        <Link
-          href={`/blog/${featuredPost.slug}`}
-          className="group block rounded-[24px] overflow-hidden border border-white/[0.09] bg-[#171717] shadow-[0_20px_60px_rgba(0,0,0,0.40)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C8FF32]/40"
-        >
+    <section className="relative bg-[#FFFFFF] text-[#0B0B0B] border-b border-black/[0.08] overflow-hidden select-none">
+      <WhiteDotPattern />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 sm:py-20">
+        {/* 1. Featured Article Hero */}
+        <div className="mb-16">
+          <Link
+            href={`/blog/${featuredPost.slug}`}
+            className="group block rounded-[24px] overflow-hidden border border-black/15 bg-[#141414] shadow-[0_20px_50px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C8FF32]/60"
+          >
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-7 relative aspect-[16/10] min-h-[320px] sm:min-h-[420px] overflow-hidden bg-[#0B0B0B]">
               <Image
@@ -122,11 +126,11 @@ export function BlogListingView() {
             </div>
           </div>
         </Link>
-      </section>
+        </div>
 
       {/* 2. Category Filter Buttons */}
-      <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-white/[0.09]">
-        <span className="text-xs font-grotesk tracking-widest uppercase text-[#777777] mr-2 font-semibold">
+      <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-black/10">
+        <span className="text-xs font-grotesk tracking-widest uppercase text-[#52525B] mr-2 font-bold">
           Topic Filter:
         </span>
         {blogCategories.map((category) => {
@@ -138,10 +142,10 @@ export function BlogListingView() {
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleCategoryChange(category)}
-              className={`px-4 py-2 rounded-full text-xs font-sans font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32] ${
+              className={`px-4 py-2 rounded-full text-xs font-sans font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32] border ${
                 isSelected
-                  ? 'bg-[#C8FF32] text-[#050505] font-semibold'
-                  : 'bg-[#171717] text-[#A1A1A1] hover:text-white border border-white/[0.09]'
+                  ? 'bg-[#0B0B0B] text-[#C8FF32] border-[#0B0B0B]'
+                  : 'bg-[#F4F4F5] text-[#52525B] hover:text-[#0B0B0B] border-black/10'
               }`}
             >
               {category}
@@ -214,6 +218,7 @@ export function BlogListingView() {
           })}
         </AnimatePresence>
       </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }

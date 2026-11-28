@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ServiceItem } from '@/data/services';
 import { HeroTextAnimation, HeroAnimationVariant } from '@/components/shared/HeroTextAnimation';
-import { StepPhotoSection, StepTransitionStyle, StepItem } from '@/components/shared/StepPhotoSection';
 import { ServiceApproachSection } from '@/components/services/ServiceApproachSection';
 import { WorkCard } from '@/components/shared/WorkCard';
 import { Lightbox, LightboxItem } from '@/components/shared/Lightbox';
@@ -19,9 +18,20 @@ interface ServicePageTemplateProps {
   service: ServiceItem;
 }
 
+interface StepPreviewItem {
+  number: string;
+  name: string;
+  description: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  deliverable: string;
+}
+
 interface ServiceConfig {
   animationVariant: HeroAnimationVariant;
-  stepTransitionStyle: StepTransitionStyle;
+  stepTransitionStyle: string;
   heroHeadline: string;
   heroItalicWord?: string;
   heroTagline: string;
@@ -29,7 +39,7 @@ interface ServiceConfig {
   heroImageAlt: string;
   statementHeading: string;
   statementText: string;
-  steps: StepItem[];
+  steps: StepPreviewItem[];
   relatedWorks: LightboxItem[];
 }
 
@@ -898,13 +908,6 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
           </div>
         </div>
       </section>
-
-      {/* 3. Unique Step Photo Roadmap */}
-      <StepPhotoSection
-        style={config.stepTransitionStyle}
-        serviceTitle={service.title}
-        steps={config.steps}
-      />
 
       {/* 4. Signature Radial Methodology Diagram */}
       <ServiceApproachSection slug={service.slug} />

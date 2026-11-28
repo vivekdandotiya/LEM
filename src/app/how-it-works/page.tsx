@@ -1,128 +1,154 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  Search,
-  Target,
-  Zap,
-  Share2,
-  Video,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
-  Layers,
-  Phone,
-} from 'lucide-react';
-import { ServiceExecutionTree } from '@/components/how-it-works/ServiceExecutionTree';
-import { AgencyPhaseTimeline } from '@/components/how-it-works/AgencyPhaseTimeline';
-import { AgencyComparisonTable } from '@/components/how-it-works/AgencyComparisonTable';
+import { ArrowRight } from 'lucide-react';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
+import { CaseStudiesShowcase } from '@/components/how-it-works/CaseStudiesShowcase';
+import { Testimonials } from '@/components/shared/Testimonials';
 
 export const metadata: Metadata = {
-  title: 'How It Works — Digital Marketing Execution Architecture | Lead Edge Marketers',
+  title: 'Case Studies & Client Results — LeadEdge Marketing Agency',
   description:
-    'Explore our multi-service execution architecture across Organic Search (SEO), Performance Ads (Meta & Google), Next.js Web Development, Social Media, and Commercial Cinema Video.',
+    'Explore real digital marketing results: +342% local search calls, 4.8x paid ad ROAS, and 0.4s Next.js websites built to convert.',
   alternates: {
     canonical: '/how-it-works',
   },
 };
 
-export default function HowItWorksPage() {
+const SIMPLE_STEPS = [
+  {
+    step: '01',
+    time: '48 Hours',
+    title: 'Free Growth Audit',
+    desc: 'We review your website, ads, and search rankings and show you exact revenue leaks — zero cost.',
+  },
+  {
+    step: '02',
+    time: '14 Days',
+    title: 'Custom Build & Launch',
+    desc: 'Our specialists launch your tailored SEO, paid funnels, creative assets, and fast landing pages.',
+  },
+  {
+    step: '03',
+    time: 'Month-to-Month',
+    title: 'Compound & Scale',
+    desc: 'Clear weekly results backed by live revenue attribution. Stay for ROI, with zero lock-in contracts.',
+  },
+];
+
+export default function CaseStudiesPage() {
   return (
-    <main className="bg-[#0B0B0B] text-white select-none">
-      {/* 1. HERO HEADER */}
-      <section className="pt-32 sm:pt-40 pb-16 sm:pb-24 bg-[#050505] border-b border-white/[0.09] relative overflow-hidden">
+    <main className="bg-[#0B0B0B] text-white select-none overflow-hidden">
+      {/* 1. HERO WITH OBSIDIAN METALLIC ENVIRONMENT */}
+      <section className="pt-32 sm:pt-40 pb-16 sm:pb-24 bg-[#0B0B0B] border-b border-white/[0.09] relative overflow-hidden">
+        <MetallicEnvironment />
+
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141414]/85 backdrop-blur-md border border-[#C8FF32]/30 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
             <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
-              The Agency Execution Framework
+              PROVEN CLIENT RESULTS
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.02] mb-6">
-            How we work. <span className="text-[#C8FF32]">Service by service.</span>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.03] mb-6">
+            Real brands. <span className="text-[#C8FF32]">Measurable growth.</span>
           </h1>
 
-          <p className="font-sans text-lg sm:text-xl text-[#A1A1A1] leading-relaxed max-w-3xl mx-auto mb-10">
-            From search engine dominance and high-intent Meta ad funnels to sub-second Next.js web applications and cinematic video creative — see how all 5 disciplines interconnect into a single growth engine.
+          <p className="font-sans text-base sm:text-xl text-[#A1A1A1] leading-relaxed max-w-2xl mx-auto mb-10">
+            See how ambitious businesses turn flat search visibility and ad spend into compounding, trackable revenue.
           </p>
 
-          {/* Quick Pillar Highlights */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 max-w-4xl mx-auto mb-10 text-xs font-grotesk font-semibold">
-            {['Organic SEO', 'Paid Social & PPC', 'Next.js Code', 'Social Media', 'Cinema Video'].map((pill, idx) => (
-              <div
-                key={pill}
-                className={`p-3 rounded-xl bg-[#171717] border border-white/[0.09] flex items-center justify-center text-[#E5E5E5] ${
-                  idx === 4 ? 'col-span-2 sm:col-span-1' : ''
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32] mr-2" />
-                <span>{pill}</span>
-              </div>
-            ))}
+          {/* 3 Clean Proof Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10">
+            <div className="p-5 rounded-2xl bg-[#141414]/85 backdrop-blur-md border border-white/[0.09]">
+              <div className="font-display font-extrabold text-3xl text-[#C8FF32]">4.9x</div>
+              <div className="text-xs font-sans text-[#A1A1A1] mt-1">Average Blended ROAS</div>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#141414]/85 backdrop-blur-md border border-white/[0.09]">
+              <div className="font-display font-extrabold text-3xl text-white">+184%</div>
+              <div className="text-xs font-sans text-[#A1A1A1] mt-1">Organic Pipeline Uplift</div>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#141414]/85 backdrop-blur-md border border-white/[0.09]">
+              <div className="font-display font-extrabold text-3xl text-[#C8FF32]">14 Days</div>
+              <div className="text-xs font-sans text-[#A1A1A1] mt-1">Audit to Live Launch</div>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="#execution-tree"
-              className="btn-secondary text-sm flex items-center gap-2"
-            >
-              <span>Explore Execution Tree</span>
-              <span className="text-[#C8FF32]">↓</span>
+            <a href="#case-studies" className="btn-secondary text-sm">
+              Browse Case Studies ↓
             </a>
-            <Link
-              href="/contact"
-              className="btn-primary text-sm"
-            >
-              Get a Free Blueprint
+            <Link href="/contact" className="btn-primary text-sm inline-flex items-center gap-2">
+              <span>Get Your Free Blueprint</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      <div id="execution-tree">
-        <ServiceExecutionTree />
-      </div>
+      {/* 2. STREAMLINED CASE STUDIES GRID (WHITE MICRO-DOT CANVAS) */}
+      <CaseStudiesShowcase />
 
-      <AgencyPhaseTimeline />
+      {/* 3. SIMPLE 3-STEP CLIENT PROMISE (OBSIDIAN) */}
+      <section className="py-20 sm:py-24 bg-[#0B0B0B] border-b border-white/[0.09]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-grotesk font-bold uppercase tracking-[0.2em] text-[#C8FF32] block mb-2">
+              HOW IT WORKS
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
+              Three steps to predictable growth.
+            </h2>
+          </div>
 
-      <AgencyComparisonTable />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SIMPLE_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="p-7 rounded-[20px] bg-[#141414] border border-white/[0.09] hover:border-[#C8FF32]/40 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#C8FF32] text-[#050505] text-xs font-grotesk font-bold">
+                      STEP {item.step}
+                    </span>
+                    <span className="text-xs font-mono text-[#777777]">{item.time}</span>
+                  </div>
+                  <h3 className="text-xl font-display font-bold text-white mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm font-sans text-[#A1A1A1] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <section className="py-20 sm:py-28 bg-[#050505] border-t border-white/[0.09] text-white select-none relative overflow-hidden">
+      {/* 4. CLIENT REVIEWS */}
+      <Testimonials theme="white-dotted" />
+
+      {/* 5. BOTTOM CTA WITH OBSIDIAN METALLIC ENVIRONMENT */}
+      <section className="py-20 sm:py-28 bg-[#0B0B0B] text-white select-none relative overflow-hidden">
+        <MetallicEnvironment />
+
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-[#C8FF32] text-xs font-grotesk font-semibold uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
-            <span>Zero Obligation · Direct Strategy Review</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
-            Ready to inspect your custom <span className="text-[#C8FF32]">growth blueprint?</span>
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+            Want to be our next <span className="text-[#C8FF32]">case study?</span>
           </h2>
-
-          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
-            Send your current website address or business name. We audit your search rankings, ad funnels, and conversion bottlenecks.
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] max-w-xl mx-auto mb-8 leading-relaxed">
+            Send your website URL. We prepare a tailored growth plan and walk through your numbers in 15 minutes.
           </p>
-
-          <div className="max-w-md mx-auto mb-6">
-            <Link
-              href="/contact"
-              className="btn-primary w-full inline-flex items-center justify-center gap-2 text-base"
-            >
-              <span>Get Your Free Strategy Blueprint</span>
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-          </div>
-
-          <p className="text-xs font-sans text-[#777777] flex items-center justify-center gap-2">
-            <span>Direct partner review · Confidential briefs transmitted to</span>
-            <a
-              href="mailto:hello@leadedge.agency"
-              className="text-[#C8FF32] hover:underline font-semibold inline-flex items-center gap-1"
-            >
-              <span>hello@leadedge.agency</span>
-            </a>
-          </p>
+          <Link
+            href="/contact"
+            className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold"
+          >
+            <span>Get Your Free Growth Plan</span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
         </div>
       </section>
     </main>

@@ -6,6 +6,7 @@ import { MarketingHeroSimulator } from '@/components/marketing/MarketingHeroSimu
 import { MarketingRoasCalculator } from '@/components/marketing/MarketingRoasCalculator';
 import { MarketingChannelPillars } from '@/components/marketing/MarketingChannelPillars';
 import { MarketingFaqSection } from '@/components/marketing/MarketingFaqSection';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
 
 export const metadata: Metadata = {
   title: 'Small Business Marketing — Google Ads, Meta Paid Social & Local SEO | Lead Edge Marketers',
@@ -32,7 +33,8 @@ export default function MarketingPage() {
       <MarketingFaqSection />
 
       {/* 5. Bottom Strategy Consultation Blueprint Banner */}
-      <section className="py-20 sm:py-28 bg-[#050505] border-t border-white/[0.09] text-white select-none relative overflow-hidden">
+      <section className="py-20 sm:py-28 bg-[#0B0B0B] border-t border-white/[0.09] text-white select-none relative overflow-hidden">
+        <MetallicEnvironment />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-[#C8FF32] text-xs font-grotesk font-semibold uppercase mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />

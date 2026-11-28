@@ -4,19 +4,22 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TESTIMONIALS, TestimonialItem } from '@/data/testimonials';
+import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 
 export type { TestimonialItem };
 
 export interface TestimonialsProps {
   items?: TestimonialItem[];
-  theme?: 'light' | 'dark';
+  theme?: 'light' | 'white-dotted' | 'dark';
   className?: string;
 }
 
 export function Testimonials({
   items = TESTIMONIALS,
+  theme = 'dark',
   className = '',
 }: TestimonialsProps) {
+  const isWhite = theme === 'white-dotted' || theme === 'light';
   const displayItems = [...items, ...items];
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -36,9 +39,14 @@ export function Testimonials({
     <section
       id="testimonials-section"
       data-testid="testimonials"
-      data-surface="dark"
-      className={`py-24 sm:py-32 select-none relative overflow-hidden bg-[#050505] text-white border-t border-white/[0.09] ${className}`}
+      data-surface={isWhite ? 'light' : 'dark'}
+      className={`py-24 sm:py-32 select-none relative overflow-hidden border-y ${
+        isWhite
+          ? 'bg-[#FFFFFF] text-[#0B0B0B] border-black/[0.08]'
+          : 'bg-[#050505] text-white border-white/[0.09]'
+      } ${className}`}
     >
+      {isWhite && <WhiteDotPattern />}
       <div id="testimonials" className="absolute -top-24 left-0 pointer-events-none" aria-hidden="true" />
 
       <style>{`
@@ -62,17 +70,43 @@ export function Testimonials({
         }
       `}</style>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mb-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-white/[0.09]">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mb-10">
+        <div
+          className={`flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b ${
+            isWhite ? 'border-black/10' : 'border-white/[0.09]'
+          }`}
+        >
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <span className="w-1.5 h-1.5 bg-[#C8FF32]" aria-hidden="true" />
-              <span className="text-[11px] font-grotesk tracking-[0.22em] uppercase font-semibold text-[#A1A1A1]">
+              <span
+                className={
+                  isWhite
+                    ? 'w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]'
+                    : 'w-1.5 h-1.5 bg-[#C8FF32]'
+                }
+                aria-hidden="true"
+              />
+              <span
+                className={`text-[11px] font-grotesk tracking-[0.22em] uppercase font-bold ${
+                  isWhite ? 'text-[#52525B]' : 'text-[#A1A1A1]'
+                }`}
+              >
                 CLIENT PERSPECTIVE
               </span>
             </div>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-white text-[clamp(2.25rem,4vw,3.5rem)]">
-              Verified partnership <span className="text-[#C8FF32]">results.</span>
+            <h2
+              className={`font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-[clamp(2.25rem,4vw,3.5rem)] ${
+                isWhite ? 'text-[#0B0B0B]' : 'text-white'
+              }`}
+            >
+              Verified partnership{' '}
+              {isWhite ? (
+                <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
+                  results.
+                </span>
+              ) : (
+                <span className="text-[#C8FF32]">results.</span>
+              )}
             </h2>
           </div>
 
@@ -80,7 +114,11 @@ export function Testimonials({
             <button
               type="button"
               onClick={scrollLeft}
-              className="p-3 rounded-full border border-white/[0.09] bg-[#171717] text-[#A1A1A1] hover:text-[#C8FF32] hover:border-[#C8FF32]/50 transition-all active:scale-95"
+              className={`p-3 rounded-full border transition-all active:scale-95 ${
+                isWhite
+                  ? 'border-black/15 bg-[#141414] text-white hover:text-[#C8FF32] hover:border-[#C8FF32]'
+                  : 'border-white/[0.09] bg-[#171717] text-[#A1A1A1] hover:text-[#C8FF32] hover:border-[#C8FF32]/50'
+              }`}
               aria-label="Previous reviews"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -88,7 +126,11 @@ export function Testimonials({
             <button
               type="button"
               onClick={scrollRight}
-              className="p-3 rounded-full border border-white/[0.09] bg-[#171717] text-[#A1A1A1] hover:text-[#C8FF32] hover:border-[#C8FF32]/50 transition-all active:scale-95"
+              className={`p-3 rounded-full border transition-all active:scale-95 ${
+                isWhite
+                  ? 'border-black/15 bg-[#141414] text-white hover:text-[#C8FF32] hover:border-[#C8FF32]'
+                  : 'border-white/[0.09] bg-[#171717] text-[#A1A1A1] hover:text-[#C8FF32] hover:border-[#C8FF32]/50'
+              }`}
               aria-label="Next reviews"
             >
               <ChevronRight className="w-4 h-4" />
@@ -98,7 +140,7 @@ export function Testimonials({
       </div>
 
       {/* Marquee Track */}
-      <div ref={containerRef} className="w-full overflow-hidden py-3">
+      <div ref={containerRef} className="relative z-10 w-full overflow-hidden py-3">
         <div className="reviews-slider-track px-4 sm:px-8">
           {displayItems.map((item, idx) => (
             <div

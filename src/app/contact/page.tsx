@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { LeadEdgeLogo } from '@/components/brand/LeadEdgeLogo';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
 import {
   Mail,
   MapPin,
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="pt-28 sm:pt-36 pb-24 sm:pb-32 bg-[#0B0B0B] text-white min-h-screen select-none border-b border-white/[0.09] relative overflow-hidden">
+      <MetallicEnvironment />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
         {/* HEADER ROW */}
         <div className="max-w-3xl mb-12 sm:mb-16">

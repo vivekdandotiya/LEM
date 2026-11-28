@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { blogPosts, getPostBySlug } from '@/data/posts';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
 import { ArrowLeft, Clock, User, Calendar, ArrowUpRight, Sparkles, ArrowRight } from 'lucide-react';
 
 interface BlogPostPageProps {
@@ -71,8 +72,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     .slice(0, 2);
 
   return (
-    <main className="pt-28 sm:pt-36 pb-24 sm:pb-32 bg-[#0B0B0B] text-white select-none min-h-screen">
-      <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <main className="relative overflow-hidden pt-28 sm:pt-36 pb-24 sm:pb-32 bg-[#0B0B0B] text-white select-none min-h-screen">
+      <MetallicEnvironment />
+      <article className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 text-xs font-grotesk tracking-wider uppercase text-[#A1A1A1] hover:text-[#C8FF32] mb-8 transition-colors group"

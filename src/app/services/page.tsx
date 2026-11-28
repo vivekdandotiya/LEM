@@ -5,6 +5,7 @@ import { CylinderGallery } from '@/components/shared/CylinderGallery';
 import { CircleServiceRow } from '@/components/shared/CircleServiceRow';
 import { ServiceApproachSection } from '@/components/services/ServiceApproachSection';
 import { Testimonials } from '@/components/shared/Testimonials';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -131,8 +132,9 @@ export default function ServicesPage() {
   return (
     <main className="overflow-hidden bg-[#0B0B0B] text-white select-none">
       {/* 1. Split Hero with 3D Cylinder Gallery */}
-      <section className="pt-28 sm:pt-36 pb-20 sm:pb-28 border-b border-white/[0.09] bg-[#050505]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section className="relative pt-28 sm:pt-36 pb-20 sm:pb-28 border-b border-white/[0.09] bg-[#0B0B0B] overflow-hidden">
+        <MetallicEnvironment />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left: 3D Rotating Cylinder Gallery (6 cols) */}
             <div className="lg:col-span-6 flex justify-center">
@@ -195,14 +197,15 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. Testimonials (Client Reviews Slider) */}
-      <Testimonials theme="dark" />
+      <Testimonials theme="white-dotted" />
 
       {/* 3b. Signature Radial Methodology Hub */}
       <ServiceApproachSection slug="seo" />
 
       {/* 4. Final CTA Banner */}
-      <section className="py-20 sm:py-28 bg-[#050505] border-t border-white/[0.09] text-center">
-        <div className="max-w-4xl mx-auto px-4">
+      <section className="relative py-20 sm:py-28 bg-[#0B0B0B] border-t border-white/[0.09] text-center overflow-hidden">
+        <MetallicEnvironment />
+        <div className="relative z-10 max-w-4xl mx-auto px-4">
           <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] font-semibold block mb-3">
             START YOUR CAMPAIGN
           </span>
