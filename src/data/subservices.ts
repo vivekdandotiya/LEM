@@ -5,6 +5,15 @@ export interface SubServiceGuidePhase {
   deliverables: string[];
 }
 
+export interface SubServiceBeforeAfter {
+  beforeImage: string;
+  afterImage: string;
+  beforeHeadline: string;
+  beforePoints: string[];
+  afterHeadline: string;
+  afterPoints: string[];
+}
+
 export interface SubService {
   slug: string;
   serviceCategory: string; // 'seo' | 'ppc' | 'web-development' | 'social-media' | 'email-marketing'
@@ -21,6 +30,7 @@ export interface SubService {
     poster: string;
   };
   heroImage: string;
+  beforeAfter?: SubServiceBeforeAfter;
   statPill: {
     label: string;
     value: string;
@@ -1367,63 +1377,249 @@ export const SUBSERVICES: SubService[] = [
   },
 ];
 
-// Helper to look up subservice by slug with backward compatibility aliases
+export const SUBSERVICE_BEFORE_AFTER: Record<string, SubServiceBeforeAfter> = {
+  'on-page-seo': {
+    beforeImage: '/images/services/seo/seo-audit.webp',
+    afterImage: '/images/subservices/seo/on-page-seo-after.jpg',
+    beforeHeadline: 'Page 4+ · Buried Copy',
+    beforePoints: ['0.7% Click CTR', '110 visits / mo'],
+    afterHeadline: 'Top 3 Search Dominance',
+    afterPoints: ['+184% Organic Lift', '4.9% Search CTR'],
+  },
+  'off-page-seo': {
+    beforeImage: '/images/services/seo/seo-network.webp',
+    afterImage: '/images/subservices/seo/off-page-seo-after.jpg',
+    beforeHeadline: 'DR 18 · Zero Press Trust',
+    beforePoints: ['Spammy Backlinks', '0PR Mentions'],
+    afterHeadline: 'Editorial Authority Hub',
+    afterPoints: ['DR 62 Verified', '+240% Ref Traffic'],
+  },
+  'local-seo': {
+    beforeImage: '/videos/catalog/seo/video-03-poster.webp',
+    afterImage: '/images/subservices/seo/local-seo-after.jpg',
+    beforeHeadline: 'Map Rank #14 · Invisible',
+    beforePoints: ['4 Calls / mo', '3.2★ Stagnant'],
+    afterHeadline: '#1 Google Map Pack',
+    afterPoints: ['86 Calls / mo', '4.9★ · 184 Reviews'],
+  },
+  'technical-seo': {
+    beforeImage: '/images/pages/P02-services-seo-audit-4x5.webp',
+    afterImage: '/images/services/seo/seo-authority.webp',
+    beforeHeadline: '4.6s Load · Crawl Bloat',
+    beforePoints: ['38% Index Errors', 'No Schema'],
+    afterHeadline: '0.4s Clean Crawl Architecture',
+    afterPoints: ['100% Core Vitals', 'Full AI GEO Ready'],
+  },
+  'campaign-strategy-funnel-alignment': {
+    beforeImage: '/images/services/meta-ads/meta-testing.webp',
+    afterImage: '/images/subservices/ppc/campaign-strategy-after.jpg',
+    beforeHeadline: 'Leaky Cold Ad Traffic',
+    beforePoints: ['0.9x Blended ROAS', '$142 Cost/Lead'],
+    afterHeadline: 'Precision Paid Pipeline',
+    afterPoints: ['4.9x Blended ROAS', '$34 Cost/Lead'],
+  },
+  'scroll-stopping-ad-creative-copy': {
+    beforeImage: '/videos/catalog/ppc/video-02-poster.webp',
+    afterImage: '/images/services/meta-ads/meta-creative.webp',
+    beforeHeadline: 'High Ad Fatigue · 0.5% CTR',
+    beforePoints: ['Static Stock Pics', 'Skippable Hooks'],
+    afterHeadline: 'Cinema Hook Diversity',
+    afterPoints: ['3.4% Thumb-Stop', '-46% CPA Drop'],
+  },
+  'tracking-pixel-conversions-api': {
+    beforeImage: '/videos/catalog/ppc/video-07-poster.webp',
+    afterImage: '/images/services/meta-ads/meta-capi.webp',
+    beforeHeadline: '45% Dark Signal Loss',
+    beforePoints: ['Broken Pixel Events', 'Blind Ad Spend'],
+    afterHeadline: '100% Server-Side CAPI',
+    afterPoints: ['9.4/10 Match Score', 'Verified Revenue'],
+  },
+  'budget-control-optimization-scaling': {
+    beforeImage: '/videos/catalog/ppc/video-09-poster.webp',
+    afterImage: '/images/services/meta-ads/meta-scaling.webp',
+    beforeHeadline: 'Burned Budget · Uncapped Bids',
+    beforePoints: ['Wasted Broad Terms', 'Flat Margin'],
+    afterHeadline: 'Disciplined Profit Scale',
+    afterPoints: ['3.2x Scaled Spend', '+210% Net Margin'],
+  },
+  'account-profile-management': {
+    beforeImage: '/videos/catalog/social-media/video-01-poster.webp',
+    afterImage: '/images/subservices/social/account-profile-after.jpg',
+    beforeHeadline: 'Dormant Off-Brand Bio',
+    beforePoints: ['Dead Link Tree', 'Inconsistent Grid'],
+    afterHeadline: 'Cohesive Flagship Profile',
+    afterPoints: ['+190% Profile Visits', 'Editorial Visuals'],
+  },
+  'content-planning-platform-adaptation': {
+    beforeImage: '/images/pages/P06-services-social-calendar-4x5.webp',
+    afterImage: '/images/subservices/social/content-planning-after.jpg',
+    beforeHeadline: 'Last-Minute Random Posts',
+    beforePoints: ['3-Week Silence Gaps', '240 Avg Views'],
+    afterHeadline: 'Omnichannel Story Studio',
+    afterPoints: ['16+ Monthly Reels', '+420% Org Reach'],
+  },
+  'community-engagement-inbox-care': {
+    beforeImage: '/videos/catalog/social-media/video-05-poster.webp',
+    afterImage: '/images/subservices/social/community-engagement-after.jpg',
+    beforeHeadline: '48hr+ Ignored DMs',
+    beforePoints: ['Lost Hot Inquiries', 'Unanswered Comments'],
+    afterHeadline: 'White-Glove DM Concierge',
+    afterPoints: ['<15m Avg Reply', '3.4x DM Bookings'],
+  },
+  'performance-tracking-monthly-adjustments': {
+    beforeImage: '/videos/catalog/social-media/video-08-poster.webp',
+    afterImage: '/images/subservices/social/performance-tracking-after.jpg',
+    beforeHeadline: 'Guesswork Vanity Likes',
+    beforePoints: ['Zero Pipeline Data', 'No Sprint Audits'],
+    afterHeadline: 'Revenue-Linked Intelligence',
+    afterPoints: ['Weekly Hook Pivots', '+165% Lead Share'],
+  },
+  'targeted-email-campaigns': {
+    beforeImage: '/videos/catalog/ppc/video-11-poster.webp',
+    afterImage: '/images/subservices/email/targeted-campaigns-after.jpg',
+    beforeHeadline: 'Generic Batch Blasts',
+    beforePoints: ['9% Open Rate', '0.3% Click Share'],
+    afterHeadline: 'Editorial VIP Broadcasts',
+    afterPoints: ['44% Open Rate', '32% Owned Revenue'],
+  },
+  'automated-email-flows': {
+    beforeImage: '/videos/catalog/web-development/video-04-poster.webp',
+    afterImage: '/images/subservices/email/automated-flows-after.jpg',
+    beforeHeadline: 'Manual Follow-Up Gaps',
+    beforePoints: ['0 Cart Recovery', '78% Churn Rate'],
+    afterHeadline: '24/7 Retention Engine',
+    afterPoints: ['$18k+/mo Autopilot', '24% Cart Save'],
+  },
+  'template-design-conversion-testing': {
+    beforeImage: '/videos/catalog/social-media/video-10-poster.webp',
+    afterImage: '/images/pages/P15-blog-email-16x10.webp',
+    beforeHeadline: 'Broken Mobile Layouts',
+    beforePoints: ['Clipped Dark Mode', 'Weak Text CTAs'],
+    afterHeadline: 'Flagship Dark-Mode Kits',
+    afterPoints: ['+2.8x Click CTR', 'Clean A/B Winners'],
+  },
+  'platform-setup-migration-list-growth': {
+    beforeImage: '/videos/catalog/web-development/video-07-poster.webp',
+    afterImage: '/images/blog/cover-email.webp',
+    beforeHeadline: 'Spam Folder Placement',
+    beforePoints: ['Missing DMARC/DKIM', 'Stalled List'],
+    afterHeadline: '99.4% Primary Inbox Delivery',
+    afterPoints: ['Verified Sender DNS', '+310% List Signups'],
+  },
+  'nextjs-react-applications': {
+    beforeImage: '/images/services/web-development/web-design.webp',
+    afterImage: '/images/subservices/web/nextjs-apps-after.jpg',
+    beforeHeadline: 'Bloated Plugin Site',
+    beforePoints: ['4.9s Mobile Lag', 'Security Patches'],
+    afterHeadline: 'Edge Next.js 15 Flagship',
+    afterPoints: ['0.4s Page Load', '100 Lighthouse'],
+  },
+  'conversion-rate-optimization': {
+    beforeImage: '/images/blog/cover-cro.webp',
+    afterImage: '/images/pages/P08-services-web-devices-16x9.webp',
+    beforeHeadline: 'Confusing High-Bounce UI',
+    beforePoints: ['0.8% Site Conv Rate', '72% Form Dropoff'],
+    afterHeadline: 'Frictionless Buyer Runway',
+    afterPoints: ['+145% Conv Uplift', '3.9% Lead Rate'],
+  },
+  'speed-sub-second-edge-infrastructure': {
+    beforeImage: '/videos/catalog/web-development/video-09-poster.webp',
+    afterImage: '/images/services/web-development/web-vitals.webp',
+    beforeHeadline: 'Single-Server Bottleneck',
+    beforePoints: ['3.8s TTFB Spike', 'Timeout Risk'],
+    afterHeadline: 'Global Edge CDN Mesh',
+    afterPoints: ['38ms Global TTFB', '99.99% Uptime'],
+  },
+  'custom-lead-booking-funnels': {
+    beforeImage: '/videos/catalog/web-development/video-12-poster.webp',
+    afterImage: '/images/services/web-development/web-responsive.webp',
+    beforeHeadline: 'Static Slow Contact Forms',
+    beforePoints: ['No Calendar Sync', 'Lost Hot Leads'],
+    afterHeadline: 'Instant Qualified Calendar',
+    afterPoints: ['2.9x Booked Calls', 'Live CRM Webhooks'],
+  },
+};
+
+function hydrateSubService(item: SubService): SubService {
+  const ba = SUBSERVICE_BEFORE_AFTER[item.slug];
+  if (!ba) return item;
+  return {
+    ...item,
+    heroImage: ba.afterImage,
+    beforeAfter: ba,
+  };
+}
+
+// Helper to look up subservice by slug with full megamenu + backward compatibility aliases
 export function getSubServiceBySlug(slug: string): SubService | undefined {
-  // Direct match
   const direct = SUBSERVICES.find((s) => s.slug === slug);
-  if (direct) return direct;
+  if (direct) return hydrateSubService(direct);
 
-  // Legacy SEO aliases
-  if (slug === 'keyword-taxonomy-mapping' || slug === 'high-intent-non-brand-capture' || slug === 'editorial-authority-pillars') {
-    return SUBSERVICES.find((s) => s.slug === 'on-page-seo');
-  }
-  if (slug === 'competitive-gap-analysis' || slug === 'programmatic-seo-engines') {
-    return SUBSERVICES.find((s) => s.slug === 'off-page-seo');
-  }
-  if (slug === 'local-3-pack-dominance' || slug === 'google-business-profile-optimization' || slug === 'multi-location-citation-sync') {
-    return SUBSERVICES.find((s) => s.slug === 'local-seo');
-  }
-  if (slug === 'technical-seo-audits' || slug === 'javascript-edge-rendering' || slug === 'schema-architecture-json-ld' || slug === 'core-web-vitals-speed' || slug === 'generative-engine-optimization-geo' || slug === 'structured-llmstxt-deployment') {
-    return SUBSERVICES.find((s) => s.slug === 'technical-seo');
-  }
+  const ALIAS_MAP: Record<string, string> = {
+    // SEO aliases
+    'keyword-taxonomy-mapping': 'on-page-seo',
+    'high-intent-non-brand-capture': 'on-page-seo',
+    'editorial-authority-pillars': 'on-page-seo',
+    'competitive-gap-analysis': 'off-page-seo',
+    'programmatic-seo-engines': 'off-page-seo',
+    'local-3-pack-dominance': 'local-seo',
+    'google-business-profile-optimization': 'local-seo',
+    'multi-location-citation-sync': 'local-seo',
+    'technical-seo-audits': 'technical-seo',
+    'javascript-edge-rendering': 'technical-seo',
+    'schema-architecture-json-ld': 'technical-seo',
+    'core-web-vitals-speed': 'technical-seo',
+    'generative-engine-optimization-geo': 'technical-seo',
+    'structured-llmstxt-deployment': 'technical-seo',
+    // PPC aliases (current megamenu + legacy)
+    'campaign-strategy': 'campaign-strategy-funnel-alignment',
+    'high-intent-search-campaigns': 'campaign-strategy-funnel-alignment',
+    'performance-max-architecture': 'campaign-strategy-funnel-alignment',
+    'ad-creative-copy': 'scroll-stopping-ad-creative-copy',
+    'meta-ads-scaling': 'scroll-stopping-ad-creative-copy',
+    'rapid-creative-hook-testing': 'scroll-stopping-ad-creative-copy',
+    'iterative-ugc-ad-variations': 'scroll-stopping-ad-creative-copy',
+    'tracking-pixel-capi': 'tracking-pixel-conversions-api',
+    'first-party-server-side-attribution': 'tracking-pixel-conversions-api',
+    'google-shopping-feed-optimization': 'tracking-pixel-conversions-api',
+    'budget-scaling': 'budget-control-optimization-scaling',
+    'bid-budget-optimization': 'budget-control-optimization-scaling',
+    'negative-keyword-waste-pruning': 'budget-control-optimization-scaling',
+    'cross-platform-omnichannel-retargeting': 'budget-control-optimization-scaling',
+    // Social aliases (current megamenu + legacy)
+    'account-management': 'account-profile-management',
+    'content-planning': 'content-planning-platform-adaptation',
+    'content-planning-adaptation': 'content-planning-platform-adaptation',
+    'short-form-video-reels-tiktok': 'content-planning-platform-adaptation',
+    'editorial-video-production': 'content-planning-platform-adaptation',
+    'community-engagement': 'community-engagement-inbox-care',
+    'community-engagement-inbox': 'community-engagement-inbox-care',
+    'organic-instagram-community-growth': 'community-engagement-inbox-care',
+    'active-community-management-inbox-nurturing': 'community-engagement-inbox-care',
+    'performance-tracking-adjustments': 'performance-tracking-monthly-adjustments',
+    'editorial-brand-voice-narrative-guidelines': 'performance-tracking-monthly-adjustments',
+    'linkedin-b2b-thought-leadership-publishing': 'performance-tracking-monthly-adjustments',
+    // Email aliases (current megamenu)
+    'template-design-testing': 'template-design-conversion-testing',
+    'platform-setup-deliverability': 'platform-setup-migration-list-growth',
+    // Web aliases (current megamenu + legacy)
+    'nextjs-15-applications': 'nextjs-react-applications',
+    'headless-commerce-architecture': 'nextjs-react-applications',
+    'shopify-plus-custom-storefronts': 'nextjs-react-applications',
+    'landing-page-conversion-rate-optimization': 'conversion-rate-optimization',
+    'multi-step-lead-funnels-quote-calculators': 'conversion-rate-optimization',
+    'speed-edge-infrastructure': 'speed-sub-second-edge-infrastructure',
+    'sub-second-global-edge-caching': 'speed-sub-second-edge-infrastructure',
+    'core-web-vitals-100-engineering': 'speed-sub-second-edge-infrastructure',
+    'custom-booking-funnels': 'custom-lead-booking-funnels',
+    'custom-booking-scheduling-engines': 'custom-lead-booking-funnels',
+    'crm-webhook-pipeline-integrations': 'custom-lead-booking-funnels',
+  };
 
-  // Legacy PPC aliases
-  if (slug === 'high-intent-search-campaigns' || slug === 'performance-max-architecture') {
-    return SUBSERVICES.find((s) => s.slug === 'campaign-strategy-funnel-alignment');
-  }
-  if (slug === 'meta-ads-scaling' || slug === 'rapid-creative-hook-testing' || slug === 'iterative-ugc-ad-variations') {
-    return SUBSERVICES.find((s) => s.slug === 'scroll-stopping-ad-creative-copy');
-  }
-  if (slug === 'first-party-server-side-attribution' || slug === 'google-shopping-feed-optimization') {
-    return SUBSERVICES.find((s) => s.slug === 'tracking-pixel-conversions-api');
-  }
-  if (slug === 'negative-keyword-waste-pruning' || slug === 'cross-platform-omnichannel-retargeting') {
-    return SUBSERVICES.find((s) => s.slug === 'budget-control-optimization-scaling');
-  }
-
-  // Legacy Web aliases
-  if (slug === 'headless-commerce-architecture' || slug === 'shopify-plus-custom-storefronts') {
-    return SUBSERVICES.find((s) => s.slug === 'nextjs-react-applications');
-  }
-  if (slug === 'landing-page-conversion-rate-optimization' || slug === 'multi-step-lead-funnels-quote-calculators') {
-    return SUBSERVICES.find((s) => s.slug === 'conversion-rate-optimization');
-  }
-  if (slug === 'sub-second-global-edge-caching' || slug === 'core-web-vitals-100-engineering') {
-    return SUBSERVICES.find((s) => s.slug === 'speed-sub-second-edge-infrastructure');
-  }
-  if (slug === 'custom-booking-scheduling-engines' || slug === 'crm-webhook-pipeline-integrations') {
-    return SUBSERVICES.find((s) => s.slug === 'custom-lead-booking-funnels');
-  }
-
-  // Legacy Social aliases
-  if (slug === 'short-form-video-reels-tiktok' || slug === 'editorial-video-production') {
-    return SUBSERVICES.find((s) => s.slug === 'content-planning-platform-adaptation');
-  }
-  if (slug === 'organic-instagram-community-growth' || slug === 'active-community-management-inbox-nurturing') {
-    return SUBSERVICES.find((s) => s.slug === 'community-engagement-inbox-care');
-  }
-  if (slug === 'editorial-brand-voice-narrative-guidelines' || slug === 'linkedin-b2b-thought-leadership-publishing') {
-    return SUBSERVICES.find((s) => s.slug === 'performance-tracking-monthly-adjustments');
+  const canonical = ALIAS_MAP[slug];
+  if (canonical) {
+    const matched = SUBSERVICES.find((s) => s.slug === canonical);
+    if (matched) return hydrateSubService(matched);
   }
 
   return undefined;

@@ -10,6 +10,8 @@ import { ServiceApproachSection } from '@/components/services/ServiceApproachSec
 import { WorkCard } from '@/components/shared/WorkCard';
 import { Lightbox, LightboxItem } from '@/components/shared/Lightbox';
 import { ServiceFaqSection } from '@/components/services/ServiceFaqSection';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
+import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 import { getServiceFaqs } from '@/data/content/faqs';
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 
@@ -543,8 +545,9 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
   return (
     <main className="overflow-hidden bg-[#0B0B0B] text-white select-none">
       {/* 1. Hero Section */}
-      <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-white/[0.09] bg-[#050505]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-white/[0.09] bg-[#0B0B0B] overflow-hidden">
+        <MetallicEnvironment />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] w-fit">
@@ -642,20 +645,29 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </section>
       )}
 
-      {/* 2b. Core Subservices Grid */}
+      {/* 2b. Core Subservices Grid — White Micro-Dot Canvas */}
       {service.processSteps && service.processSteps.length > 0 && (
-        <section className="py-16 sm:py-24 bg-[#0B0B0B] border-b border-white/[0.09]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/[0.09]">
+        <section className="relative py-16 sm:py-24 bg-[#FFFFFF] text-[#0B0B0B] border-b border-black/[0.08] overflow-hidden">
+          <WhiteDotPattern />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-black/10">
               <div>
-                <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#777777] block mb-2 font-semibold">
-                  Dedicated Sub-Disciplines
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-                  Types of {service.shortTitle} Services We Offer
+                <div className="inline-flex items-center gap-2.5 mb-2">
+                  <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
+                  <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#52525B] font-bold">
+                    Dedicated Sub-Disciplines
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-[#0B0B0B] tracking-tight">
+                  Types of{' '}
+                  <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
+                    {service.shortTitle}
+                  </span>{' '}
+                  Services We Offer
                 </h2>
               </div>
-              <span className="text-xs font-mono text-[#C8FF32] font-semibold">
+              <span className="text-xs font-mono text-[#0B0B0B] bg-[#0B0B0B]/5 px-3 py-1 rounded-full border border-black/10 font-semibold">
                 4 Core Sub-Pages Available →
               </span>
             </div>
@@ -692,7 +704,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                   <Link
                     key={idx}
                     href={href}
-                    className="group p-6 sm:p-8 rounded-[20px] bg-[#171717] border border-white/[0.09] hover:border-[#C8FF32]/40 transition-all hover:-translate-y-1 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
+                    className="group p-6 sm:p-8 rounded-[20px] bg-[#141414] border border-black/15 hover:border-[#C8FF32]/60 transition-all hover:-translate-y-1 flex flex-col justify-between shadow-[0_14px_36px_rgba(0,0,0,0.12)]"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
@@ -932,6 +944,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
 
       {/* 5. Scalable FAQs Section */}
       <ServiceFaqSection
+        theme="white-dotted"
         items={
           getServiceFaqs(service.slug).length > 0
             ? getServiceFaqs(service.slug)
@@ -945,7 +958,8 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       />
 
       {/* 6. Final CTA Banner */}
-      <section className="py-24 sm:py-32 bg-[#050505] text-white relative overflow-hidden" data-surface="dark">
+      <section className="py-24 sm:py-32 bg-[#0B0B0B] text-white relative overflow-hidden" data-surface="dark">
+        <MetallicEnvironment />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center relative z-10">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] mb-6 border border-[#C8FF32]/25">
             <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />

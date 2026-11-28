@@ -3,10 +3,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, Link as LinkIcon, Check, Plus, Minus } from 'lucide-react';
 import { ServiceFAQItem } from '@/data/content/faqs';
+import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 
 export interface ServiceFaqSectionProps {
   items: ServiceFAQItem[];
   serviceTitle?: string;
+  theme?: 'dark' | 'white-dotted';
 }
 
 const INITIAL_VISIBLE_COUNT = 6;
@@ -20,7 +22,12 @@ function slugify(text: string): string {
     .replace(/\s+/g, '-');
 }
 
-export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFaqSectionProps) {
+export function ServiceFaqSection({
+  items,
+  serviceTitle = 'Service',
+  theme = 'dark',
+}: ServiceFaqSectionProps) {
+  const isWhite = theme === 'white-dotted';
   // If no items, do not render
   if (!items || items.length === 0) {
     return null;
@@ -171,9 +178,15 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
   return (
     <section
       id="faq-section"
-      data-surface="dark"
-      className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09] select-none text-white"
+      data-surface={isWhite ? 'light' : 'dark'}
+      className={`relative py-20 sm:py-28 overflow-hidden select-none border-b ${
+        isWhite
+          ? 'bg-[#FFFFFF] text-[#0B0B0B] border-black/[0.08]'
+          : 'bg-[#0B0B0B] text-white border-white/[0.09]'
+      }`}
     >
+      {isWhite && <WhiteDotPattern />}
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -183,13 +196,33 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
         {srAnnouncement}
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center pb-12">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] font-semibold mb-3">
-            FAQ
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
-            Common questions, clear answers.
+          {isWhite ? (
+            <div className="inline-flex items-center gap-2.5 mb-3">
+              <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
+              <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#52525B] font-bold">
+                FAQ
+              </span>
+            </div>
+          ) : (
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] font-semibold mb-3">
+              FAQ
+            </span>
+          )}
+          <h2
+            className={`text-3xl sm:text-4xl font-display font-extrabold tracking-tight ${
+              isWhite ? 'text-[#0B0B0B]' : 'text-white'
+            }`}
+          >
+            Common questions,{' '}
+            {isWhite ? (
+              <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
+                clear answers.
+              </span>
+            ) : (
+              'clear answers.'
+            )}
           </h2>
         </div>
 
@@ -204,7 +237,11 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
                   onClick={() => handleCategoryChange(cat)}
                   className={`px-4 py-1.5 rounded-full text-xs font-sans font-semibold tracking-wide transition-all border ${
                     isSelected
-                      ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                      ? isWhite
+                        ? 'bg-[#0B0B0B] text-[#C8FF32] border-[#0B0B0B]'
+                        : 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                      : isWhite
+                      ? 'bg-[#F4F4F5] text-[#52525B] border-black/10 hover:text-[#0B0B0B]'
                       : 'bg-[#171717] text-[#A1A1A1] border-white/[0.09] hover:text-white'
                   }`}
                   aria-pressed={isSelected}

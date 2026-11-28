@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SubServiceVideoPlayer } from '@/components/services/SubServiceVideoPlayer';
 import { ServiceApproachSection } from '@/components/services/ServiceApproachSection';
+import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
+import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 import { MEGAMENU_TABS } from '@/data/megamenu';
 import { SUBSERVICES, getSubServiceBySlug, SubService } from '@/data/subservices';
 import {
@@ -224,6 +226,14 @@ function resolveSubService(slug: string, subtopic: string): SubService {
     heroSubheadline: `Lead Edge Marketers deploys rigorous technical execution, transparent reporting, and conversion-first methodology for ${matchedLabel.toLowerCase()}. Built for ambitious Australian businesses ready to scale.`,
     heroVideo: media.video,
     heroImage: media.image,
+    beforeAfter: {
+      beforeImage: '/images/services/seo/seo-audit.webp',
+      afterImage: media.image,
+      beforeHeadline: `Unoptimized ${matchedLabel}`,
+      beforePoints: ['Low Pipeline Visibility', 'High Churn & Waste'],
+      afterHeadline: `Engineered ${matchedLabel}`,
+      afterPoints: [selectedStat.value, selectedProfile.metric],
+    },
     statPill: selectedStat,
     guideIntroduction: `Executing ${matchedLabel.toLowerCase()} requires deep architectural precision rather than generic surface-level tactics. Our four-phase framework establishes your market positioning, executes technical deployment, and tracks bottom-line commercial attribution.`,
     guidePhases: [
@@ -381,39 +391,39 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <div className="pt-24 sm:pt-32">
-        {/* 1. BREADCRUMBS */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-2">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#777777]">
-            <Link href="/" className="hover:text-[#C8FF32] transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/services" className="hover:text-[#C8FF32] transition-colors">
-              Services
-            </Link>
-            <span>/</span>
-            <Link href={data.parentHref} className="hover:text-[#C8FF32] transition-colors">
-              {data.serviceCategoryName}
-            </Link>
-            <span>/</span>
-            <span className="text-white font-semibold">{data.title}</span>
-          </nav>
-        </div>
+      <div className="pt-20 sm:pt-24">
+        {/* 1 + 2. HERO SECTION WITH METALLIC OBSIDIAN ENVIRONMENT */}
+        <section className="relative w-full pt-8 pb-16 sm:pt-12 sm:pb-24 bg-[#0B0B0B] overflow-hidden border-b border-white/[0.09]">
+          <MetallicEnvironment />
 
-        {/* 2. HERO SECTION */}
-        <section className="relative w-full py-12 sm:py-20 bg-[#050505] overflow-hidden border-b border-white/[0.09]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+            {/* 1. BREADCRUMBS */}
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#777777] mb-8 sm:mb-10">
+              <Link href="/" className="hover:text-[#C8FF32] transition-colors">
+                Home
+              </Link>
+              <span>/</span>
+              <Link href="/services" className="hover:text-[#C8FF32] transition-colors">
+                Services
+              </Link>
+              <span>/</span>
+              <Link href={data.parentHref} className="hover:text-[#C8FF32] transition-colors">
+                {data.serviceCategoryName}
+              </Link>
+              <span>/</span>
+              <span className="text-white font-semibold">{data.title}</span>
+            </nav>
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-7 flex flex-col justify-center text-left">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="w-1.5 h-1.5 bg-[#C8FF32]" />
+              <div className="lg:col-span-6 xl:col-span-7 flex flex-col justify-center text-left">
+                <div className="flex items-center gap-2.5 mb-5">
+                  <span className="w-1.5 h-1.5 bg-[#C8FF32]" aria-hidden="true" />
                   <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
                     {data.badge}
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-6">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.05] mb-6">
                   {data.heroHeadline}
                 </h1>
 
@@ -421,7 +431,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
                   {data.heroSubheadline}
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-8">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 mb-8">
                   <Link
                     href="/contact"
                     className="btn-primary inline-flex items-center justify-center px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base"
@@ -431,7 +441,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
                   </Link>
                 </div>
 
-                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#171717] border border-white/[0.09] max-w-fit">
+                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#141414]/85 backdrop-blur-md border border-white/[0.1] max-w-fit">
                   <div className="text-xl sm:text-2xl font-display font-extrabold text-[#C8FF32]">
                     {data.statPill.value}
                   </div>
@@ -441,13 +451,14 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 relative select-none">
+              <div className="lg:col-span-6 xl:col-span-5 relative select-none">
                 <SubServiceVideoPlayer
                   mp4={data.heroVideo?.mp4 || getCategoryMedia(slug, subtopic).video.mp4}
                   webm={data.heroVideo?.webm || getCategoryMedia(slug, subtopic).video.webm}
                   poster={data.heroVideo?.poster || data.heroImage || getCategoryMedia(slug, subtopic).video.poster}
                   title={data.title}
                   tagline={data.tagline}
+                  beforeAfter={data.beforeAfter}
                 />
               </div>
             </div>
@@ -457,17 +468,25 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
         {/* 2b. RADIAL METHODOLOGY HUB */}
         <ServiceApproachSection slug={slug} customTitle={data.title} />
 
-        {/* 3. 4-PHASE METHODOLOGY */}
-        <section className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        {/* 3. 4-PHASE METHODOLOGY — WHITE MICRO-DOT CANVAS */}
+        <section className="relative py-20 sm:py-28 bg-[#FFFFFF] text-[#0B0B0B] border-b border-black/[0.08] overflow-hidden">
+          <WhiteDotPattern />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div className="max-w-3xl mb-14">
-              <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
-                Implementation Methodology
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight mb-4">
-                How LeadEdge delivers {data.title}.
+              <div className="inline-flex items-center gap-2.5 mb-3">
+                <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
+                <span className="text-xs font-grotesk font-bold text-[#52525B] uppercase tracking-[0.2em]">
+                  Implementation Methodology
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#0B0B0B] tracking-tight leading-[1.1] mb-4">
+                How LeadEdge delivers{' '}
+                <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
+                  {data.title}.
+                </span>
               </h2>
-              <p className="text-base sm:text-lg font-sans text-[#A1A1A1] leading-relaxed">
+              <p className="text-base sm:text-lg font-sans text-[#52525B] leading-relaxed">
                 {data.guideIntroduction}
               </p>
             </div>
@@ -476,7 +495,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
               {data.guidePhases.map((phase) => (
                 <div
                   key={phase.phase}
-                  className="rounded-[20px] bg-[#171717] border border-white/[0.09] p-7 sm:p-8 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:border-[#C8FF32]/35 transition-colors"
+                  className="rounded-[20px] bg-[#141414] border border-black/15 p-7 sm:p-8 flex flex-col justify-between shadow-[0_14px_36px_rgba(0,0,0,0.12)] hover:border-[#C8FF32]/60 hover:-translate-y-0.5 transition-all"
                 >
                   <div>
                     <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-4">
@@ -516,7 +535,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
         </section>
 
         {/* 4. COMMERCIAL BENEFITS & CASE STUDY PROOF */}
-        <section className="py-20 sm:py-28 bg-[#050505] border-b border-white/[0.09]">
+        <section className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6">
@@ -547,7 +566,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-[24px] bg-[#171717] border border-white/[0.09] text-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden">
+                <div className="rounded-[24px] bg-[#141414] border border-white/[0.09] text-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden">
                   <div className="flex items-center justify-between pb-6 border-b border-white/[0.08] mb-6">
                     <span className="text-xs font-grotesk font-semibold text-[#C8FF32] tracking-wider uppercase">
                       VERIFIED CLIENT REVIEW
@@ -591,15 +610,23 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
           </div>
         </section>
 
-        {/* 5. FAQS */}
-        <section className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09]">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* 5. FAQS — WHITE MICRO-DOT CANVAS */}
+        <section className="relative py-20 sm:py-28 bg-[#FFFFFF] text-[#0B0B0B] border-b border-black/[0.08] overflow-hidden">
+          <WhiteDotPattern />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center pb-12">
-              <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
-                Expert Consultation
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">
-                Frequently asked questions about {data.title}.
+              <div className="inline-flex items-center gap-2.5 mb-3">
+                <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
+                <span className="text-xs font-grotesk font-bold text-[#52525B] uppercase tracking-[0.2em]">
+                  Expert Consultation
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#0B0B0B] tracking-tight leading-tight">
+                Frequently asked questions about{' '}
+                <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
+                  {data.title}.
+                </span>
               </h2>
             </div>
 
@@ -607,7 +634,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
               {data.faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="rounded-[18px] bg-[#171717] border border-white/[0.09] p-6 sm:p-7"
+                  className="rounded-[18px] bg-[#141414] border border-black/15 hover:border-[#C8FF32]/50 transition-colors p-6 sm:p-7 shadow-[0_10px_28px_rgba(0,0,0,0.09)]"
                 >
                   <h4 className="font-display font-bold text-base sm:text-lg text-white mb-2.5">
                     {faq.question}
@@ -621,9 +648,11 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
           </div>
         </section>
 
-        {/* 6. BOTTOM CTA */}
-        <section className="py-20 sm:py-28 bg-[#050505] select-none">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        {/* 6. BOTTOM CTA WITH METALLIC OBSIDIAN ENVIRONMENT */}
+        <section className="relative py-20 sm:py-28 bg-[#0B0B0B] overflow-hidden select-none">
+          <MetallicEnvironment />
+
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
             <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight mb-4">
               Ready to scale your {data.title.toLowerCase()}?
             </h2>
