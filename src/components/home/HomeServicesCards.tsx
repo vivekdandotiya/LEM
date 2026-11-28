@@ -119,37 +119,53 @@ const SERVICES: ServiceShowcaseItem[] = [
 
 export function HomeServicesCards() {
   return (
-    <section className="py-24 sm:py-32 bg-[#0B0B0B] text-white select-none border-t border-white/[0.09]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <section className="relative py-24 sm:py-32 bg-[#FFFFFF] text-[#0B0B0B] select-none border-t border-black/[0.08] overflow-hidden">
+      {/* Subtle White-Canvas Architectural Micro-Dot Matrix */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at center, rgba(11, 11, 11, 0.12) 1px, transparent 1.2px)',
+          backgroundSize: '22px 22px',
+        }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         {/* Editorial Asymmetric Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-16">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-1.5 h-1.5 bg-[#C8FF32]" aria-hidden="true" />
-              <span className="font-grotesk text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A1A1A1]">
+              <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
+              <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.22em] text-[#52525B]">
                 CAPABILITIES &amp; EXECUTION
               </span>
             </div>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.06] text-[clamp(2.25rem,4.2vw,3.85rem)]">
-              Disciplines engineered for <span className="text-[#C8FF32]">market leadership.</span>
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0B0B0B] leading-[1.08] text-[clamp(2.25rem,4.2vw,3.85rem)]">
+              Disciplines engineered for{' '}
+              <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
+                market leadership.
+              </span>
             </h2>
           </div>
 
           <div className="flex flex-col items-start lg:items-end gap-4">
-            <p className="font-sans text-sm sm:text-base text-[#A1A1A1] max-w-sm lg:text-right leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-[#52525B] max-w-sm lg:text-right leading-relaxed">
               Every engagement pairs senior channel specialists with clean attribution and conversion engineering.
             </p>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sm font-sans font-semibold text-white hover:text-[#C8FF32] transition-colors group"
+              className="inline-flex items-center gap-2.5 text-sm font-sans font-bold text-[#0B0B0B] hover:opacity-80 transition-opacity group"
             >
               <span>Explore All Services</span>
-              <ArrowUpRight className="w-4 h-4 text-[#C8FF32] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="w-7 h-7 rounded-full bg-[#0B0B0B] text-[#C8FF32] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
             </Link>
           </div>
         </div>
 
-        {/* Asymmetric Editorial Grid (Wide Featured Cards + Balanced Discipline Cards) */}
+        {/* Asymmetric Editorial Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
           {SERVICES.map((service) => {
             const colSpan = service.featured
@@ -160,7 +176,7 @@ export function HomeServicesCards() {
               <Link
                 key={service.id}
                 href={service.href}
-                className={`${colSpan} group relative rounded-[20px] bg-[#171717] border border-white/[0.09] hover:border-[#C8FF32]/35 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ease-editorial hover:-translate-y-1 shadow-[0_8px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.45),0_0_24px_rgba(200,255,50,0.08)] overflow-hidden min-h-[340px] sm:min-h-[360px]`}
+                className={`${colSpan} group relative rounded-[20px] bg-[#141414] border border-black/15 hover:border-[#C8FF32]/60 p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ease-editorial hover:-translate-y-1 shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:shadow-[0_24px_56px_rgba(0,0,0,0.22)] overflow-hidden min-h-[340px] sm:min-h-[360px]`}
               >
                 {/* Top Row: Index + Line Icon + Tag */}
                 <div className="relative z-10 flex items-center justify-between gap-4 mb-6">
