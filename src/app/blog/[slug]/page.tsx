@@ -14,15 +14,15 @@ interface BlogPostPageProps {
 }
 
 const blogCovers: Record<string, string> = {
-  'modern-organic-search-architecture': '/images/pages/P13-blog-seo-16x10.webp',
-  'meta-creative-diversity-strategy': '/images/pages/P14-blog-ads-16x10.webp',
-  'editorial-social-brand-equity': '/images/pages/P16-blog-social-16x10.webp',
-  'engineering-performance-first-web-experiences': '/images/pages/P17-blog-video-16x10.webp',
-  SEO: '/images/pages/P13-blog-seo-16x10.webp',
-  Ads: '/images/pages/P14-blog-ads-16x10.webp',
-  Social: '/images/pages/P16-blog-social-16x10.webp',
-  Web: '/images/pages/P17-blog-video-16x10.webp',
-  Email: '/images/pages/P15-blog-email-16x10.webp',
+  'modern-organic-search-architecture': '/images/subservices/seo/on-page-seo-after.jpg',
+  'meta-creative-diversity-strategy': '/images/subservices/ppc/campaign-strategy-after.jpg',
+  'editorial-social-brand-equity': '/images/subservices/social/content-planning-after.jpg',
+  'engineering-performance-first-web-experiences': '/images/subservices/web/nextjs-apps-after.jpg',
+  SEO: '/images/subservices/seo/on-page-seo-after.jpg',
+  Ads: '/images/subservices/ppc/campaign-strategy-after.jpg',
+  Social: '/images/subservices/social/content-planning-after.jpg',
+  Web: '/images/subservices/web/nextjs-apps-after.jpg',
+  Email: '/images/subservices/email/targeted-campaigns-after.jpg',
 };
 
 export async function generateStaticParams() {
