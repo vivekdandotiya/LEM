@@ -73,76 +73,70 @@ const COMPARISON_ROWS: ComparisonRow[] = [
 
 export function AgencyComparisonTable() {
   return (
-    <section className="py-20 sm:py-32 bg-[#FAF8F5] text-[#161514] select-none border-b border-[#e8e6e2]">
+    <section className="py-20 sm:py-32 bg-[#0B0B0B] text-white select-none border-b border-white/[0.09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7ac4f]/15 border border-[#f7ac4f]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
               The Agency Landscape
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.06] mb-4">
-            Why Australian businesses switch to Lead Edge.
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+            Why growth brands switch to <span className="text-[#C8FF32]">LeadEdge.</span>
           </h2>
-          <p className="font-sans text-base sm:text-lg text-[#5d5a55] leading-relaxed">
-            See how our multi-service execution architecture compares to traditional bloated agencies and fragmented solo freelancers.
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed">
+            See how our multi-service execution architecture compares to traditional agencies and fragmented solo freelancers.
           </p>
         </div>
 
-        {/* Comparison Table Container */}
-        <div className="overflow-x-auto rounded-[32px] border border-[#e8e6e2] bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-[24px] border border-white/[0.09] bg-[#171717] shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-[#e8e6e2]">
-                <th className="p-6 sm:p-8 font-mono text-xs uppercase tracking-wider text-[#787570] font-bold w-1/4">
+              <tr className="border-b border-white/[0.09]">
+                <th className="p-6 sm:p-8 font-grotesk text-xs uppercase tracking-wider text-[#777777] font-semibold w-1/4">
                   Evaluation Dimension
                 </th>
-                <th className="p-6 sm:p-8 font-sans font-bold text-base text-[#787570] bg-[#FAF8F5]/50 w-1/4">
+                <th className="p-6 sm:p-8 font-sans font-semibold text-base text-[#777777] bg-white/[0.02] w-1/4">
                   Traditional Agencies
                 </th>
-                <th className="p-6 sm:p-8 font-sans font-bold text-base text-[#787570] w-1/4">
+                <th className="p-6 sm:p-8 font-sans font-semibold text-base text-[#777777] w-1/4">
                   Solo Freelancers
                 </th>
-                <th className="p-6 sm:p-8 font-display font-extrabold text-base sm:text-lg text-[#161514] bg-[#f7ac4f]/10 w-1/4 border-l border-r border-[#f7ac4f]/20 relative">
-                  <div className="flex items-center gap-1.5 text-[#b45309] text-xs font-mono font-bold uppercase mb-1">
+                <th className="p-6 sm:p-8 font-display font-extrabold text-base sm:text-lg text-white bg-[#C8FF32]/[0.06] w-1/4 border-l border-r border-[#C8FF32]/20 relative">
+                  <div className="flex items-center gap-1.5 text-[#C8FF32] text-xs font-grotesk font-semibold uppercase mb-1">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Interconnected Model</span>
                   </div>
-                  Lead Edge Marketers
+                  LeadEdge
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e6e2] text-xs sm:text-sm">
+            <tbody className="divide-y divide-white/[0.08] text-xs sm:text-sm">
               {COMPARISON_ROWS.map((row, i) => (
-                <tr key={i} className="hover:bg-[#FAF8F5]/40 transition-colors">
-                  {/* Dimension */}
-                  <td className="p-6 sm:p-8 font-sans font-bold text-[#161514]">
+                <tr key={i} className="hover:bg-white/[0.02] transition-colors">
+                  <td className="p-6 sm:p-8 font-sans font-semibold text-white">
                     {row.dimension}
                   </td>
 
-                  {/* Traditional Agency */}
-                  <td className="p-6 sm:p-8 text-[#5d5a55] bg-[#FAF8F5]/30">
+                  <td className="p-6 sm:p-8 text-[#A1A1A1] bg-white/[0.01]">
                     <div className="flex items-start gap-2">
-                      <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                      <X className="w-4 h-4 text-[#777777] shrink-0 mt-0.5" />
                       <span>{row.traditional}</span>
                     </div>
                   </td>
 
-                  {/* Solo Freelancer */}
-                  <td className="p-6 sm:p-8 text-[#5d5a55]">
+                  <td className="p-6 sm:p-8 text-[#A1A1A1]">
                     <div className="flex items-start gap-2">
-                      <X className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                      <X className="w-4 h-4 text-[#777777] shrink-0 mt-0.5" />
                       <span>{row.freelancer}</span>
                     </div>
                   </td>
 
-                  {/* Lead Edge Marketers */}
-                  <td className="p-6 sm:p-8 font-sans font-medium text-[#161514] bg-[#f7ac4f]/5 border-l border-r border-[#f7ac4f]/20">
+                  <td className="p-6 sm:p-8 font-sans font-medium text-white bg-[#C8FF32]/[0.04] border-l border-r border-[#C8FF32]/15">
                     <div className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#1f7a37] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#C8FF32] shrink-0 mt-0.5" />
                       <span className="font-semibold">{row.leadEdge}</span>
                     </div>
                   </td>
@@ -152,14 +146,13 @@ export function AgencyComparisonTable() {
           </table>
         </div>
 
-        {/* Bottom CTA Banner */}
         <div className="mt-12 text-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#161514] hover:bg-black text-white font-sans font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md"
+            className="btn-primary inline-flex items-center gap-2 text-sm sm:text-base"
           >
             <span>Compare Your Current Agency Stack</span>
-            <span className="text-[#f7ac4f]">→</span>
+            <span>→</span>
           </Link>
         </div>
       </div>

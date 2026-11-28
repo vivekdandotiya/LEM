@@ -50,26 +50,24 @@ export function MarketingFaqSection() {
   };
 
   return (
-    <section className="py-20 sm:py-32 bg-[#FAF8F5] text-[#161514] select-none border-b border-[#e8e6e2]">
+    <section className="py-20 sm:py-32 bg-[#0B0B0B] text-white select-none border-b border-white/[0.09]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-center mb-14 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7ac4f]/15 border border-[#f7ac4f]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
               Straight Answers
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.06] mb-4">
-            Frequently asked questions about small business marketing.
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+            Frequently asked questions.
           </h2>
-          <p className="font-sans text-base sm:text-lg text-[#5d5a55] leading-relaxed">
-            Everything you need to know about our flat retainers, tracking, and campaign ownership.
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed">
+            Everything you need to know about our transparent retainers, tracking, and ownership.
           </p>
         </div>
 
-        {/* Accordion */}
         <div className="space-y-4">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
@@ -77,23 +75,25 @@ export function MarketingFaqSection() {
             return (
               <div
                 key={idx}
-                className="rounded-[24px] bg-white border border-[#e8e6e2] overflow-hidden transition-all shadow-xs"
+                className={`rounded-[18px] bg-[#171717] border overflow-hidden transition-all ${
+                  isOpen ? 'border-[#C8FF32]/40' : 'border-white/[0.09]'
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 font-display font-extrabold text-base sm:text-lg text-[#161514] hover:text-[#b45309] transition-colors"
+                  className="w-full p-6 sm:p-7 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-white hover:text-[#C8FF32] transition-colors"
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#f7ac4f] shrink-0 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-[#C8FF32] shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 text-xs sm:text-sm font-sans text-[#5d5a55] leading-relaxed border-t border-[#FAF8F5] pt-4 animate-fadeIn">
+                  <div className="px-6 sm:px-7 pb-6 sm:pb-7 text-xs sm:text-sm font-sans text-[#A1A1A1] leading-relaxed border-t border-white/[0.08] pt-4">
                     {faq.answer}
                   </div>
                 )}
@@ -102,11 +102,10 @@ export function MarketingFaqSection() {
           })}
         </div>
 
-        {/* Extra Help Callout */}
         <div className="mt-12 text-center">
-          <p className="text-xs sm:text-sm font-sans text-[#5d5a55]">
+          <p className="text-xs sm:text-sm font-sans text-[#A1A1A1]">
             Have a specific scenario or multi-location requirement?{' '}
-            <Link href="/contact" className="text-[#b45309] font-bold underline hover:text-[#161514]">
+            <Link href="/contact" className="text-[#C8FF32] font-semibold underline hover:text-white">
               Ask us on a 15-minute call
             </Link>
             .

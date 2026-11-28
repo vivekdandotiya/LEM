@@ -1,0 +1,9 @@
+<svg width="420" height="100" viewBox="0 0 420 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(4, 4) scale(0.7667)">
+    <path d="M20 14H40V40H58L42 56H20V14Z" fill="#050505"/>
+    <path d="M14 94L50 51L96 12L57 58L14 94Z" fill="#050505"/>
+    <path d="M72 44H102V59H75V68H97V82H75V91H102V106H57V59L72 44Z" fill="#050505"/>
+  </g>
+  <text x="112" y="57" font-family="Manrope, Inter, Arial, sans-serif" font-weight="800" font-size="44" letter-spacing="-1.2" fill="#050505">LeadEdge</text>
+  <text x="114" y="80" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="11.5" letter-spacing="4.6" fill="#050505" opacity="0.65">MARKETING AGENCY</text>
+</svg>

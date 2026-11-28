@@ -136,7 +136,7 @@ export function CylinderGallery({
           return (
             <div
               key={card.id}
-              className="absolute inset-0 rounded-[24px] overflow-hidden bg-white border border-ink/10 shadow-soft-lg flex flex-col justify-between"
+              className="absolute inset-0 rounded-[20px] overflow-hidden bg-[#171717] border border-white/[0.12] shadow-[0_20px_60px_rgba(0,0,0,0.65)] flex flex-col justify-between"
               style={{
                 transform: `rotateY(${cardAngle}deg) translateZ(${radius}px)`,
                 backfaceVisibility: 'hidden',
@@ -144,7 +144,7 @@ export function CylinderGallery({
               }}
             >
               {/* Card Image */}
-              <div className="relative w-full h-3/5 bg-charcoal overflow-hidden">
+              <div className="relative w-full h-3/5 bg-[#0B0B0B] overflow-hidden">
                 <Image
                   src={card.image}
                   alt={card.title}
@@ -152,28 +152,28 @@ export function CylinderGallery({
                   sizes="320px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent" />
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-mono font-bold uppercase text-ink">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent" />
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#0B0B0B]/85 backdrop-blur-md border border-white/10 text-xs font-grotesk font-bold uppercase text-[#C8FF32]">
                   0{idx + 1}
                 </div>
               </div>
 
               {/* Card Content */}
-              <div className="p-5 flex flex-col justify-between flex-1 bg-white">
+              <div className="p-5 flex flex-col justify-between flex-1 bg-[#171717]">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-gold-deep font-semibold block mb-1">
+                  <span className="text-[11px] font-grotesk uppercase tracking-[0.18em] text-[#C8FF32] font-semibold block mb-1">
                     {card.tagline}
                   </span>
-                  <h4 className="text-base font-display font-bold text-ink leading-snug">
+                  <h4 className="text-base font-display font-bold text-white leading-snug">
                     {card.title}
                   </h4>
                 </div>
 
                 <Link
                   href={`/services/${card.slug}`}
-                  className="text-xs font-mono text-ink font-semibold flex items-center justify-between pt-2 border-t border-ink/8 hover:text-gold transition-colors"
+                  className="text-xs font-sans text-[#A1A1A1] font-medium flex items-center justify-between pt-2.5 border-t border-white/[0.08] hover:text-[#C8FF32] transition-colors"
                 >
-                  <span>View service</span>
+                  <span>View discipline</span>
                   <span>→</span>
                 </Link>
               </div>

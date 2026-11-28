@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
+import { LeadEdgeLogo } from '@/components/brand/LeadEdgeLogo';
 
 export function StartupIntro() {
   const [mounted, setMounted] = useState(false);
@@ -306,23 +307,23 @@ export function StartupIntro() {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {/* Layer 1: Apricot Liquid Accent Rim */}
+        {/* Layer 1: Electric-Lime Liquid Accent Rim */}
         <path
           ref={accentCurtainPathRef}
-          fill="#f7ac4f"
+          fill="#C8FF32"
           d="M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"
         />
 
         {/* Layer 2: Main Deep Obsidian Liquid Jelly Curtain */}
         <path
           ref={mainCurtainPathRef}
-          fill="#08090a"
+          fill="#050505"
           d="M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"
         />
       </svg>
 
       {/* =========================================================================
-          JELLY TEXT: Floats in from Left, Squashes & Bounces, Zips to Right
+          JELLY TEXT: Brand Monogram + LeadEdge Marketing Agency
           ========================================================================= */}
       <div
         ref={textWrapperRef}
@@ -330,14 +331,9 @@ export function StartupIntro() {
       >
         <div
           ref={textInnerRef}
-          className="inline-flex items-baseline will-change-transform drop-shadow-[0_0_35px_rgba(255,255,255,0.22)]"
+          className="inline-flex items-center will-change-transform"
         >
-          <span className="font-display font-black text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight select-none">
-            LeadEdge
-          </span>
-          <span className="font-sans font-light text-white/95 text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider ml-3 sm:ml-5 select-none">
-            Marketing
-          </span>
+          <LeadEdgeLogo variant="stacked" size="lg" />
         </div>
       </div>
     </div>

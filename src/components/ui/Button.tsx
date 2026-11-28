@@ -28,7 +28,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "inline-flex items-center justify-center font-medium rounded-pill tracking-tight transition-all duration-300 ease-editorial select-none relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 min-h-[44px] min-w-[44px]";
+      "inline-flex items-center justify-center font-medium rounded-full tracking-tight transition-all duration-200 ease-editorial select-none relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0B] min-h-[44px] min-w-[44px]";
 
     const sizeStyles = {
       sm: "text-xs px-5 py-2.5 gap-1.5",
@@ -38,15 +38,15 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variantStyles = {
       primary:
-        "bg-lime text-ink font-bold hover:bg-lime-soft active:scale-[0.98] shadow-soft-sm hover:shadow-lime-glow",
+        "bg-[#C8FF32] text-[#050505] font-semibold hover:bg-[#D8FF65] hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_0_24px_rgba(200,255,50,0.08)] hover:shadow-[0_8px_28px_rgba(200,255,50,0.18)]",
       accent:
-        "bg-lime text-ink font-bold hover:bg-lime-soft active:scale-[0.98] shadow-lime-glow",
+        "bg-[#C8FF32] text-[#050505] font-semibold hover:bg-[#D8FF65] hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_0_24px_rgba(200,255,50,0.12)]",
       secondary:
-        "bg-transparent text-ink border border-ink hover:bg-ink hover:text-paper active:scale-[0.98]",
+        "bg-transparent text-white border border-white/15 hover:border-[#C8FF32] hover:bg-white/[0.04] hover:-translate-y-0.5 active:scale-[0.98]",
       glass:
-        "bg-paper-2/90 text-ink border border-ink/10 hover:bg-paper-2 active:scale-[0.98] shadow-soft-sm",
+        "bg-[#171717]/90 text-white border border-white/[0.09] hover:border-[#C8FF32]/50 hover:bg-[#242424] active:scale-[0.98]",
       ghost:
-        "bg-transparent text-ink hover:text-lime-ink active:scale-[0.98] hover:bg-paper-2",
+        "bg-transparent text-[#A1A1A1] hover:text-[#C8FF32] hover:bg-white/[0.04] active:scale-[0.98]",
     };
 
     const content = (
@@ -56,7 +56,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : null}
         <span className="relative z-10">{children}</span>
         {showArrow && !isLoading && (
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-current" />
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-200 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-current" />
         )}
       </>
     );
@@ -80,7 +80,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           baseStyles,
           sizeStyles[size],
           variantStyles[variant],
-          (disabled || isLoading) && "opacity-60 cursor-not-allowed active:scale-100",
+          (disabled || isLoading) && "opacity-50 cursor-not-allowed active:scale-100",
           className
         )}
         {...props}

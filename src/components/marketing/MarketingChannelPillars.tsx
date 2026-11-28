@@ -106,90 +106,81 @@ const PILLARS: ChannelPillar[] = [
 
 export function MarketingChannelPillars() {
   return (
-    <section className="py-20 sm:py-32 bg-[#FAF8F5] text-[#161514] select-none border-b border-[#e8e6e2]">
+    <section className="py-20 sm:py-32 bg-[#0B0B0B] text-white select-none border-b border-white/[0.09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f7ac4f]/15 border border-[#f7ac4f]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
               The 4 Core Acquisition Engines
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.06] mb-4">
-            Built to capture every stage of buyer intent.
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+            Built to capture every stage of <span className="text-[#C8FF32]">buyer intent.</span>
           </h2>
-          <p className="font-sans text-base sm:text-lg text-[#5d5a55] leading-relaxed">
-            From the moment someone realizes a problem on social media to when they search on Google with credit card in hand — our 4 engines work together to convert them.
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed">
+            From initial discovery on social media to active search on Google — our four engines work together to convert qualified buyers.
           </p>
         </div>
 
-        {/* Pillars Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {PILLARS.map((pillar, i) => (
             <div
               key={i}
-              className="p-8 sm:p-10 rounded-[32px] bg-white border border-[#e8e6e2] shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+              className="p-8 sm:p-10 rounded-[24px] bg-[#171717] border border-white/[0.09] hover:border-[#C8FF32]/35 transition-all flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
             >
               <div>
-                {/* Media Preview */}
-                <div className="relative w-full h-48 rounded-[24px] overflow-hidden mb-6 bg-[#161514] border border-black/5">
+                <div className="relative w-full h-48 rounded-[18px] overflow-hidden mb-6 bg-[#0B0B0B] border border-white/[0.08]">
                   <Image
                     src={pillar.image}
                     alt={pillar.title}
                     fill
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* Floating Metric Badge */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
                     <div>
-                      <span className="text-lg sm:text-xl font-display font-black text-[#f7ac4f] block leading-none">
+                      <span className="text-lg sm:text-xl font-display font-extrabold text-[#C8FF32] block leading-none">
                         {pillar.metric}
                       </span>
                       <span className="text-[11px] font-sans text-white/80">
                         {pillar.metricLabel}
                       </span>
                     </div>
-                    <span
-                      className={`text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-full border bg-white/10 text-white backdrop-blur-md`}
-                    >
+                    <span className="text-[10px] font-grotesk font-semibold uppercase px-2.5 py-1 rounded-full border border-white/15 bg-[#050505]/80 text-[#C8FF32] backdrop-blur-md">
                       {pillar.tag}
                     </span>
                   </div>
                 </div>
 
-                {/* Title & Subtitle */}
-                <h3 className="text-2xl font-display font-extrabold text-[#161514] mb-2 leading-tight">
+                <h3 className="text-2xl font-display font-bold text-white mb-2 leading-tight">
                   {pillar.title}
                 </h3>
-                <p className="font-sans text-xs sm:text-sm text-[#b45309] font-semibold mb-3">
+                <p className="font-sans text-xs sm:text-sm text-[#C8FF32] font-medium mb-3">
                   {pillar.subtitle}
                 </p>
-                <p className="font-sans text-sm text-[#5d5a55] leading-relaxed mb-6">
+                <p className="font-sans text-sm text-[#A1A1A1] leading-relaxed mb-6">
                   {pillar.description}
                 </p>
 
-                {/* Deliverables Checklist */}
-                <div className="space-y-2 mb-8 pt-4 border-t border-[#e8e6e2]">
+                <div className="space-y-2 mb-8 pt-4 border-t border-white/[0.08]">
                   {pillar.deliverables.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-xs font-sans text-[#161514]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1f7a37] shrink-0" />
+                    <div key={idx} className="flex items-center gap-2 text-xs font-sans text-[#E5E5E5]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8FF32] shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Link CTA */}
               <Link
                 href={pillar.href}
-                className="w-full inline-flex items-center justify-between p-4 rounded-2xl bg-[#FAF8F5] hover:bg-[#161514] text-[#161514] hover:text-white font-sans font-bold text-xs sm:text-sm transition-all group border border-[#e8e6e2]"
+                className="w-full inline-flex items-center justify-between p-4 rounded-xl bg-[#0B0B0B] hover:bg-[#C8FF32] text-white hover:text-[#050505] font-sans font-semibold text-xs sm:text-sm transition-all group border border-white/[0.09]"
               >
                 <span>Explore Technical Deliverables</span>
-                <ArrowRight className="w-4 h-4 text-[#f7ac4f] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#C8FF32] group-hover:text-[#050505] group-hover:translate-x-1 transition-all" />
               </Link>
             </div>
           ))}

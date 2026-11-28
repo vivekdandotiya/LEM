@@ -78,35 +78,30 @@ export function MarketingRoasCalculator() {
   const calculatedRoas = (estimatedRevenue / adSpend).toFixed(1);
 
   return (
-    <section className="py-20 sm:py-32 bg-white text-[#161514] select-none border-b border-[#e8e6e2]">
+    <section className="py-20 sm:py-32 bg-[#050505] text-white select-none border-b border-white/[0.09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f7ac4f]/15 border border-[#f7ac4f]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
               Interactive Return On Ad Spend Simulator
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.06] mb-4">
-            Calculate your projected growth & inquiry volume.
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+            Calculate your projected <span className="text-[#C8FF32]">growth volume.</span>
           </h2>
-          <p className="font-sans text-base sm:text-lg text-[#5d5a55] leading-relaxed">
-            See realistic monthly traffic, customer booking volume, and gross revenue projections based on actual Australian benchmark performance data.
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed">
+            See realistic monthly traffic, customer booking volume, and gross revenue projections based on verified industry benchmark performance.
           </p>
         </div>
 
-        {/* Calculator Workspace */}
-        <div className="rounded-[36px] bg-[#FAF8F5] border border-[#e8e6e2] p-8 sm:p-12 shadow-sm">
+        <div className="rounded-[24px] bg-[#171717] border border-white/[0.09] p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            {/* Left 6 Columns: Inputs */}
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
-                {/* 1. Industry Selector */}
                 <div className="mb-8">
-                  <label className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider block mb-3">
+                  <label className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider block mb-3">
                     Step 1: Select Your Industry Sector
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -117,13 +112,12 @@ export function MarketingRoasCalculator() {
                           key={industry.name}
                           type="button"
                           onClick={() => setSelectedIndustry(idx)}
-                          className={`p-3 rounded-2xl text-left border transition-all text-xs font-sans font-bold flex items-center gap-2 ${
+                          className={`p-3 rounded-xl text-left border transition-all text-xs font-sans font-semibold flex items-center gap-2 ${
                             isSelected
-                              ? 'bg-[#161514] text-white border-[#161514] shadow-md'
-                              : 'bg-white text-[#5d5a55] border-[#e8e6e2] hover:border-[#161514]/30'
+                              ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                              : 'bg-[#0B0B0B] text-[#A1A1A1] border-white/[0.09] hover:border-white/25'
                           }`}
                         >
-                          <span className="text-base">{industry.icon}</span>
                           <span className="leading-tight">{industry.name}</span>
                         </button>
                       );
@@ -131,15 +125,14 @@ export function MarketingRoasCalculator() {
                   </div>
                 </div>
 
-                {/* 2. Monthly Ad Spend Slider */}
                 <div className="mb-8">
                   <div className="flex items-center justify-between mb-3">
-                    <label className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider">
-                      Step 2: Projected Monthly Paid Ad Budget
+                    <label className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider">
+                      Step 2: Monthly Paid Ad Budget
                     </label>
-                    <span className="text-2xl sm:text-3xl font-display font-black text-[#161514]">
+                    <span className="text-2xl sm:text-3xl font-display font-extrabold text-[#C8FF32]">
                       ${adSpend.toLocaleString('en-AU')}{' '}
-                      <span className="text-xs font-sans font-normal text-[#5d5a55]">/ mo</span>
+                      <span className="text-xs font-sans font-normal text-[#777777]">/ mo</span>
                     </span>
                   </div>
 
@@ -150,10 +143,10 @@ export function MarketingRoasCalculator() {
                     step="500"
                     value={adSpend}
                     onChange={(e) => setAdSpend(Number(e.target.value))}
-                    className="w-full h-3 bg-[#e8e6e2] rounded-lg appearance-none cursor-pointer accent-[#f7ac4f]"
+                    className="w-full h-2.5 bg-[#242424] rounded-lg appearance-none cursor-pointer accent-[#C8FF32]"
                   />
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#787570] mt-2">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#777777] mt-2">
                     <span>$1,000 / mo</span>
                     <span>$5,000 / mo</span>
                     <span>$10,000 / mo</span>
@@ -161,103 +154,91 @@ export function MarketingRoasCalculator() {
                   </div>
                 </div>
 
-                {/* Reassurance Checklist */}
-                <div className="p-4 rounded-2xl bg-white border border-[#e8e6e2] space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-sans text-[#161514]">
-                    <CheckCircle2 className="w-4 h-4 text-[#1f7a37] shrink-0" />
-                    <span>0% markup on ad spend. You link your card directly to Google & Meta.</span>
+                <div className="p-4 rounded-xl bg-[#0B0B0B] border border-white/[0.08] space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-sans text-[#A1A1A1]">
+                    <CheckCircle2 className="w-4 h-4 text-[#C8FF32] shrink-0" />
+                    <span>0% markup on ad spend. Direct billing via Google &amp; Meta.</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-sans text-[#161514]">
-                    <CheckCircle2 className="w-4 h-4 text-[#1f7a37] shrink-0" />
-                    <span>Calculations use conservative 45% closing rates on inbound high-intent leads.</span>
+                  <div className="flex items-center gap-2 text-xs font-sans text-[#A1A1A1]">
+                    <CheckCircle2 className="w-4 h-4 text-[#C8FF32] shrink-0" />
+                    <span>Projections assume conservative 45% closing rates on qualified leads.</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right 6 Columns: Projected Outputs HUD */}
             <div className="lg:col-span-6 flex flex-col justify-between">
-              <div className="p-8 sm:p-10 rounded-[32px] bg-[#161514] text-white shadow-xl relative overflow-hidden">
+              <div className="p-8 sm:p-10 rounded-[24px] bg-[#0B0B0B] border border-white/[0.09] text-white relative overflow-hidden">
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-                    <span className="text-xs font-mono font-bold text-[#f7ac4f] uppercase tracking-wider">
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/[0.08]">
+                    <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-wider">
                       Forecasted Monthly Outcomes
                     </span>
-                    <span className="text-xs font-mono text-white/70">
+                    <span className="text-xs font-mono text-[#777777]">
                       {ind.name}
                     </span>
                   </div>
 
-                  {/* 4 Metrics Grid */}
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    {/* Clicks */}
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                      <span className="text-[10px] font-mono text-white/60 uppercase block mb-1">
+                    <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.08]">
+                      <span className="text-[10px] font-mono text-[#777777] uppercase block mb-1">
                         High-Intent Clicks
                       </span>
-                      <div className="text-2xl sm:text-3xl font-display font-black text-white">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-white">
                         {estimatedClicks.toLocaleString('en-AU')}
                       </div>
-                      <span className="text-[10px] font-sans text-white/60">
+                      <span className="text-[10px] font-sans text-[#777777]">
                         Avg CPC: ${ind.cpc.toFixed(2)}
                       </span>
                     </div>
 
-                    {/* Bookings / Inquiries */}
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                      <span className="text-[10px] font-mono text-[#f7ac4f] uppercase block mb-1">
+                    <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.08]">
+                      <span className="text-[10px] font-mono text-[#C8FF32] uppercase block mb-1">
                         Qualified Inquiries
                       </span>
-                      <div className="text-2xl sm:text-3xl font-display font-black text-[#f7ac4f]">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#C8FF32]">
                         {estimatedInquiries.toLocaleString('en-AU')}
                       </div>
-                      <span className="text-[10px] font-sans text-white/60">
-                        {(ind.avgConversionRate * 100).toFixed(1)}% Conversion Rate
+                      <span className="text-[10px] font-sans text-[#777777]">
+                        {(ind.avgConversionRate * 100).toFixed(1)}% Conv Rate
                       </span>
                     </div>
 
-                    {/* Estimated Revenue */}
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                      <span className="text-[10px] font-mono text-white/60 uppercase block mb-1">
+                    <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.08]">
+                      <span className="text-[10px] font-mono text-[#777777] uppercase block mb-1">
                         Est. Gross Revenue
                       </span>
-                      <div className="text-2xl sm:text-3xl font-display font-black text-white">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-white">
                         ${estimatedRevenue.toLocaleString('en-AU')}
                       </div>
-                      <span className="text-[10px] font-sans text-white/60">
-                        Based on avg job value
+                      <span className="text-[10px] font-sans text-[#777777]">
+                        Avg client value
                       </span>
                     </div>
 
-                    {/* Target ROAS */}
-                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
-                      <span className="text-[10px] font-mono text-[#1f7a37] uppercase block mb-1">
+                    <div className="p-4 rounded-xl bg-[#171717] border border-white/[0.08]">
+                      <span className="text-[10px] font-mono text-[#C8FF32] uppercase block mb-1">
                         Estimated ROAS
                       </span>
-                      <div className="text-2xl sm:text-3xl font-display font-black text-[#1f7a37]">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-[#C8FF32]">
                         {calculatedRoas}x
                       </div>
-                      <span className="text-[10px] font-sans text-white/60">
+                      <span className="text-[10px] font-sans text-[#777777]">
                         Target: {ind.targetRoas}
                       </span>
                     </div>
                   </div>
 
-                  {/* Consultation Action */}
                   <Link
                     href="/contact"
-                    className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-sm sm:text-base transition-transform active:scale-95 shadow-md"
+                    className="btn-primary w-full inline-flex items-center justify-center gap-2 text-sm sm:text-base"
                   >
                     <span>Receive This Custom Forecast Free</span>
-                    <ArrowRight className="w-4 h-4 text-[#161514]" />
+                    <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
-
-                {/* Ambient glow */}
-                <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-[#f7ac4f]/15 blur-3xl pointer-events-none" />
               </div>
             </div>
-
           </div>
         </div>
       </div>

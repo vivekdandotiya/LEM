@@ -253,164 +253,79 @@ export function ServiceExecutionTree() {
   const selectedNode = TREE_NODES.find((n) => n.id === selectedNodeId) || TREE_NODES[0];
 
   return (
-    <section className="py-20 sm:py-32 bg-[#FAF8F5] text-[#161514] select-none border-b border-[#e8e6e2] relative overflow-hidden">
-      {/* Background Subtle Tech Grid */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(#161514 1px, transparent 1px), radial-gradient(#161514 1px, #FAF8F5 1px)',
-          backgroundSize: '32px 32px',
-        }}
-      />
-
+    <section className="py-20 sm:py-28 bg-[#0B0B0B] text-white select-none border-b border-white/[0.09] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        
-        {/* =========================================================================
-            1. SECTION HEADER
-            ========================================================================= */}
+        {/* 1. SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7ac4f]/15 border border-[#f7ac4f]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
               Multi-Service Execution Tree
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.06] mb-4">
-            How our services connect to scale revenue.
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
+            How our services connect to <span className="text-[#C8FF32]">scale revenue.</span>
           </h2>
-          <p className="font-sans text-base sm:text-lg text-[#5d5a55] leading-relaxed">
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed">
             Digital marketing does not work in silos. Our five core disciplines operate as an interconnected execution tree, compounding organic search equity, paid ad conversion, and brand authority.
           </p>
         </div>
 
-        {/* =========================================================================
-            2. INTERACTIVE SERVICE BRANCH FILTER BAR
-            ========================================================================= */}
+        {/* 2. INTERACTIVE SERVICE BRANCH FILTER BAR */}
         <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto pb-4 mb-12 sm:mb-16 scrollbar-none">
-          <button
-            onClick={() => setActiveBranch('all')}
-            className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-bold transition-all shadow-sm ${
-              activeBranch === 'all'
-                ? 'bg-[#161514] text-white shadow-md'
-                : 'bg-white text-[#5d5a55] hover:text-[#161514] border border-[#e8e6e2]'
-            }`}
-          >
-            🌲 Master Growth Tree
-          </button>
-
-          <button
-            onClick={() => setActiveBranch('seo')}
-            className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-bold transition-all shadow-sm flex items-center gap-1.5 ${
-              activeBranch === 'seo'
-                ? 'bg-[#1f7a37] text-white shadow-md'
-                : 'bg-white text-[#5d5a55] hover:text-[#161514] border border-[#e8e6e2]'
-            }`}
-          >
-            <Search className="w-3.5 h-3.5" />
-            <span>Search & SEO</span>
-          </button>
-
-          <button
-            onClick={() => setActiveBranch('ppc')}
-            className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-bold transition-all shadow-sm flex items-center gap-1.5 ${
-              activeBranch === 'ppc'
-                ? 'bg-[#2563eb] text-white shadow-md'
-                : 'bg-white text-[#5d5a55] hover:text-[#161514] border border-[#e8e6e2]'
-            }`}
-          >
-            <Target className="w-3.5 h-3.5" />
-            <span>Performance Ads (Meta & PPC)</span>
-          </button>
-
-          <button
-            onClick={() => setActiveBranch('web')}
-            className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-bold transition-all shadow-sm flex items-center gap-1.5 ${
-              activeBranch === 'web'
-                ? 'bg-[#b45309] text-white shadow-md'
-                : 'bg-white text-[#5d5a55] hover:text-[#161514] border border-[#e8e6e2]'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Web Architecture</span>
-          </button>
-
-          <button
-            onClick={() => setActiveBranch('social')}
-            className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-bold transition-all shadow-sm flex items-center gap-1.5 ${
-              activeBranch === 'social'
-                ? 'bg-[#7c3aed] text-white shadow-md'
-                : 'bg-white text-[#5d5a55] hover:text-[#161514] border border-[#e8e6e2]'
-            }`}
-          >
-            <Share2 className="w-3.5 h-3.5" />
-            <span>Social & Content</span>
-          </button>
-
-          <button
-            onClick={() => setActiveBranch('video')}
-            className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-bold transition-all shadow-sm flex items-center gap-1.5 ${
-              activeBranch === 'video'
-                ? 'bg-[#be185d] text-white shadow-md'
-                : 'bg-white text-[#5d5a55] hover:text-[#161514] border border-[#e8e6e2]'
-            }`}
-          >
-            <Video className="w-3.5 h-3.5" />
-            <span>Video & Studio</span>
-          </button>
+          {[
+            { id: 'all', label: 'All Disciplines', icon: null },
+            { id: 'seo', label: 'Search & SEO', icon: <Search className="w-3.5 h-3.5" /> },
+            { id: 'ppc', label: 'Performance Ads', icon: <Target className="w-3.5 h-3.5" /> },
+            { id: 'web', label: 'Web Architecture', icon: <Zap className="w-3.5 h-3.5" /> },
+            { id: 'social', label: 'Social & Content', icon: <Share2 className="w-3.5 h-3.5" /> },
+            { id: 'video', label: 'Video & Studio', icon: <Video className="w-3.5 h-3.5" /> },
+          ].map((tab) => {
+            const isSelected = activeBranch === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveBranch(tab.id as ServiceBranchId)}
+                className={`shrink-0 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-sans font-semibold transition-all flex items-center gap-1.5 ${
+                  isSelected
+                    ? 'bg-[#C8FF32] text-[#050505]'
+                    : 'bg-[#171717] text-[#A1A1A1] hover:text-white border border-white/[0.09]'
+                }`}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* =========================================================================
-            3. INTERACTIVE TREE WORKSPACE (Split Grid: Left Nodes Tree, Right Live Inspector)
-            ========================================================================= */}
+        {/* 3. INTERACTIVE TREE WORKSPACE */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* LEFT 7 COLS: The Visual Tree Branch Nodes */}
+          {/* LEFT 7 COLS */}
           <div className="lg:col-span-7 flex flex-col gap-4">
-            
-            {/* Tree Root Header Pill */}
-            <div className="p-4 rounded-2xl bg-[#161514] text-white flex items-center justify-between shadow-lg border border-white/10 mb-2">
+            <div className="p-4 rounded-2xl bg-[#171717] text-white flex items-center justify-between border border-white/[0.09] mb-2">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#f7ac4f] text-[#161514] flex items-center justify-center font-black">
+                <div className="w-9 h-9 rounded-xl bg-[#C8FF32] text-[#050505] flex items-center justify-center font-extrabold text-xs">
                   LE
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-bold text-[#f7ac4f] uppercase block">
+                  <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase block">
                     CENTRAL ENGINE HUB
                   </span>
-                  <h3 className="text-sm sm:text-base font-display font-extrabold text-white">
-                    Lead Edge Revenue Architecture
+                  <h3 className="text-sm sm:text-base font-display font-bold text-white">
+                    LeadEdge Revenue Architecture
                   </h3>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[11px] font-mono text-white/90">
-                <span className="w-2 h-2 rounded-full bg-[#1f7a37] animate-pulse" />
-                <span>5 Disciplinary Branches Active</span>
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#242424] text-[11px] font-mono text-[#A1A1A1] border border-white/[0.07]">
+                <span className="w-2 h-2 rounded-full bg-[#C8FF32]" />
+                <span>5 Branches Active</span>
               </div>
             </div>
 
-            {/* Tree Nodes List */}
-            {filteredNodes.map((node, index) => {
+            {filteredNodes.map((node) => {
               const isSelected = node.id === selectedNodeId;
-
-              // Service category badge color
-              const getServiceBadge = () => {
-                switch (node.service) {
-                  case 'seo':
-                    return 'bg-[#1f7a37]/10 text-[#1f7a37] border-[#1f7a37]/20';
-                  case 'ppc':
-                    return 'bg-[#2563eb]/10 text-[#2563eb] border-[#2563eb]/20';
-                  case 'web':
-                    return 'bg-[#b45309]/10 text-[#b45309] border-[#b45309]/20';
-                  case 'social':
-                    return 'bg-[#7c3aed]/10 text-[#7c3aed] border-[#7c3aed]/20';
-                  case 'video':
-                    return 'bg-[#be185d]/10 text-[#be185d] border-[#be185d]/20';
-                  default:
-                    return 'bg-amber-100 text-amber-800 border-amber-200';
-                }
-              };
 
               return (
                 <div
@@ -424,54 +339,50 @@ export function ServiceExecutionTree() {
                       setSelectedNodeId(node.id);
                     }
                   }}
-                  className={`group relative p-5 sm:p-6 rounded-[24px] border transition-all duration-200 cursor-pointer text-left flex flex-col justify-between ${
+                  className={`group relative p-5 sm:p-6 rounded-[20px] border transition-all duration-200 cursor-pointer text-left flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-white border-[#f7ac4f] ring-2 ring-[#f7ac4f]/30 shadow-lg translate-x-1.5'
-                      : 'bg-white hover:bg-[#FAF8F5] border-[#e8e6e2] shadow-sm hover:border-[#161514]/30'
+                      ? 'bg-[#171717] border-[#C8FF32] shadow-[0_0_24px_rgba(200,255,50,0.08)] translate-x-1'
+                      : 'bg-[#171717]/60 hover:bg-[#171717] border-white/[0.09] hover:border-white/25'
                   }`}
                 >
-                  {/* Tree Connector Stem */}
                   <div
                     className={`absolute -left-2.5 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full transition-all ${
-                      isSelected ? 'bg-[#f7ac4f] scale-150 ring-4 ring-[#f7ac4f]/20' : 'bg-[#d9d6d1]'
+                      isSelected ? 'bg-[#C8FF32] scale-150' : 'bg-[#383838]'
                     }`}
                   />
 
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-2">
                       <div className="flex items-center gap-2">
-                        <span
-                          className={`text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border ${getServiceBadge()}`}
-                        >
+                        <span className="text-[10px] font-grotesk font-semibold uppercase px-2.5 py-0.5 rounded-full border bg-[#242424] border-white/[0.08] text-[#C8FF32]">
                           {node.serviceName}
                         </span>
-                        <span className="text-[11px] font-mono font-bold text-[#b45309] bg-[#fef3c7] px-2 py-0.5 rounded-full">
+                        <span className="text-[11px] font-mono text-[#A1A1A1] bg-[#242424] px-2 py-0.5 rounded-full">
                           {node.deliverable}
                         </span>
                       </div>
-                      
-                      <span className="text-xs font-mono font-black text-[#161514] bg-[#FAF8F5] px-2.5 py-1 rounded-lg border border-[#e8e6e2]">
+
+                      <span className="text-xs font-mono font-bold text-white bg-[#0B0B0B] px-2.5 py-1 rounded-lg border border-white/[0.08]">
                         {node.metric}
                       </span>
                     </div>
 
-                    <h4 className="text-base sm:text-lg font-display font-extrabold text-[#161514] mb-1 group-hover:text-[#b45309] transition-colors">
+                    <h4 className="text-base sm:text-lg font-display font-bold text-white mb-1 group-hover:text-[#C8FF32] transition-colors">
                       {node.title}
                     </h4>
-                    <p className="text-xs sm:text-sm font-sans text-[#5d5a55] line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-sans text-[#A1A1A1] line-clamp-2 leading-relaxed">
                       {node.subtitle}
                     </p>
                   </div>
 
-                  {/* Tools Row */}
-                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-black/5 text-xs">
+                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-white/[0.07] text-xs">
                     <div className="flex items-center gap-1.5 overflow-hidden">
-                      <span className="text-[10px] font-mono font-bold text-[#8f8a82]">Stack:</span>
-                      <span className="text-[11px] font-mono text-[#5d5a55] truncate">
+                      <span className="text-[10px] font-mono text-[#777777]">Stack:</span>
+                      <span className="text-[11px] font-mono text-[#A1A1A1] truncate">
                         {node.tools.join(' · ')}
                       </span>
                     </div>
-                    <span className="text-[#f7ac4f] font-bold group-hover:translate-x-1 transition-transform">
+                    <span className="text-[#C8FF32] font-bold group-hover:translate-x-1 transition-transform">
                       →
                     </span>
                   </div>
@@ -480,30 +391,27 @@ export function ServiceExecutionTree() {
             })}
           </div>
 
-          {/* RIGHT 5 COLS: Interactive Detail Inspector (Sticky Card) */}
+          {/* RIGHT 5 COLS */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="p-6 sm:p-8 rounded-[32px] bg-[#161514] text-white shadow-2xl border border-white/10 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 rounded-[24px] bg-[#171717] text-white shadow-[0_20px_60px_rgba(0,0,0,0.45)] border border-white/[0.09] flex flex-col justify-between">
               <div>
-                {/* Header Tag */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono font-bold text-[#f7ac4f] uppercase tracking-wider">
+                  <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-wider">
                     DEEP EXECUTION BLUEPRINT
                   </span>
-                  <span className="text-[11px] font-mono text-white/70 bg-white/10 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-mono text-[#A1A1A1] bg-[#242424] px-2.5 py-0.5 rounded-full">
                     {selectedNode.serviceName}
                   </span>
                 </div>
 
-                {/* Node Title */}
                 <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight mb-2 leading-tight">
                   {selectedNode.title}
                 </h3>
-                <p className="text-sm font-sans text-[#d9d6d1] mb-6 leading-relaxed">
+                <p className="text-sm font-sans text-[#A1A1A1] mb-6 leading-relaxed">
                   {selectedNode.description}
                 </p>
 
-                {/* Large Visual Preview Box */}
-                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-black mb-6 border border-white/10 shadow-inner">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#0B0B0B] mb-6 border border-white/[0.09]">
                   <Image
                     src={selectedNode.image}
                     alt={selectedNode.title}
@@ -512,53 +420,48 @@ export function ServiceExecutionTree() {
                     className="object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* Floating Metric on Preview */}
+
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-mono">
-                    <span className="px-3 py-1 rounded-full bg-[#f7ac4f] text-[#161514] font-black shadow-md">
+                    <span className="px-3 py-1 rounded-full bg-[#C8FF32] text-[#050505] font-bold">
                       {selectedNode.metric}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white/90 border border-white/20">
+                    <span className="px-2.5 py-1 rounded-full bg-[#050505]/80 backdrop-blur-md text-white border border-white/15">
                       {selectedNode.deliverable}
                     </span>
                   </div>
                 </div>
 
-                {/* Key Deliverables Checkpoints */}
-                <div className="mb-6 p-4 rounded-xl bg-white/5 border border-white/10">
-                  <span className="text-xs font-mono font-bold text-white uppercase block mb-3">
+                <div className="mb-6 p-4 rounded-xl bg-[#0B0B0B] border border-white/[0.08]">
+                  <span className="text-xs font-grotesk font-semibold text-white uppercase block mb-3">
                     Technical Deliverables Included:
                   </span>
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2 text-xs font-sans text-[#d9d6d1]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1f7a37] shrink-0" />
+                    <div className="flex items-center gap-2 text-xs font-sans text-[#A1A1A1]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8FF32] shrink-0" />
                       <span>Zero keyword or ad group cannibalization</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-sans text-[#d9d6d1]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1f7a37] shrink-0" />
-                      <span>Dedicated enterprise tools: {selectedNode.tools.slice(0, 2).join(', ')}</span>
+                    <div className="flex items-center gap-2 text-xs font-sans text-[#A1A1A1]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8FF32] shrink-0" />
+                      <span>Enterprise stack: {selectedNode.tools.slice(0, 2).join(', ')}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-sans text-[#d9d6d1]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1f7a37] shrink-0" />
-                      <span>Transparent weekly closed-loop revenue reporting</span>
+                    <div className="flex items-center gap-2 text-xs font-sans text-[#A1A1A1]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8FF32] shrink-0" />
+                      <span>Transparent weekly revenue attribution</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Action Button */}
               <Link
                 href={selectedNode.href}
-                className="w-full py-4 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-sm tracking-tight transition-all duration-150 shadow-md text-center flex items-center justify-center gap-2 active:scale-95"
+                className="btn-primary w-full text-sm text-center flex items-center justify-center gap-2"
               >
-                <span>Explore {selectedNode.serviceName} Discipline</span>
+                <span>Explore {selectedNode.serviceName}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

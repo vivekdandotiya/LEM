@@ -68,7 +68,7 @@ export function CircleServiceRow({
   return (
     <div
       ref={rowRef}
-      className={`py-16 sm:py-24 border-b border-ink/10 last:border-b-0 ${className}`}
+      className={`py-16 sm:py-24 border-b border-white/[0.09] last:border-b-0 ${className}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div
@@ -83,28 +83,26 @@ export function CircleServiceRow({
             }`}
           >
             <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
-              {/* Animated SVG Brushed Gold Drawing Ring */}
+              {/* Animated SVG Electric Lime Drawing Ring */}
               <svg
                 className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none z-10"
                 viewBox="0 0 320 320"
                 aria-hidden="true"
               >
-                {/* Background Track */}
                 <circle
                   cx="160"
                   cy="160"
                   r={radius}
                   fill="none"
-                  stroke="rgba(176, 141, 87, 0.15)"
+                  stroke="rgba(200, 255, 50, 0.14)"
                   strokeWidth="3"
                 />
-                {/* Dynamic Gold Progress Arc */}
                 <circle
                   cx="160"
                   cy="160"
                   r={radius}
                   fill="none"
-                  stroke="#B08D57"
+                  stroke="#C8FF32"
                   strokeWidth="3.5"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeDashoffset}
@@ -114,7 +112,7 @@ export function CircleServiceRow({
               </svg>
 
               {/* Masked Circular Image */}
-              <div className="relative w-[calc(100%-24px)] h-[calc(100%-24px)] rounded-full overflow-hidden shadow-soft-lg border-2 border-white bg-charcoal">
+              <div className="relative w-[calc(100%-24px)] h-[calc(100%-24px)] rounded-full overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] border-2 border-white/10 bg-[#171717]">
                 <Image
                   src={imageSrc}
                   alt={imageAlt}
@@ -122,11 +120,11 @@ export function CircleServiceRow({
                   sizes="(max-width: 640px) 240px, (max-width: 1024px) 320px, 380px"
                   className="object-cover transition-transform duration-700 ease-out hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
               </div>
 
               {/* Number Badge */}
-              <div className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-11 h-11 rounded-full bg-ink text-ivory font-mono text-xs font-bold flex items-center justify-center border-2 border-white shadow-soft-sm z-20">
+              <div className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-11 h-11 rounded-full bg-[#C8FF32] text-[#050505] font-grotesk text-xs font-bold flex items-center justify-center border-2 border-[#0B0B0B] shadow-lg z-20">
                 0{index}
               </div>
             </div>
@@ -139,23 +137,23 @@ export function CircleServiceRow({
             }`}
           >
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-2 h-2 rounded-full bg-gold" aria-hidden="true" />
-              <span className="text-xs font-mono tracking-widest uppercase text-stone font-semibold">
-                0{index} / CORE SERVICE
+              <span className="w-1.5 h-1.5 bg-[#C8FF32]" aria-hidden="true" />
+              <span className="text-xs font-grotesk tracking-[0.2em] uppercase text-[#A1A1A1] font-semibold">
+                0{index} / CORE DISCIPLINE
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-4xl font-display font-extrabold text-ink tracking-tight leading-tight">
+            <h3 className="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">
               {title}
             </h3>
 
             {tagline && (
-              <p className="text-base sm:text-lg font-serif italic text-gold-deep mt-2">
+              <p className="text-base sm:text-lg font-sans font-medium text-[#C8FF32] mt-2">
                 {tagline}
               </p>
             )}
 
-            <p className="text-sm sm:text-base font-sans text-stone mt-4 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-base font-sans text-[#A1A1A1] mt-4 leading-relaxed max-w-xl">
               {description}
             </p>
 
@@ -165,7 +163,7 @@ export function CircleServiceRow({
                 {deliverables.map((item) => (
                   <span
                     key={item}
-                    className="px-3.5 py-1.5 rounded-full bg-white border border-ink/8 text-xs font-mono text-stone shadow-2xs"
+                    className="px-3.5 py-1.5 rounded-full bg-[#171717] border border-white/[0.09] text-xs font-sans text-[#A1A1A1]"
                   >
                     {item}
                   </span>

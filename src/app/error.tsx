@@ -15,17 +15,17 @@ export default function ErrorBoundary({
   }, [error]);
 
   return (
-    <div className="min-h-screen pt-36 pb-24 bg-surface-warm flex items-center justify-center px-4">
-      <div className="max-w-md w-full text-center flex flex-col items-center gap-6 p-8 rounded-card bg-white border border-charcoal-900/10 shadow-soft-lg">
-        <span className="text-xs font-mono tracking-widest uppercase text-red-600 font-semibold">
+    <div className="min-h-screen pt-36 pb-24 bg-[#0B0B0B] text-white flex items-center justify-center px-4">
+      <div className="max-w-md w-full text-center flex flex-col items-center gap-6 p-8 rounded-[20px] bg-[#171717] border border-white/[0.09] shadow-[0_20px_60px_rgba(0,0,0,0.40)]">
+        <span className="text-xs font-grotesk tracking-[0.2em] uppercase text-[#C8FF32] font-semibold">
           System Notice
         </span>
 
-        <h1 className="text-display-2 font-display font-medium text-charcoal-900 leading-none">
+        <h1 className="text-3xl font-display font-extrabold text-white leading-tight">
           Temporary Interruption
         </h1>
 
-        <p className="text-sm text-warmgray-600 leading-relaxed">
+        <p className="text-sm text-[#A1A1A1] leading-relaxed">
           An unexpected interface exception occurred while rendering this view. Our engineering team has received the diagnostic trace.
         </p>
 

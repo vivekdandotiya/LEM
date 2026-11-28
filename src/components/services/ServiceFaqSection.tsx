@@ -171,32 +171,28 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
   return (
     <section
       id="faq-section"
-      data-surface="light"
-      className="py-20 sm:py-28 bg-[#EFEBE2] border-b border-ink/10 select-none"
+      data-surface="dark"
+      className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09] select-none text-white"
     >
-      {/* Schema.org FAQPage structured data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Screen Reader Live Region */}
       <div role="status" aria-live="polite" className="sr-only">
         {srAnnouncement}
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="text-center pb-12">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-ink/15 text-xs font-mono uppercase tracking-widest text-[#0F1011] font-bold mb-3 shadow-2xs">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] font-semibold mb-3">
             FAQ
           </span>
-          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#0F1011] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
             Common questions, clear answers.
           </h2>
         </div>
 
-        {/* Optional Category Filter Pills */}
         {hasCategories && (
           <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
             {categories.map((cat) => {
@@ -206,10 +202,10 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
                   key={cat}
                   type="button"
                   onClick={() => handleCategoryChange(cat)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wide transition-all border ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-sans font-semibold tracking-wide transition-all border ${
                     isSelected
-                      ? 'bg-ink text-white border-ink shadow-sm'
-                      : 'bg-white text-ink border-ink/10 hover:border-ink/30'
+                      ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                      : 'bg-[#171717] text-[#A1A1A1] border-white/[0.09] hover:text-white'
                   }`}
                   aria-pressed={isSelected}
                 >
@@ -220,7 +216,6 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
           </div>
         )}
 
-        {/* FAQ Accordion List */}
         <div className="flex flex-col gap-3" role="region" aria-label={`${serviceTitle} Frequently Asked Questions`}>
           {visibleItems.map((faq, idx) => {
             const isOpen = openIds.has(faq.id);
@@ -231,8 +226,8 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
               <div
                 key={faq.id}
                 id={`faq-${itemSlug}`}
-                className={`rounded-[20px] bg-white border transition-all duration-300 overflow-hidden shadow-2xs ${
-                  isOpen ? 'border-[#B08D57]/40 ring-1 ring-[#B08D57]/20' : 'border-ink/10'
+                className={`rounded-[18px] bg-[#171717] border transition-all duration-300 overflow-hidden ${
+                  isOpen ? 'border-[#C8FF32]/40' : 'border-white/[0.09]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -243,37 +238,38 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
                     type="button"
                     onClick={() => toggleItem(faq.id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className="flex-1 py-5 px-6 sm:px-8 text-left flex items-center justify-between gap-4 font-display font-bold text-[17px] sm:text-lg text-[#0F1011] hover:text-[#5C4018] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="flex-1 py-5 px-6 sm:px-8 text-left flex items-center justify-between gap-4 font-display font-bold text-[17px] sm:text-lg text-white hover:text-[#C8FF32] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32]"
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${faq.id}`}
                     id={`faq-header-${faq.id}`}
                   >
                     <span>{faq.question}</span>
                     <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border border-ink/10 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180 bg-[#B08D57] text-white border-[#B08D57]' : 'bg-[#F6F3EC] text-[#57534E]'
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition-transform duration-300 ${
+                        isOpen
+                          ? 'rotate-180 bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                          : 'bg-[#242424] text-[#A1A1A1] border-white/[0.09]'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
                     </span>
                   </button>
 
-                  {/* Copy Link Affordance */}
                   <div className="pr-4 sm:pr-6 shrink-0">
                     <button
                       type="button"
                       onClick={(e) => copyLink(e, faq)}
-                      className="p-2 rounded-full text-[#78716C] hover:text-ink hover:bg-black/5 transition-colors relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="p-2 rounded-full text-[#777777] hover:text-white hover:bg-white/[0.06] transition-colors relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32]"
                       aria-label={`Copy direct link to question "${faq.question}"`}
                       title="Copy link to this answer"
                     >
                       {isCopied ? (
-                        <Check className="w-4 h-4 text-emerald-600" />
+                        <Check className="w-4 h-4 text-[#C8FF32]" />
                       ) : (
                         <LinkIcon className="w-4 h-4 opacity-70 group-hover:opacity-100" />
                       )}
                       {isCopied && (
-                        <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-ink text-white text-xs font-mono font-medium shadow-md pointer-events-none whitespace-nowrap">
+                        <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#C8FF32] text-[#050505] text-xs font-mono font-bold pointer-events-none whitespace-nowrap">
                           Copied!
                         </span>
                       )}
@@ -281,13 +277,12 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
                   </div>
                 </div>
 
-                {/* Answer with smooth height */}
                 {isOpen && (
                   <div
                     id={`faq-answer-${faq.id}`}
                     role="region"
                     aria-labelledby={`faq-header-${faq.id}`}
-                    className="px-6 sm:px-8 pb-6 pt-2 text-base font-sans text-[#3A3835] border-t border-ink/10 leading-relaxed animate-in fade-in-50 duration-200"
+                    className="px-6 sm:px-8 pb-6 pt-3 text-base font-sans text-[#A1A1A1] border-t border-white/[0.08] leading-relaxed"
                   >
                     {faq.answer}
                   </div>
@@ -297,23 +292,22 @@ export function ServiceFaqSection({ items, serviceTitle = 'Service' }: ServiceFa
           })}
         </div>
 
-        {/* Show More / Show Less Button */}
         {hasMore && (
           <div className="mt-8 text-center">
             <button
               type="button"
               onClick={toggleExpanded}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-ink/15 text-xs font-mono font-bold uppercase tracking-wider text-[#0F1011] hover:bg-[#F6F3EC] hover:border-ink/30 transition-all shadow-soft-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#171717] border border-white/[0.09] text-xs font-grotesk font-semibold uppercase tracking-wider text-white hover:border-[#C8FF32] transition-all active:scale-95"
               aria-expanded={isExpanded}
             >
               {isExpanded ? (
                 <>
-                  <Minus className="w-3.5 h-3.5 text-[#B08D57]" />
+                  <Minus className="w-3.5 h-3.5 text-[#C8FF32]" />
                   <span>Show fewer questions</span>
                 </>
               ) : (
                 <>
-                  <Plus className="w-3.5 h-3.5 text-[#B08D57]" />
+                  <Plus className="w-3.5 h-3.5 text-[#C8FF32]" />
                   <span>
                     Show more questions ({filteredItems.length - INITIAL_VISIBLE_COUNT} remaining)
                   </span>

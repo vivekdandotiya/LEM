@@ -203,238 +203,127 @@ export function ServiceApproachSection({
     : data.centerBottom;
 
   return (
-    <section className="relative w-full py-20 sm:py-28 bg-[#090A0B] text-white select-none overflow-hidden border-t border-b border-white/10">
-      {/* Background Subtle Tech Ambient Glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#f7ac4f]/5 rounded-full blur-[140px]" />
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              'radial-gradient(#ffffff 1px, transparent 1px), radial-gradient(#ffffff 1px, #090A0B 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
-      </div>
-
+    <section className="relative w-full py-20 sm:py-28 bg-[#050505] text-white select-none overflow-hidden border-t border-b border-white/[0.09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        
-        {/* =========================================================================
-            DESKTOP LAYOUT (lg+): Exact 4-Quadrant Central Hub Diagram with Connecting Vectors
-            ========================================================================= */}
+        {/* DESKTOP LAYOUT */}
         <div className="hidden lg:block relative min-h-[580px] w-full">
-          
           {/* CENTER CIRCULAR HUB */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-            <div className="relative w-72 h-72 rounded-full bg-[#161719] border-2 border-[#D4AF37]/50 shadow-[0_0_60px_rgba(212,175,55,0.18)] flex flex-col items-center justify-center text-center p-6 transition-transform duration-300 hover:scale-105">
-              {/* Inner Subtle Ring */}
-              <div className="absolute inset-3 rounded-full border border-white/10 pointer-events-none" />
-              
+            <div className="relative w-72 h-72 rounded-full bg-[#171717] border border-[#C8FF32]/40 shadow-[0_0_40px_rgba(200,255,50,0.08)] flex flex-col items-center justify-center text-center p-6 transition-transform duration-300 hover:scale-105">
+              <div className="absolute inset-3 rounded-full border border-white/[0.08] pointer-events-none" />
               <span className="text-xl font-display font-extrabold uppercase tracking-widest text-white leading-tight">
                 {data.centerTop}
               </span>
-              <span className="text-xl sm:text-2xl font-display font-black uppercase tracking-wider text-[#F7AC4F] mt-1 drop-shadow-sm leading-tight">
+              <span className="text-xl sm:text-2xl font-display font-extrabold uppercase tracking-wider text-[#C8FF32] mt-1 leading-tight">
                 {centerBottomText}
               </span>
             </div>
           </div>
 
-          {/* SVG CONNECTOR LINES (Desktop Radial Tree) */}
+          {/* SVG CONNECTOR LINES */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none z-10"
             viewBox="0 0 1000 580"
             fill="none"
             preserveAspectRatio="none"
           >
-            {/* Top-Left Connector */}
-            <path
-              d="M 400 240 L 320 130 L 270 130"
-              stroke="#D4AF37"
-              strokeWidth="2"
-              strokeOpacity="0.8"
-            />
-            <circle cx="270" cy="130" r="5" fill="#090A0B" stroke="#D4AF37" strokeWidth="2.5" />
+            <path d="M 400 240 L 320 130 L 270 130" stroke="#C8FF32" strokeWidth="1.75" strokeOpacity="0.6" />
+            <circle cx="270" cy="130" r="5" fill="#050505" stroke="#C8FF32" strokeWidth="2" />
 
-            {/* Top-Right Connector */}
-            <path
-              d="M 600 240 L 680 130 L 730 130"
-              stroke="#D4AF37"
-              strokeWidth="2"
-              strokeOpacity="0.8"
-            />
-            <circle cx="730" cy="130" r="5" fill="#090A0B" stroke="#D4AF37" strokeWidth="2.5" />
+            <path d="M 600 240 L 680 130 L 730 130" stroke="#C8FF32" strokeWidth="1.75" strokeOpacity="0.6" />
+            <circle cx="730" cy="130" r="5" fill="#050505" stroke="#C8FF32" strokeWidth="2" />
 
-            {/* Bottom-Left Connector */}
-            <path
-              d="M 400 340 L 320 450 L 270 450"
-              stroke="#D4AF37"
-              strokeWidth="2"
-              strokeOpacity="0.8"
-            />
-            <circle cx="270" cy="450" r="5" fill="#090A0B" stroke="#D4AF37" strokeWidth="2.5" />
+            <path d="M 400 340 L 320 450 L 270 450" stroke="#C8FF32" strokeWidth="1.75" strokeOpacity="0.6" />
+            <circle cx="270" cy="450" r="5" fill="#050505" stroke="#C8FF32" strokeWidth="2" />
 
-            {/* Bottom-Right Connector */}
-            <path
-              d="M 600 340 L 680 450 L 730 450"
-              stroke="#D4AF37"
-              strokeWidth="2"
-              strokeOpacity="0.8"
-            />
-            <circle cx="730" cy="450" r="5" fill="#090A0B" stroke="#D4AF37" strokeWidth="2.5" />
+            <path d="M 600 340 L 680 450 L 730 450" stroke="#C8FF32" strokeWidth="1.75" strokeOpacity="0.6" />
+            <circle cx="730" cy="450" r="5" fill="#050505" stroke="#C8FF32" strokeWidth="2" />
           </svg>
-
-          {/* 4 QUADRANT CONTENT CARDS */}
 
           {/* 1. TOP-LEFT */}
           <div className="absolute top-4 left-4 max-w-[290px] text-left z-20">
-            <h3 className="text-lg font-display font-black tracking-tight leading-tight uppercase">
+            <h3 className="text-lg font-display font-extrabold tracking-tight leading-tight uppercase">
               <span className="text-white block">{data.tenets.topLeft.titlePrimary}</span>
-              <span className="text-[#F7AC4F] italic block font-serif tracking-normal text-xl">
+              <span className="text-[#C8FF32] block text-xl">
                 {data.tenets.topLeft.titleSecondary}
               </span>
             </h3>
-            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-sans">
+            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1A1] leading-relaxed font-sans">
               {data.tenets.topLeft.description}
             </p>
           </div>
 
           {/* 2. TOP-RIGHT */}
           <div className="absolute top-4 right-4 max-w-[290px] text-right z-20">
-            <h3 className="text-lg font-display font-black tracking-tight leading-tight uppercase">
+            <h3 className="text-lg font-display font-extrabold tracking-tight leading-tight uppercase">
               <span className="text-white block">{data.tenets.topRight.titlePrimary}</span>
-              <span className="text-[#F7AC4F] italic block font-serif tracking-normal text-xl">
+              <span className="text-[#C8FF32] block text-xl">
                 {data.tenets.topRight.titleSecondary}
               </span>
             </h3>
-            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-sans">
+            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1A1] leading-relaxed font-sans">
               {data.tenets.topRight.description}
             </p>
           </div>
 
           {/* 3. BOTTOM-LEFT */}
           <div className="absolute bottom-4 left-4 max-w-[290px] text-left z-20">
-            <h3 className="text-lg font-display font-black tracking-tight leading-tight uppercase">
+            <h3 className="text-lg font-display font-extrabold tracking-tight leading-tight uppercase">
               <span className="text-white block">{data.tenets.bottomLeft.titlePrimary}</span>
-              <span className="text-[#F7AC4F] italic block font-serif tracking-normal text-xl">
+              <span className="text-[#C8FF32] block text-xl">
                 {data.tenets.bottomLeft.titleSecondary}
               </span>
             </h3>
-            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-sans">
+            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1A1] leading-relaxed font-sans">
               {data.tenets.bottomLeft.description}
             </p>
           </div>
 
           {/* 4. BOTTOM-RIGHT */}
           <div className="absolute bottom-4 right-4 max-w-[290px] text-right z-20">
-            <h3 className="text-lg font-display font-black tracking-tight leading-tight uppercase">
+            <h3 className="text-lg font-display font-extrabold tracking-tight leading-tight uppercase">
               <span className="text-white block">{data.tenets.bottomRight.titlePrimary}</span>
-              <span className="text-[#F7AC4F] italic block font-serif tracking-normal text-xl">
+              <span className="text-[#C8FF32] block text-xl">
                 {data.tenets.bottomRight.titleSecondary}
               </span>
             </h3>
-            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-sans">
+            <p className="mt-2.5 text-xs sm:text-sm text-[#A1A1A1] leading-relaxed font-sans">
               {data.tenets.bottomRight.description}
             </p>
           </div>
         </div>
 
-        {/* =========================================================================
-            MOBILE & TABLET LAYOUT (< lg): Fluid Vertical Stack with Golden Hub & Nodes
-            ========================================================================= */}
+        {/* MOBILE & TABLET LAYOUT */}
         <div className="lg:hidden flex flex-col items-center gap-8">
-          
-          {/* Mobile Center Hub */}
-          <div className="w-64 h-64 rounded-full bg-[#161719] border-2 border-[#D4AF37]/50 shadow-[0_0_40px_rgba(212,175,55,0.2)] flex flex-col items-center justify-center text-center p-6">
+          <div className="w-60 h-60 rounded-full bg-[#171717] border border-[#C8FF32]/40 flex flex-col items-center justify-center text-center p-6">
             <span className="text-lg font-display font-extrabold uppercase tracking-widest text-white leading-tight">
               {data.centerTop}
             </span>
-            <span className="text-lg font-display font-black uppercase tracking-wider text-[#F7AC4F] mt-1 leading-tight">
+            <span className="text-lg font-display font-extrabold uppercase tracking-wider text-[#C8FF32] mt-1 leading-tight">
               {centerBottomText}
             </span>
           </div>
 
-          {/* 4 Responsive Cards with Gold Accent Left Border & Node */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-xl">
-            
-            {/* Tenet 1 */}
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#D4AF37] bg-transparent" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37]">
-                  Principle 01
-                </span>
+            {[data.tenets.topLeft, data.tenets.topRight, data.tenets.bottomLeft, data.tenets.bottomRight].map((t, idx) => (
+              <div key={idx} className="p-5 rounded-2xl bg-[#171717] border border-white/[0.09] flex flex-col justify-between">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="w-2 h-2 rounded-full bg-[#C8FF32]" />
+                  <span className="text-[10px] font-grotesk font-semibold uppercase tracking-wider text-[#C8FF32]">
+                    Principle 0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="text-base font-display font-bold tracking-tight uppercase leading-snug">
+                  <span className="text-white">{t.titlePrimary} </span>
+                  <span className="text-[#C8FF32]">{t.titleSecondary}</span>
+                </h3>
+                <p className="mt-2 text-xs text-[#A1A1A1] leading-relaxed">
+                  {t.description}
+                </p>
               </div>
-              <h3 className="text-base font-display font-black tracking-tight uppercase leading-snug">
-                <span className="text-white">{data.tenets.topLeft.titlePrimary} </span>
-                <span className="text-[#F7AC4F] italic font-serif">
-                  {data.tenets.topLeft.titleSecondary}
-                </span>
-              </h3>
-              <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed">
-                {data.tenets.topLeft.description}
-              </p>
-            </div>
-
-            {/* Tenet 2 */}
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#D4AF37] bg-transparent" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37]">
-                  Principle 02
-                </span>
-              </div>
-              <h3 className="text-base font-display font-black tracking-tight uppercase leading-snug">
-                <span className="text-white">{data.tenets.topRight.titlePrimary} </span>
-                <span className="text-[#F7AC4F] italic font-serif">
-                  {data.tenets.topRight.titleSecondary}
-                </span>
-              </h3>
-              <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed">
-                {data.tenets.topRight.description}
-              </p>
-            </div>
-
-            {/* Tenet 3 */}
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#D4AF37] bg-transparent" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37]">
-                  Principle 03
-                </span>
-              </div>
-              <h3 className="text-base font-display font-black tracking-tight uppercase leading-snug">
-                <span className="text-white">{data.tenets.bottomLeft.titlePrimary} </span>
-                <span className="text-[#F7AC4F] italic font-serif">
-                  {data.tenets.bottomLeft.titleSecondary}
-                </span>
-              </h3>
-              <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed">
-                {data.tenets.bottomLeft.description}
-              </p>
-            </div>
-
-            {/* Tenet 4 */}
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 relative overflow-hidden flex flex-col justify-between">
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full border-2 border-[#D4AF37] bg-transparent" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#D4AF37]">
-                  Principle 04
-                </span>
-              </div>
-              <h3 className="text-base font-display font-black tracking-tight uppercase leading-snug">
-                <span className="text-white">{data.tenets.bottomRight.titlePrimary} </span>
-                <span className="text-[#F7AC4F] italic font-serif">
-                  {data.tenets.bottomRight.titleSecondary}
-                </span>
-              </h3>
-              <p className="mt-2 text-xs text-[#A1A1AA] leading-relaxed">
-                {data.tenets.bottomRight.description}
-              </p>
-            </div>
-
+            ))}
           </div>
         </div>
-
       </div>
     </section>
   );

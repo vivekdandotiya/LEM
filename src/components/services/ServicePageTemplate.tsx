@@ -541,41 +541,38 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       : ['Strategy', 'Execution', 'Optimization', 'Analytics', 'Reporting'];
 
   return (
-    <main className="overflow-hidden bg-[#F6F3EC] text-ink select-none">
+    <main className="overflow-hidden bg-[#0B0B0B] text-white select-none">
       {/* 1. Hero Section */}
-      <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-ink/10">
+      <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-white/[0.09] bg-[#050505]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Column: Heading & Deliverable Chips */}
             <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-mono uppercase tracking-widest text-stone w-fit shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
-                <span>Service · {service.number}</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] w-fit">
+                <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />
+                <span>Discipline · {service.number}</span>
               </div>
 
-              {/* Dynamic Animated Headline */}
               <HeroTextAnimation
                 headline={config.heroHeadline}
                 italicWord={config.heroItalicWord}
                 variant={config.animationVariant}
               />
 
-              <p className="text-base sm:text-lg font-sans text-stone max-w-xl leading-relaxed">
+              <p className="text-base sm:text-lg font-sans text-[#A1A1A1] max-w-xl leading-relaxed">
                 {config.heroTagline}
               </p>
 
-              {/* Deliverable Tags (Warm Ivory Pills) */}
               <div className="pt-2">
-                <span className="text-xs font-mono uppercase tracking-widest text-stone block mb-3 font-semibold">
+                <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#777777] block mb-3 font-semibold">
                   Core Deliverables
                 </span>
                 <div className="flex flex-wrap gap-2.5">
                   {displayChips.map((chip, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-mono font-semibold text-ink shadow-2xs hover:border-gold transition-colors"
+                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-white/[0.09] text-xs font-sans font-medium text-[#E5E5E5] hover:border-[#C8FF32]/50 transition-colors"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-gold" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#C8FF32]" />
                       <span>{chip}</span>
                     </span>
                   ))}
@@ -585,16 +582,15 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
               <div className="pt-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-ivory font-display font-bold text-sm tracking-wide uppercase transition-all duration-300 hover:bg-charcoal hover:shadow-soft-lg active:scale-95"
+                  className="btn-primary inline-flex items-center gap-2.5 text-sm font-semibold"
                 >
                   <span>Book Strategy Call</span>
-                  <ArrowRight className="w-4 h-4 text-gold" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
 
-            {/* Right Column: Hero Visual Photo */}
-            <div className="lg:col-span-5 relative aspect-[4/5] rounded-[28px] overflow-hidden border border-ink/10 shadow-soft-lg bg-charcoal">
+            <div className="lg:col-span-5 relative aspect-[4/5] rounded-[24px] overflow-hidden border border-white/[0.09] shadow-[0_20px_60px_rgba(0,0,0,0.45)] bg-[#171717]">
               <Image
                 src={config.heroImage}
                 alt={config.heroImageAlt}
@@ -603,39 +599,39 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 550px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-ivory text-xs font-mono">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/85 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white text-xs font-mono">
                 <span className="uppercase tracking-widest font-semibold">{service.shortTitle} Engine</span>
-                <span className="text-gold font-semibold">Active Practice</span>
+                <span className="text-[#C8FF32] font-semibold">Active Practice</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Key Value Highlights 3-Column Strip */}
+      {/* 2. Key Value Highlights */}
       {service.features && service.features.length >= 3 && (
-        <section className="py-12 sm:py-16 bg-white border-b border-ink/10">
+        <section className="py-12 sm:py-16 bg-[#0B0B0B] border-b border-white/[0.09]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {service.features.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="p-6 sm:p-7 rounded-[24px] bg-[#FAF8F5] border border-[#e8e6e2] shadow-xs flex flex-col justify-between hover:border-[#f7ac4f] transition-colors"
+                  className="p-6 sm:p-7 rounded-[20px] bg-[#171717] border border-white/[0.09] flex flex-col justify-between hover:border-[#C8FF32]/40 transition-all hover:-translate-y-1 shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
                 >
                   <div>
-                    <div className="w-9 h-9 rounded-full bg-[#f7ac4f] flex items-center justify-center text-xs font-mono font-black text-[#161514] mb-4 shadow-2xs">
+                    <div className="w-9 h-9 rounded-full bg-[#C8FF32] flex items-center justify-center text-xs font-grotesk font-bold text-[#050505] mb-4">
                       0{idx + 1}
                     </div>
-                    <h3 className="text-xl font-display font-black text-[#161514] mb-2 leading-snug">
+                    <h3 className="text-xl font-display font-bold text-white mb-2 leading-snug">
                       {feat.title}
                     </h3>
-                    <p className="text-xs sm:text-sm font-sans text-[#5d5a55] leading-relaxed">
+                    <p className="text-xs sm:text-sm font-sans text-[#A1A1A1] leading-relaxed">
                       {feat.description}
                     </p>
                   </div>
                   {feat.metric && (
-                    <div className="mt-4 pt-3 border-t border-black/5 text-[11px] font-mono font-bold text-[#b45309]">
+                    <div className="mt-4 pt-3 border-t border-white/[0.08] text-[11px] font-mono font-semibold text-[#C8FF32]">
                       {feat.metric}
                     </div>
                   )}
@@ -646,27 +642,26 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </section>
       )}
 
-      {/* 2b. Core Subservices Grid (Direct Links to Detailed Subpages) */}
+      {/* 2b. Core Subservices Grid */}
       {service.processSteps && service.processSteps.length > 0 && (
-        <section className="py-16 sm:py-24 bg-[#F6F3EC] border-b border-ink/10">
+        <section className="py-16 sm:py-24 bg-[#0B0B0B] border-b border-white/[0.09]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-ink/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/[0.09]">
               <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-stone block mb-2 font-bold">
+                <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#777777] block mb-2 font-semibold">
                   Dedicated Sub-Disciplines
                 </span>
-                <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-[#161514] tracking-tight">
+                <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
                   Types of {service.shortTitle} Services We Offer
                 </h2>
               </div>
-              <span className="text-xs font-mono text-[#b45309] font-bold">
+              <span className="text-xs font-mono text-[#C8FF32] font-semibold">
                 4 Core Sub-Pages Available →
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {service.processSteps.map((step, idx) => {
-                // Determine clean subpage link
                 const subSlugs: Record<string, string[]> = {
                   seo: ['on-page-seo', 'off-page-seo', 'local-seo', 'technical-seo'],
                   ppc: ['campaign-strategy', 'ad-creative-copy', 'tracking-pixel-capi', 'budget-scaling'],
@@ -697,28 +692,28 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                   <Link
                     key={idx}
                     href={href}
-                    className="group p-6 sm:p-8 rounded-[28px] bg-white border border-[#e8e6e2] shadow-xs hover:shadow-md hover:border-[#f7ac4f] transition-all flex flex-col justify-between"
+                    className="group p-6 sm:p-8 rounded-[20px] bg-[#171717] border border-white/[0.09] hover:border-[#C8FF32]/40 transition-all hover:-translate-y-1 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-mono font-bold text-[#b45309] uppercase tracking-wider">
+                        <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-wider">
                           Phase 0{idx + 1}
                         </span>
-                        <div className="w-7 h-7 rounded-full bg-[#f4f3f1] flex items-center justify-center text-[#161514] group-hover:bg-[#f7ac4f] transition-colors">
+                        <div className="w-8 h-8 rounded-full bg-[#242424] border border-white/[0.08] flex items-center justify-center text-white group-hover:bg-[#C8FF32] group-hover:text-[#050505] transition-colors">
                           <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" />
                         </div>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-display font-extrabold text-[#161514] mb-3 leading-snug group-hover:text-[#b45309] transition-colors">
+                      <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-3 leading-snug group-hover:text-[#C8FF32] transition-colors">
                         {step.title}
                       </h3>
-                      <p className="text-xs sm:text-sm font-sans text-[#5d5a55] leading-relaxed">
+                      <p className="text-xs sm:text-sm font-sans text-[#A1A1A1] leading-relaxed">
                         {step.description}
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-black/5 flex items-center justify-between text-xs font-bold text-[#161514]">
-                      <span>View full subpage & video breakdown</span>
-                      <span className="text-[#b45309] font-mono">Explore →</span>
+                    <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-medium text-[#A1A1A1]">
+                      <span>View full breakdown</span>
+                      <span className="text-[#C8FF32] font-mono">Explore →</span>
                     </div>
                   </Link>
                 );
@@ -728,70 +723,70 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </section>
       )}
 
-      {/* 2c. Dedicated Fit Comparison Table for PPC / Email Marketing */}
+      {/* 2c. Fit Matrix */}
       {service.slug === 'ppc' && (
-        <section className="py-16 sm:py-20 bg-white border-b border-ink/10">
+        <section className="py-16 sm:py-20 bg-[#050505] border-b border-white/[0.09]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <span className="text-xs font-mono font-bold text-[#b45309] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
                 Strategic Fit Matrix
               </span>
-              <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-[#161514] tracking-tight">
-                Which Meta Ads Setup Fits Your Business?
+              <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
+                Which Paid Media Setup Fits Your Business?
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-[24px] bg-[#FAF8F5] border border-[#e8e6e2] flex flex-col justify-between">
+              <div className="p-6 rounded-[20px] bg-[#171717] border border-white/[0.09] flex flex-col justify-between">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-white border border-black/10 text-[10px] font-mono font-bold text-[#161514] uppercase mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-[#242424] border border-white/[0.08] text-[10px] font-mono font-bold text-white uppercase mb-3 inline-block">
                     Option 01
                   </span>
-                  <h3 className="text-lg font-display font-bold text-[#161514] mb-2">
-                    Lead Generation & Calls
+                  <h3 className="text-lg font-display font-bold text-white mb-2">
+                    Lead Generation &amp; Calls
                   </h3>
-                  <p className="text-xs text-[#5d5a55] leading-relaxed mb-4">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed mb-4">
                     Best for clinics, accountants, contractors, and local services wanting qualified inbound inquiries directly into CRM.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-black/5 text-xs font-mono font-semibold text-[#1f7a37]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono font-semibold text-[#C8FF32]">
                   Target: High-Intent Inquiries
                 </div>
               </div>
 
-              <div className="p-6 rounded-[24px] bg-[#FAF8F5] border-2 border-[#f7ac4f] shadow-sm flex flex-col justify-between relative">
-                <span className="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#f7ac4f] text-[10px] font-mono font-black text-[#161514] uppercase">
+              <div className="p-6 rounded-[20px] bg-[#171717] border border-[#C8FF32]/50 shadow-[0_0_24px_rgba(200,255,50,0.08)] flex flex-col justify-between relative">
+                <span className="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#C8FF32] text-[10px] font-grotesk font-bold text-[#050505] uppercase">
                   Most Popular
                 </span>
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-white border border-black/10 text-[10px] font-mono font-bold text-[#161514] uppercase mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-[#242424] border border-white/[0.08] text-[10px] font-mono font-bold text-white uppercase mb-3 inline-block">
                     Option 02
                   </span>
-                  <h3 className="text-lg font-display font-bold text-[#161514] mb-2">
-                    E-Commerce Sales & Scale
+                  <h3 className="text-lg font-display font-bold text-white mb-2">
+                    E-Commerce Sales &amp; Scale
                   </h3>
-                  <p className="text-xs text-[#5d5a55] leading-relaxed mb-4">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed mb-4">
                     Best for DTC brands and online retailers requiring dynamic product ads, catalog retargeting, and scalable purchase ROAS.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-black/5 text-xs font-mono font-semibold text-[#b45309]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono font-semibold text-[#C8FF32]">
                   Target: Scalable Purchase ROAS
                 </div>
               </div>
 
-              <div className="p-6 rounded-[24px] bg-[#FAF8F5] border border-[#e8e6e2] flex flex-col justify-between">
+              <div className="p-6 rounded-[20px] bg-[#171717] border border-white/[0.09] flex flex-col justify-between">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-white border border-black/10 text-[10px] font-mono font-bold text-[#161514] uppercase mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-[#242424] border border-white/[0.08] text-[10px] font-mono font-bold text-white uppercase mb-3 inline-block">
                     Option 03
                   </span>
-                  <h3 className="text-lg font-display font-bold text-[#161514] mb-2">
-                    Event & Local Awareness
+                  <h3 className="text-lg font-display font-bold text-white mb-2">
+                    Event &amp; Local Awareness
                   </h3>
-                  <p className="text-xs text-[#5d5a55] leading-relaxed mb-4">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed mb-4">
                     Best for grand openings, webinars, seasonal ticket sales, and time-sensitive geographic promotions.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-black/5 text-xs font-mono font-semibold text-[#161514]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono font-semibold text-[#C8FF32]">
                   Target: Geographic Density
                 </div>
               </div>
@@ -801,68 +796,68 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       )}
 
       {service.slug === 'email-marketing' && (
-        <section className="py-16 sm:py-20 bg-white border-b border-ink/10">
+        <section className="py-16 sm:py-20 bg-[#050505] border-b border-white/[0.09]">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10">
-              <span className="text-xs font-mono font-bold text-[#b45309] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
                 Email Strategic Approach
               </span>
-              <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-[#161514] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
                 Which Email Approach Fits Your Goal?
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-6 rounded-[24px] bg-[#FAF8F5] border border-[#e8e6e2] flex flex-col justify-between">
+              <div className="p-6 rounded-[20px] bg-[#171717] border border-white/[0.09] flex flex-col justify-between">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-white border border-black/10 text-[10px] font-mono font-bold text-[#161514] uppercase mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-[#242424] border border-white/[0.08] text-[10px] font-mono font-bold text-white uppercase mb-3 inline-block">
                     Approach 01
                   </span>
-                  <h3 className="text-lg font-display font-bold text-[#161514] mb-2">
+                  <h3 className="text-lg font-display font-bold text-white mb-2">
                     Targeted Broadcast Campaigns
                   </h3>
-                  <p className="text-xs text-[#5d5a55] leading-relaxed mb-4">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed mb-4">
                     Periodic newsletters, product drops, holiday sales, and company announcements sent to curated segments.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-black/5 text-xs font-mono font-semibold text-[#1f7a37]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono font-semibold text-[#C8FF32]">
                   Deliverable: High-Impact Broadcasts
                 </div>
               </div>
 
-              <div className="p-6 rounded-[24px] bg-[#FAF8F5] border-2 border-[#f7ac4f] shadow-sm flex flex-col justify-between relative">
-                <span className="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#f7ac4f] text-[10px] font-mono font-black text-[#161514] uppercase">
+              <div className="p-6 rounded-[20px] bg-[#171717] border border-[#C8FF32]/50 shadow-[0_0_24px_rgba(200,255,50,0.08)] flex flex-col justify-between relative">
+                <span className="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#C8FF32] text-[10px] font-grotesk font-bold text-[#050505] uppercase">
                   Highest ROI
                 </span>
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-white border border-black/10 text-[10px] font-mono font-bold text-[#161514] uppercase mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-[#242424] border border-white/[0.08] text-[10px] font-mono font-bold text-white uppercase mb-3 inline-block">
                     Approach 02
                   </span>
-                  <h3 className="text-lg font-display font-bold text-[#161514] mb-2">
+                  <h3 className="text-lg font-display font-bold text-white mb-2">
                     Automated Behavioral Flows
                   </h3>
-                  <p className="text-xs text-[#5d5a55] leading-relaxed mb-4">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed mb-4">
                     Always-on welcome sequences, abandoned cart triggers, browse abandonment, and customer win-back flows.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-black/5 text-xs font-mono font-semibold text-[#b45309]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono font-semibold text-[#C8FF32]">
                   Deliverable: Compounding Automation
                 </div>
               </div>
 
-              <div className="p-6 rounded-[24px] bg-[#FAF8F5] border border-[#e8e6e2] flex flex-col justify-between">
+              <div className="p-6 rounded-[20px] bg-[#171717] border border-white/[0.09] flex flex-col justify-between">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-white border border-black/10 text-[10px] font-mono font-bold text-[#161514] uppercase mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-[#242424] border border-white/[0.08] text-[10px] font-mono font-bold text-white uppercase mb-3 inline-block">
                     Approach 03
                   </span>
-                  <h3 className="text-lg font-display font-bold text-[#161514] mb-2">
+                  <h3 className="text-lg font-display font-bold text-white mb-2">
                     Full Lifecycle Retention Engine
                   </h3>
-                  <p className="text-xs text-[#5d5a55] leading-relaxed mb-4">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed mb-4">
                     Complete subscriber migration, deliverability warming, VIP tiering, and ongoing conversion split testing.
                   </p>
                 </div>
-                <div className="pt-3 border-t border-black/5 text-xs font-mono font-semibold text-[#161514]">
+                <div className="pt-3 border-t border-white/[0.08] text-xs font-mono font-semibold text-[#C8FF32]">
                   Deliverable: End-to-End Retention
                 </div>
               </div>
@@ -872,19 +867,19 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       )}
 
       {/* 2. Editorial Statement */}
-      <section className="py-20 sm:py-24 bg-[#EFEBE2] border-b border-ink/10">
+      <section className="py-20 sm:py-24 bg-[#171717] border-b border-white/[0.09]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
-              <span className="text-xs font-mono uppercase tracking-widest text-stone block mb-3 font-semibold">
+              <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] block mb-3 font-semibold">
                 Strategic Foundation
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-ink tracking-tight leading-snug">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold text-white tracking-tight leading-snug">
                 {config.statementHeading}
               </h2>
             </div>
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <p className="text-base sm:text-lg font-sans text-stone leading-relaxed">
+              <p className="text-base sm:text-lg font-sans text-[#A1A1A1] leading-relaxed">
                 {config.statementText}
               </p>
             </div>
@@ -892,32 +887,32 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </div>
       </section>
 
-      {/* 3. Unique Step Photo Roadmap (Transition Style for Each Discipline) */}
+      {/* 3. Unique Step Photo Roadmap */}
       <StepPhotoSection
         style={config.stepTransitionStyle}
         serviceTitle={service.title}
         steps={config.steps}
       />
 
-      {/* 4. Signature Radial Methodology Diagram (User Reference Match) */}
+      {/* 4. Signature Radial Methodology Diagram */}
       <ServiceApproachSection slug={service.slug} />
 
       {/* 5. Three Selected Concept Work Cards */}
-      <section className="py-20 sm:py-28 bg-[#F6F3EC] border-b border-ink/10">
+      <section className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-ink/10 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/[0.09] mb-12">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-stone block mb-2 font-semibold">
+              <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#A1A1A1] block mb-2 font-semibold">
                 Selected Work
               </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-ink tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
                 Related concept{' '}
-                <span className="font-serif italic font-normal text-gold-deep">
+                <span className="text-[#C8FF32]">
                   executions.
                 </span>
               </h2>
             </div>
-            <div className="px-3.5 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-mono uppercase tracking-widest text-stone shadow-2xs">
+            <div className="px-3.5 py-1.5 rounded-full bg-[#171717] border border-white/[0.09] text-xs font-grotesk uppercase tracking-widest text-[#A1A1A1]">
               Direct Production
             </div>
           </div>
@@ -950,24 +945,24 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       />
 
       {/* 6. Final CTA Banner */}
-      <section className="py-24 sm:py-32 bg-charcoal text-ivory relative overflow-hidden" data-surface="dark">
+      <section className="py-24 sm:py-32 bg-[#050505] text-white relative overflow-hidden" data-surface="dark">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 text-center relative z-10">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-xs font-mono uppercase tracking-widest text-[#D9C29A] mb-6 border border-white/15">
-            <Sparkles className="w-3.5 h-3.5 text-[#D9C29A]" />
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] mb-6 border border-[#C8FF32]/25">
+            <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />
             <span>Next Steps</span>
           </span>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight mb-6 text-[#F6F3EC]">
-            Ready to scale your <span className="font-serif italic text-[#D9C29A]">growth?</span>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight mb-6 text-white">
+            Ready to scale your <span className="text-[#C8FF32]">growth?</span>
           </h2>
 
-          <p className="text-[#D6D3D1] text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+          <p className="text-[#A1A1A1] text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed">
             Schedule a confidential 30-minute growth architecture session with our directors.
           </p>
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-3 px-10 py-5 rounded-full bg-gold text-charcoal font-display font-extrabold text-base tracking-wide uppercase transition-all duration-300 hover:bg-gold-soft hover:shadow-gold active:scale-95 shadow-soft-lg"
+            className="btn-primary inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-base"
           >
             <span>Book Strategy Call</span>
             <ArrowRight className="w-5 h-5" />
@@ -975,7 +970,6 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
       <Lightbox
         item={lightboxItem}
         isOpen={Boolean(lightboxItem)}

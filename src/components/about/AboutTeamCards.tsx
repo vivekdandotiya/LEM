@@ -44,38 +44,32 @@ const TEAM_STEPS: TeamStep[] = [
 
 export function AboutTeamCards() {
   return (
-    <section className="py-24 sm:py-32 bg-[#F6F3EC] select-none border-b border-ink/10">
+    <section className="py-24 sm:py-32 bg-[#0B0B0B] select-none border-b border-white/[0.09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-ink/10 mb-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-white/[0.09] mb-14">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-gold" aria-hidden="true" />
-              <span className="text-xs font-mono tracking-widest uppercase text-stone font-semibold">
+              <span className="w-1.5 h-1.5 bg-[#C8FF32]" aria-hidden="true" />
+              <span className="text-xs font-grotesk tracking-[0.2em] uppercase text-[#A1A1A1] font-semibold">
                 HOW WE WORK
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-ink tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
               Four working stages.
             </h2>
           </div>
-          <p className="text-xs sm:text-sm font-sans text-stone max-w-xs leading-relaxed">
+          <p className="text-xs sm:text-sm font-sans text-[#A1A1A1] max-w-xs leading-relaxed">
             Our workflow unites clear strategy, data modeling, and practical execution.
           </p>
         </div>
 
-        {/* 4 Photo Paper Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {TEAM_STEPS.map((step, idx) => (
             <div
               key={step.number}
-              className="group relative rounded-[22px] overflow-hidden bg-white border border-ink/10 shadow-soft-sm hover:-translate-y-2 hover:border-gold/50 hover:shadow-soft-md transition-all duration-500 flex flex-col justify-between"
-              style={{
-                transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
+              className="group relative rounded-[20px] overflow-hidden bg-[#171717] border border-white/[0.09] shadow-[0_8px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] hover:-translate-y-1.5 hover:border-[#C8FF32]/35 transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Photo */}
-              <div className="relative w-full aspect-[4/5] bg-charcoal overflow-hidden">
+              <div className="relative w-full aspect-[4/5] bg-[#0B0B0B] overflow-hidden">
                 <Image
                   src={step.image}
                   alt={step.alt}
@@ -83,27 +77,26 @@ export function AboutTeamCards() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-50 group-hover:opacity-30 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent opacity-60" />
 
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-mono font-bold uppercase text-ink">
+                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#050505]/85 backdrop-blur-md border border-white/10 text-xs font-grotesk font-bold uppercase text-[#C8FF32]">
                   {step.number}
                 </div>
               </div>
 
-              {/* Text */}
-              <div className="p-5 bg-white flex flex-col justify-between flex-1">
+              <div className="p-5 bg-[#171717] flex flex-col justify-between flex-1">
                 <div>
-                  <h3 className="text-base sm:text-lg font-display font-bold text-ink group-hover:text-gold-deep transition-colors leading-snug mb-2">
+                  <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-[#C8FF32] transition-colors leading-snug mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-xs font-sans text-stone leading-relaxed">
+                  <p className="text-xs font-sans text-[#A1A1A1] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-ink/8 text-xs font-mono text-stone uppercase tracking-wider flex items-center justify-between">
+                <div className="pt-4 mt-4 border-t border-white/[0.08] text-xs font-grotesk text-[#777777] uppercase tracking-wider flex items-center justify-between">
                   <span>STAGE 0{idx + 1}</span>
-                  <span className="text-gold-deep font-semibold">ACTIVE</span>
+                  <span className="text-[#C8FF32] font-semibold">ACTIVE</span>
                 </div>
               </div>
             </div>

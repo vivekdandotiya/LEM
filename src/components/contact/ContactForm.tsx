@@ -202,41 +202,37 @@ export function ContactForm() {
 
   return (
     <div className="w-full">
-      <div className="rounded-[32px] bg-white border border-[#e8e6e2] shadow-xl p-6 sm:p-10 relative overflow-hidden">
-        
-        {/* =====================================================================
-            SUCCESS SCREEN
-            ===================================================================== */}
+      <div className="rounded-[24px] bg-[#171717] border border-white/[0.09] shadow-[0_20px_60px_rgba(0,0,0,0.40),inset_0_1px_0_rgba(255,255,255,0.05)] p-6 sm:p-10 relative overflow-hidden text-white">
         {status === 'success' ? (
           <div className="py-12 text-center flex flex-col items-center gap-4 animate-fadeIn">
-            <div className="w-16 h-16 rounded-full bg-[#1f7a37]/15 text-[#1f7a37] flex items-center justify-center mb-2">
+            <div className="w-16 h-16 rounded-full bg-[#C8FF32]/15 text-[#C8FF32] flex items-center justify-center mb-2 border border-[#C8FF32]/30">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309] bg-[#f7ac4f]/15 px-3 py-1 rounded-full">
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-wider text-[#C8FF32] bg-[#242424] border border-[#C8FF32]/30 px-3 py-1 rounded-full">
               Consultation Scheduled
             </span>
 
-            <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-[#161514]">
-              Brief Confirmed & In Review
+            <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+              Brief Confirmed &amp; In Review
             </h3>
 
-            <p className="text-sm font-sans text-[#5d5a55] max-w-lg leading-relaxed">
+            <p className="text-sm font-sans text-[#A1A1A1] max-w-lg leading-relaxed">
               {serverMessage}
             </p>
 
-            <div className="p-5 rounded-2xl bg-[#FAF8F5] border border-[#e8e6e2] text-xs font-sans text-[#161514] max-w-md text-left space-y-2 mt-4">
-              <div className="flex items-center justify-between font-mono pb-2 border-b border-[#e8e6e2]">
-                <span className="text-[#787570]">Assigned Partner:</span>
-                <span className="font-bold text-[#161514]">Senior Growth Director</span>
+            <div className="p-5 rounded-2xl bg-[#0B0B0B] border border-white/[0.09] text-xs font-sans text-white max-w-md w-full text-left space-y-2 mt-4">
+              <div className="flex items-center justify-between font-mono pb-2 border-b border-white/[0.08]">
+                <span className="text-[#777777]">Assigned Partner:</span>
+                <span className="font-bold text-white">Senior Growth Director</span>
               </div>
-              <div className="flex items-center justify-between font-mono pb-2 border-b border-[#e8e6e2]">
-                <span className="text-[#787570]">Evaluation SLA:</span>
-                <span className="font-bold text-[#1f7a37]">Within 24 Business Hours</span>
+              <div className="flex items-center justify-between font-mono pb-2 border-b border-white/[0.08]">
+                <span className="text-[#777777]">Evaluation SLA:</span>
+                <span className="font-bold text-[#C8FF32]">Within 24 Business Hours</span>
               </div>
               <div className="flex items-center justify-between font-mono">
-                <span className="text-[#787570]">Deliverable:</span>
-                <span className="font-bold text-[#b45309]">Custom Revenue Roadmap</span>
+                <span className="text-[#777777]">Deliverable:</span>
+                <span className="font-bold text-[#C8FF32]">Custom Revenue Roadmap</span>
               </div>
             </div>
 
@@ -255,32 +251,30 @@ export function ContactForm() {
                   formRenderTime: Date.now(),
                 });
               }}
-              className="mt-6 px-8 py-3.5 rounded-full bg-[#161514] text-white text-xs font-sans font-bold hover:bg-black transition-transform active:scale-95 shadow-md"
+              className="mt-6 px-8 py-3.5 rounded-full bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505] text-xs font-sans font-semibold transition-all active:scale-95"
             >
               Submit Another Brief
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-            
-            {/* Header with bdog badge */}
-            <div className="border-b border-[#e8e6e2] pb-5">
+            <div className="border-b border-white/[0.09] pb-5">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309] bg-[#f7ac4f]/15 px-3 py-1 rounded-full">
+                <span className="text-xs font-grotesk font-semibold uppercase tracking-wider text-[#C8FF32] bg-[#242424] border border-[#C8FF32]/25 px-3 py-1 rounded-full">
                   Executive Consultation Brief
                 </span>
-                <span className="text-xs font-mono text-[#787570]">
+                <span className="text-xs font-mono text-[#777777]">
                   SLA: 24h Review
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-[#161514] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight">
                 Tell us about your business goals.
               </h2>
             </div>
 
             {/* Consultation Intent Mode Switcher */}
             <div>
-              <label className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider block mb-2.5">
+              <label className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider block mb-2.5">
                 1. Select Consultation Focus
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -289,15 +283,15 @@ export function ContactForm() {
                   onClick={() => handleIntentChange('blueprint')}
                   className={`p-3 rounded-2xl border text-left transition-all ${
                     intent === 'blueprint'
-                      ? 'bg-[#161514] text-white border-[#161514] shadow-md'
-                      : 'bg-[#FAF8F5] text-[#5d5a55] border-[#e8e6e2] hover:border-[#161514]/30'
+                      ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                      : 'bg-[#0B0B0B] text-[#A1A1A1] border-white/[0.09] hover:border-white/25'
                   }`}
                 >
                   <span className="text-xs font-display font-bold block mb-0.5">
-                    🚀 Free Blueprint Audit
+                    Free Blueprint Audit
                   </span>
                   <span className="text-[10px] font-sans opacity-80 block leading-tight">
-                    Search, ads & web diagnosis
+                    Search, ads &amp; web diagnosis
                   </span>
                 </button>
 
@@ -306,15 +300,15 @@ export function ContactForm() {
                   onClick={() => handleIntentChange('retainer')}
                   className={`p-3 rounded-2xl border text-left transition-all ${
                     intent === 'retainer'
-                      ? 'bg-[#161514] text-white border-[#161514] shadow-md'
-                      : 'bg-[#FAF8F5] text-[#5d5a55] border-[#e8e6e2] hover:border-[#161514]/30'
+                      ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                      : 'bg-[#0B0B0B] text-[#A1A1A1] border-white/[0.09] hover:border-white/25'
                   }`}
                 >
                   <span className="text-xs font-display font-bold block mb-0.5">
-                    💼 Growth Retainer
+                    Growth Retainer
                   </span>
                   <span className="text-[10px] font-sans opacity-80 block leading-tight">
-                    Multi-channel execution tree
+                    Multi-channel execution
                   </span>
                 </button>
 
@@ -323,27 +317,26 @@ export function ContactForm() {
                   onClick={() => handleIntentChange('rescue')}
                   className={`p-3 rounded-2xl border text-left transition-all ${
                     intent === 'rescue'
-                      ? 'bg-[#161514] text-white border-[#161514] shadow-md'
-                      : 'bg-[#FAF8F5] text-[#5d5a55] border-[#e8e6e2] hover:border-[#161514]/30'
+                      ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                      : 'bg-[#0B0B0B] text-[#A1A1A1] border-white/[0.09] hover:border-white/25'
                   }`}
                 >
                   <span className="text-xs font-display font-bold block mb-0.5">
-                    ⚡ Campaign Rescue
+                    Campaign Rescue
                   </span>
                   <span className="text-[10px] font-sans opacity-80 block leading-tight">
-                    Fix CPA spikes & tracking
+                    Fix CPA spikes &amp; tracking
                   </span>
                 </button>
               </div>
             </div>
 
-            {/* Error Banner */}
             {status === 'error' && (
               <div
                 role="alert"
-                className="p-4 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-800 flex items-start gap-3"
+                className="p-4 rounded-2xl bg-red-950/50 border border-red-500/40 text-xs text-red-200 flex items-start gap-3"
               >
-                <AlertCircle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                 <div className="flex-1">
                   <span className="font-bold block mb-0.5">Submission Notice:</span>
                   <span>{serverMessage}</span>
@@ -351,7 +344,6 @@ export function ContactForm() {
               </div>
             )}
 
-            {/* Hidden honeypot */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="form-hp">Leave this empty</label>
               <input
@@ -370,10 +362,10 @@ export function ContactForm() {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="fullName"
-                  className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider flex items-center justify-between"
+                  className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider flex items-center justify-between"
                 >
                   <span>Full Name</span>
-                  <span className="text-[11px] font-sans text-red-600">*</span>
+                  <span className="text-[11px] font-sans text-[#C8FF32]">*</span>
                 </label>
                 <input
                   id="fullName"
@@ -384,12 +376,12 @@ export function ContactForm() {
                   placeholder="e.g. Julian Vance"
                   value={formData.fullName}
                   onChange={handleChange}
-                  className={`px-4 py-3 rounded-2xl bg-[#FAF8F5] border text-sm text-[#161514] placeholder-[#787570] focus:outline-none focus:ring-2 focus:ring-[#f7ac4f] transition-all ${
-                    fieldErrors.fullName ? 'border-red-500' : 'border-[#e8e6e2]'
+                  className={`px-4 py-3 rounded-xl bg-[#0B0B0B] border text-sm text-white placeholder-[#777777] focus:outline-none focus:border-[#C8FF32] transition-all ${
+                    fieldErrors.fullName ? 'border-red-500' : 'border-white/[0.09]'
                   }`}
                 />
                 {fieldErrors.fullName && (
-                  <span className="text-xs text-red-600 font-mono mt-0.5">
+                  <span className="text-xs text-red-400 font-mono mt-0.5">
                     {fieldErrors.fullName}
                   </span>
                 )}
@@ -398,10 +390,10 @@ export function ContactForm() {
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="email"
-                  className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider flex items-center justify-between"
+                  className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider flex items-center justify-between"
                 >
                   <span>Business Email</span>
-                  <span className="text-[11px] font-sans text-red-600">*</span>
+                  <span className="text-[11px] font-sans text-[#C8FF32]">*</span>
                 </label>
                 <input
                   id="email"
@@ -409,30 +401,30 @@ export function ContactForm() {
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="name@company.com.au"
+                  placeholder="name@company.com"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`px-4 py-3 rounded-2xl bg-[#FAF8F5] border text-sm text-[#161514] placeholder-[#787570] focus:outline-none focus:ring-2 focus:ring-[#f7ac4f] transition-all ${
-                    fieldErrors.email ? 'border-red-500' : 'border-[#e8e6e2]'
+                  className={`px-4 py-3 rounded-xl bg-[#0B0B0B] border text-sm text-white placeholder-[#777777] focus:outline-none focus:border-[#C8FF32] transition-all ${
+                    fieldErrors.email ? 'border-red-500' : 'border-white/[0.09]'
                   }`}
                 />
                 {fieldErrors.email && (
-                  <span className="text-xs text-red-600 font-mono mt-0.5">
+                  <span className="text-xs text-red-400 font-mono mt-0.5">
                     {fieldErrors.email}
                   </span>
                 )}
               </div>
             </div>
 
-            {/* Company / Website Domain Input */}
+            {/* Company / Website */}
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="companyOrWebsite"
-                className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider flex items-center justify-between"
+                className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider flex items-center justify-between"
               >
                 <span>Company or Website Address</span>
-                <span className="text-xs font-sans text-[#787570] font-normal">
-                  (Recommended for immediate audit)
+                <span className="text-xs font-sans text-[#777777] font-normal normal-case">
+                  Recommended for immediate audit
                 </span>
               </label>
               <input
@@ -440,16 +432,16 @@ export function ContactForm() {
                 name="companyOrWebsite"
                 type="text"
                 autoComplete="url"
-                placeholder="e.g. yourbusiness.com.au"
+                placeholder="e.g. yourbusiness.com"
                 value={formData.companyOrWebsite}
                 onChange={handleChange}
-                className="px-4 py-3 rounded-2xl bg-[#FAF8F5] border border-[#e8e6e2] text-sm text-[#161514] placeholder-[#787570] focus:outline-none focus:ring-2 focus:ring-[#f7ac4f] transition-all"
+                className="px-4 py-3 rounded-xl bg-[#0B0B0B] border border-white/[0.09] text-sm text-white placeholder-[#777777] focus:outline-none focus:border-[#C8FF32] transition-all"
               />
             </div>
 
-            {/* Interactive Service Visual Pill Selector */}
+            {/* Service Selector */}
             <div>
-              <label className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider block mb-2.5">
+              <label className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider block mb-2.5">
                 2. Primary Service Discipline
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -461,19 +453,18 @@ export function ContactForm() {
                       key={svc.id}
                       type="button"
                       onClick={() => handleSelectService(svc.id)}
-                      className={`p-3 rounded-2xl border text-left transition-all ${
+                      className={`p-3 rounded-xl border text-left transition-all ${
                         isSelected
-                          ? 'bg-white border-[#f7ac4f] ring-2 ring-[#f7ac4f]/30 shadow-md'
-                          : 'bg-[#FAF8F5] border-[#e8e6e2] text-[#5d5a55] hover:border-[#161514]/30'
+                          ? 'bg-[#242424] border-[#C8FF32] shadow-[0_0_24px_rgba(200,255,50,0.08)]'
+                          : 'bg-[#0B0B0B] border-white/[0.09] text-[#A1A1A1] hover:border-white/25'
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-base">{svc.icon}</span>
-                        <span className="text-xs font-display font-extrabold text-[#161514] leading-tight">
+                        <span className={`text-xs font-display font-bold leading-tight ${isSelected ? 'text-[#C8FF32]' : 'text-white'}`}>
                           {svc.label}
                         </span>
                       </div>
-                      <span className="text-[10px] font-sans text-[#787570] block leading-tight line-clamp-1">
+                      <span className="text-[10px] font-sans text-[#777777] block leading-tight line-clamp-1">
                         {svc.shortDesc}
                       </span>
                     </button>
@@ -482,10 +473,10 @@ export function ContactForm() {
               </div>
             </div>
 
-            {/* Australian Budget Tier Selector (AUD) */}
+            {/* Budget Tier Selector */}
             <div>
-              <label className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider block mb-2.5">
-                3. Anticipated Monthly Investment (AUD)
+              <label className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider block mb-2.5">
+                3. Anticipated Monthly Investment
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {BUDGET_OPTIONS.map((b) => {
@@ -496,22 +487,22 @@ export function ContactForm() {
                       key={b.id}
                       type="button"
                       onClick={() => handleSelectBudget(b.id)}
-                      className={`p-2.5 rounded-2xl border text-left transition-all ${
+                      className={`p-2.5 rounded-xl border text-left transition-all ${
                         isSelected
-                          ? 'bg-[#161514] text-white border-[#161514] shadow-sm'
-                          : 'bg-[#FAF8F5] border-[#e8e6e2] text-[#5d5a55] hover:border-[#161514]/30'
+                          ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
+                          : 'bg-[#0B0B0B] border-white/[0.09] text-[#A1A1A1] hover:border-white/25'
                       }`}
                     >
                       <span
                         className={`text-xs font-mono font-bold block ${
-                          isSelected ? 'text-[#f7ac4f]' : 'text-[#161514]'
+                          isSelected ? 'text-[#050505]' : 'text-white'
                         }`}
                       >
                         {b.label}
                       </span>
                       <span
                         className={`text-[10px] font-sans block ${
-                          isSelected ? 'text-white/70' : 'text-[#787570]'
+                          isSelected ? 'text-[#050505]/75' : 'text-[#777777]'
                         }`}
                       >
                         {b.detail}
@@ -526,10 +517,10 @@ export function ContactForm() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="projectDetails"
-                className="text-xs font-mono font-bold uppercase text-[#161514] tracking-wider flex items-center justify-between"
+                className="text-xs font-grotesk font-semibold uppercase text-[#A1A1A1] tracking-wider flex items-center justify-between"
               >
-                <span>Project Objectives & Context</span>
-                <span className="text-[11px] font-sans text-red-600">*</span>
+                <span>Project Objectives &amp; Context</span>
+                <span className="text-[11px] font-sans text-[#C8FF32]">*</span>
               </label>
               <textarea
                 id="projectDetails"
@@ -539,12 +530,12 @@ export function ContactForm() {
                 placeholder="Tell us about your current challenges, target locations, or key revenue goals..."
                 value={formData.projectDetails}
                 onChange={handleChange}
-                className={`p-4 rounded-2xl bg-[#FAF8F5] border text-sm text-[#161514] placeholder-[#787570] focus:outline-none focus:ring-2 focus:ring-[#f7ac4f] transition-all resize-none ${
-                  fieldErrors.projectDetails ? 'border-red-500' : 'border-[#e8e6e2]'
+                className={`p-4 rounded-xl bg-[#0B0B0B] border text-sm text-white placeholder-[#777777] focus:outline-none focus:border-[#C8FF32] transition-all resize-none ${
+                  fieldErrors.projectDetails ? 'border-red-500' : 'border-white/[0.09]'
                 }`}
               />
               {fieldErrors.projectDetails && (
-                <span className="text-xs text-red-600 font-mono mt-0.5">
+                <span className="text-xs text-red-400 font-mono mt-0.5">
                   {fieldErrors.projectDetails}
                 </span>
               )}
@@ -555,21 +546,19 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full py-4 px-8 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-base transition-transform active:scale-95 shadow-lg flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-4 px-8 rounded-full bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505] font-sans font-semibold text-base transition-all hover:-translate-y-0.5 shadow-[0_0_24px_rgba(200,255,50,0.12)] flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <span>{status === 'loading' ? 'Evaluating brief...' : 'Transmit Strategic Brief'}</span>
-                <ArrowRight className="w-4 h-4 text-[#161514]" />
+                <ArrowRight className="w-4 h-4 text-[#050505]" />
               </button>
 
-              <div className="mt-3 flex items-center justify-center gap-2 text-xs font-sans text-[#787570]">
-                <ShieldCheck className="w-4 h-4 text-[#1f7a37]" />
-                <span>NDA & Confidentiality Protected · Zero Sales Reps Calling</span>
+              <div className="mt-3 flex items-center justify-center gap-2 text-xs font-sans text-[#777777]">
+                <ShieldCheck className="w-4 h-4 text-[#C8FF32]" />
+                <span>NDA &amp; Confidentiality Protected · Zero Sales Reps Calling</span>
               </div>
             </div>
-
           </form>
         )}
-
       </div>
     </div>
   );

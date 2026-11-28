@@ -70,11 +70,10 @@ export function BlogListingView() {
       <section className="mb-20">
         <Link
           href={`/blog/${featuredPost.slug}`}
-          className="group block rounded-[28px] overflow-hidden border border-ink/10 bg-white shadow-soft-md transition-all duration-300 hover:shadow-soft-lg hover:border-gold/50"
+          className="group block rounded-[24px] overflow-hidden border border-white/[0.09] bg-[#171717] shadow-[0_20px_60px_rgba(0,0,0,0.40)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C8FF32]/40"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Visual Cover */}
-            <div className="lg:col-span-7 relative aspect-[16/10] min-h-[320px] sm:min-h-[420px] overflow-hidden bg-charcoal">
+            <div className="lg:col-span-7 relative aspect-[16/10] min-h-[320px] sm:min-h-[420px] overflow-hidden bg-[#0B0B0B]">
               <Image
                 src="/images/pages/P12-blog-featured-16x9.webp"
                 alt="Featured Editorial Analysis"
@@ -83,41 +82,40 @@ export function BlogListingView() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 750px"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent lg:hidden" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent lg:hidden" />
               <div className="absolute top-4 left-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-mono uppercase tracking-widest text-ink font-semibold border border-ink/5 shadow-2xs">
-                  <Sparkles className="w-3 h-3 text-gold" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#050505]/90 backdrop-blur-md text-xs font-grotesk uppercase tracking-widest text-[#C8FF32] font-semibold border border-[#C8FF32]/30">
+                  <Sparkles className="w-3 h-3 text-[#C8FF32]" />
                   <span>Featured Analysis</span>
                 </span>
               </div>
             </div>
 
-            {/* Content Column */}
-            <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-ink/10 bg-white">
+            <div className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/[0.09] bg-[#171717]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-stone uppercase tracking-wider mb-4">
-                  <span className="text-gold-deep font-bold">{featuredPost.category}</span>
+                <div className="flex items-center gap-2 text-xs font-mono text-[#777777] uppercase tracking-wider mb-4">
+                  <span className="text-[#C8FF32] font-bold">{featuredPost.category}</span>
                   <span>·</span>
                   <span>{featuredPost.author}</span>
                   <span>·</span>
                   <span>{featuredPost.readTime}</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-ink tracking-tight leading-tight mb-4 group-hover:text-gold-deep transition-colors">
+                <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-white tracking-tight leading-tight mb-4 group-hover:text-[#C8FF32] transition-colors">
                   {shortPostData[featuredPost.slug]?.title || featuredPost.title}
                 </h2>
 
-                <p className="text-sm sm:text-base font-sans text-stone leading-relaxed mb-6">
+                <p className="text-sm sm:text-base font-sans text-[#A1A1A1] leading-relaxed mb-6">
                   {shortPostData[featuredPost.slug]?.excerpt || featuredPost.excerpt}
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-ink/10 flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-widest text-ink font-bold flex items-center gap-2 group-hover:text-gold-deep transition-colors">
+              <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between">
+                <span className="text-xs font-grotesk uppercase tracking-widest text-white font-semibold flex items-center gap-2 group-hover:text-[#C8FF32] transition-colors">
                   <span>Read Analysis</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-ivory border border-ink/10 text-stone">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#242424] border border-white/[0.08] text-[#A1A1A1]">
                   {featuredPost.date}
                 </span>
               </div>
@@ -127,8 +125,8 @@ export function BlogListingView() {
       </section>
 
       {/* 2. Category Filter Buttons */}
-      <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-ink/10">
-        <span className="text-xs font-mono tracking-widest uppercase text-stone mr-2 font-semibold">
+      <div className="flex flex-wrap items-center gap-2 pb-8 border-b border-white/[0.09]">
+        <span className="text-xs font-grotesk tracking-widest uppercase text-[#777777] mr-2 font-semibold">
           Topic Filter:
         </span>
         {blogCategories.map((category) => {
@@ -140,10 +138,10 @@ export function BlogListingView() {
               type="button"
               aria-pressed={isSelected}
               onClick={() => handleCategoryChange(category)}
-              className={`px-4 py-2 rounded-full text-xs font-mono transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+              className={`px-4 py-2 rounded-full text-xs font-sans font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32] ${
                 isSelected
-                  ? 'bg-ink text-ivory font-bold shadow-soft-sm'
-                  : 'bg-white text-stone hover:text-ink hover:bg-ivory border border-ink/10'
+                  ? 'bg-[#C8FF32] text-[#050505] font-semibold'
+                  : 'bg-[#171717] text-[#A1A1A1] hover:text-white border border-white/[0.09]'
               }`}
             >
               {category}
@@ -153,7 +151,7 @@ export function BlogListingView() {
       </div>
 
       {/* 3. Three-Column Grid */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-12">
+      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pt-12">
         <AnimatePresence>
           {filteredPosts.map((post) => {
             const coverImg = blogCovers[post.slug] || '/images/pages/P13-blog-seo-16x10.webp';
@@ -173,12 +171,10 @@ export function BlogListingView() {
               >
                 <Link
                   href={`/blog/${post.slug}`}
-                  data-surface="light"
-                  className="rounded-[24px] bg-white border border-ink/10 p-6 flex flex-col justify-between group h-full text-ink shadow-soft-sm hover:shadow-soft-md hover:border-gold/50 transition-all duration-300"
+                  className="rounded-[20px] bg-[#171717] border border-white/[0.09] p-6 flex flex-col justify-between group h-full text-white shadow-[0_8px_24px_rgba(0,0,0,0.25),inset_0_1px_0_rgba(255,255,255,0.05)] hover:-translate-y-1 hover:border-[#C8FF32]/40 transition-all duration-300"
                 >
                   <div>
-                    {/* Thumbnail Frame */}
-                    <div className="relative w-full aspect-[16/10] rounded-[18px] overflow-hidden mb-5 border border-ink/10 bg-charcoal">
+                    <div className="relative w-full aspect-[16/10] rounded-[14px] overflow-hidden mb-5 border border-white/[0.08] bg-[#0B0B0B]">
                       <Image
                         src={coverImg}
                         alt={`${shortInfo.title} cover`}
@@ -186,34 +182,31 @@ export function BlogListingView() {
                         sizes="(max-width: 768px) 100vw, 400px"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
-                      <div className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-mono font-semibold text-ink tracking-wider uppercase border border-ink/10">
+                      <div className="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-[#050505]/90 backdrop-blur-md text-xs font-grotesk font-semibold text-[#C8FF32] tracking-wider uppercase border border-white/10">
                         {post.category}
                       </div>
                     </div>
 
-                    {/* Metadata */}
-                    <div className="flex items-center gap-2 text-xs font-mono text-ink/80 uppercase tracking-wider mb-2 font-medium">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#777777] uppercase tracking-wider mb-2">
                       <span>{post.author}</span>
                       <span>·</span>
                       <span>{post.readTime}</span>
                     </div>
 
-                    {/* Title */}
-                    <h3 className="text-xl font-display font-bold text-ink mb-2 group-hover:text-gold-deep transition-colors">
+                    <h3 className="text-xl font-display font-bold text-white mb-2 group-hover:text-[#C8FF32] transition-colors">
                       {shortInfo.title}
                     </h3>
 
-                    {/* Excerpt */}
-                    <p className="text-xs sm:text-sm font-sans text-ink/85 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-sans text-[#A1A1A1] leading-relaxed">
                       {shortInfo.excerpt}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-mono">
-                    <span className="text-ink font-bold flex items-center gap-1 group-hover:text-gold-deep transition-colors">
+                  <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+                    <span className="text-white font-semibold flex items-center gap-1 group-hover:text-[#C8FF32] transition-colors">
                       Read Piece →
                     </span>
-                    <span className="text-xs text-ink/80 font-mono font-medium">{post.date}</span>
+                    <span className="text-xs text-[#777777] font-mono">{post.date}</span>
                   </div>
                 </Link>
               </motion.div>

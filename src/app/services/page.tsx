@@ -129,9 +129,9 @@ const SERVICES_DATA = [
 
 export default function ServicesPage() {
   return (
-    <main className="overflow-hidden bg-[#F6F3EC] text-ink select-none">
+    <main className="overflow-hidden bg-[#0B0B0B] text-white select-none">
       {/* 1. Split Hero with 3D Cylinder Gallery */}
-      <section className="pt-28 sm:pt-36 pb-20 sm:pb-28 border-b border-ink/10">
+      <section className="pt-28 sm:pt-36 pb-20 sm:pb-28 border-b border-white/[0.09] bg-[#050505]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* Left: 3D Rotating Cylinder Gallery (6 cols) */}
@@ -141,19 +141,19 @@ export default function ServicesPage() {
 
             {/* Right: Headline & Statement (6 cols) */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-mono uppercase tracking-widest text-stone mb-6 w-fit shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] mb-6 w-fit">
+                <Sparkles className="w-3.5 h-3.5 text-[#C8FF32]" />
                 <span>Our Six Disciplines</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-ink tracking-tight leading-[0.96] mb-6">
-                Six core services.{' '}
-                <span className="font-serif italic font-normal text-gold-deep">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold text-white tracking-tight leading-[0.98] mb-6">
+                Six core disciplines.{' '}
+                <span className="text-[#C8FF32]">
                   Zero fragmentation.
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg font-sans text-stone leading-relaxed mb-8 max-w-lg">
+              <p className="text-base sm:text-lg font-sans text-[#A1A1A1] leading-relaxed mb-8 max-w-lg">
                 Unified organic search, performance acquisition, custom web development, and video production under one roof.
               </p>
 
@@ -176,8 +176,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 2. Five Circle Service Rows */}
-      <section id="services-list" className="bg-[#F6F3EC]">
+      {/* 2. Circle Service Rows */}
+      <section id="services-list" className="bg-[#0B0B0B]">
         {SERVICES_DATA.map((srv) => (
           <CircleServiceRow
             key={srv.slug}
@@ -195,21 +195,21 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. Testimonials (Client Reviews Slider) */}
-      <Testimonials theme="light" />
+      <Testimonials theme="dark" />
 
-      {/* 3b. Signature Radial Methodology Hub (Client Reference Match) */}
+      {/* 3b. Signature Radial Methodology Hub */}
       <ServiceApproachSection slug="seo" />
 
       {/* 4. Final CTA Banner */}
-      <section className="py-20 sm:py-28 bg-[#EFEBE2] border-t border-ink/10 text-center">
+      <section className="py-20 sm:py-28 bg-[#050505] border-t border-white/[0.09] text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <span className="text-xs font-mono uppercase tracking-widest text-gold-deep font-semibold block mb-3">
+          <span className="text-xs font-grotesk uppercase tracking-[0.2em] text-[#C8FF32] font-semibold block mb-3">
             START YOUR CAMPAIGN
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-ink tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight mb-4">
             Unite your growth channels today.
           </h2>
-          <p className="text-sm sm:text-base font-sans text-stone max-w-lg mx-auto mb-8 leading-relaxed">
+          <p className="text-sm sm:text-base font-sans text-[#A1A1A1] max-w-lg mx-auto mb-8 leading-relaxed">
             Talk directly with our team to audit your existing media, search, and web funnels.
           </p>
           <Link

@@ -1,102 +1,107 @@
 :root {
-  /* BDOG Inspired Design System Tokens */
-  --brand: #f7ac4f;              /* Warm apricot-orange primary brand accent */
-  --brand-hover: #f29a2e;        /* Deeper warm amber-orange hover state */
-  --on-brand: #161514;           /* High-contrast dark charcoal text on brand orange */
+  /* =========================================================================
+     LeadEdge — MARKETING AGENCY Design System Tokens
+     70% Matte Black & Obsidian · 20% White, Silver & Charcoal · 10% Electric Lime
+     ========================================================================= */
 
-  /* Backgrounds */
-  --bg-canvas: #ffffff;          /* Pure white base canvas */
-  --bg-warm: #f4f3f1;            /* Warm off-white / linen background */
-  --bg-border: #e8e6e2;          /* Light warm grey divider border */
-  --bg-dark: #161514;            /* Obsidian dark sections */
-  --bg-dark-surface: #22201d;    /* Elevated obsidian surface */
+  /* Core Brand Colour System */
+  --color-background: #0B0B0B;
+  --color-background-deep: #050505;
+  --color-surface: #171717;
+  --color-surface-elevated: #242424;
+  --color-primary: #C8FF32;
+  --color-primary-hover: #D8FF65;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A1A1A1;
+  --color-text-muted: #777777;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-accent: rgba(200, 255, 50, 0.25);
+  --color-metallic: #383838;
 
-  /* Pastel Category Card Backgrounds */
-  --tint-sage: #EAF1ED;          /* Sage green tint (Health / Clinics) */
-  --tint-sage-border: #D2E2D8;
-  --tint-stone: #F4F1EA;         /* Warm stone tint (Professional Services) */
-  --tint-stone-border: #E2DDD1;
-  --tint-blush: #F8EDED;         /* Blush rose tint (Education & Care) */
-  --tint-blush-border: #EED4D4;
-  --tint-amber: #FCF4EA;         /* Soft amber tint (E-Commerce / DTC) */
-  --tint-amber-border: #F3DEC4;
+  /* Brand Aliases */
+  --brand: var(--color-primary);
+  --brand-hover: var(--color-primary-hover);
+  --on-brand: #050505;
+
+  /* Surface & Canvas Tokens */
+  --bg-canvas: var(--color-background);
+  --bg-warm: var(--color-surface);
+  --bg-border: var(--color-border);
+  --bg-dark: var(--color-background-deep);
+  --bg-dark-surface: var(--color-surface);
 
   /* Typography Colors */
-  --text-main: #161514;          /* Warm obsidian primary headline and body text */
-  --text-muted: #5d5a55;         /* Warm slate secondary text */
-  --text-faint: #8f8a82;         /* Tertiary / subtle meta labels */
-  --text-inverse: #ffffff;       /* Pure white on dark backgrounds */
-  --text-inverse-muted: #d9d6d1; /* Soft off-white on dark backgrounds */
+  --text-main: var(--color-text-primary);
+  --text-muted: var(--color-text-secondary);
+  --text-faint: var(--color-text-muted);
+  --text-inverse: #050505;
+  --text-inverse-muted: #242424;
 
-  /* System Compatibility Tokens */
-  --ivory: #ffffff;
-  --ivory-2: #f4f3f1;
-  --white: #ffffff;
-  --ink: #161514;
-  --charcoal: #161514;
-  --graphite: #22201d;
-  --stone: #5d5a55;
-  --line: rgba(22, 21, 20, 0.12);
-  --line-dark: rgba(255, 255, 255, 0.14);
-  --gold: #f7ac4f;
-  --gold-soft: #f7ac4f;
-  --gold-deep: #161514;
+  /* System Compatibility Mapping (Dark Obsidian First) */
+  --ivory: var(--color-background);
+  --ivory-2: var(--color-surface);
+  --white: #FFFFFF;
+  --ink: var(--color-text-primary);
+  --charcoal: var(--color-surface);
+  --graphite: var(--color-surface-elevated);
+  --stone: var(--color-text-secondary);
+  --line: var(--color-border);
+  --line-dark: var(--color-border);
+  --gold: var(--color-primary);
+  --gold-soft: var(--color-primary-hover);
+  --gold-deep: var(--color-primary);
 
   /* System Aliases */
-  --bg-base: var(--bg-canvas);
-  --bg-muted: var(--bg-warm);
-  --text-primary: var(--text-main);
-  --text-secondary: var(--text-muted);
-  --border-light: var(--line);
-  --border-card: var(--bg-border);
-  --border-dark: var(--line-dark);
-  --accent-primary: var(--brand);
-  --accent-tint: var(--brand);
-  --accent-shade: var(--brand-hover);
-  --accent-subtle: rgba(247, 172, 79, 0.15);
+  --bg-base: var(--color-background);
+  --bg-muted: var(--color-surface);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --border-light: var(--color-border);
+  --border-card: var(--color-border);
+  --border-dark: var(--color-border);
+  --accent-primary: var(--color-primary);
+  --accent-tint: var(--color-primary-hover);
+  --accent-shade: var(--color-primary);
+  --accent-subtle: rgba(200, 255, 50, 0.12);
 
-  /* Typographic Scale (bdog-style) */
-  --fs-hero: clamp(2.75rem, 2rem + 3.2vw, 4.5rem);
-  --fs-h2: clamp(2.25rem, 1.75rem + 2.25vw, 3.5rem);
-  --fs-h3: clamp(1.35rem, 1.25rem + 0.5vw, 1.75rem);
-  --fs-body: 1.0625rem; /* 17px */
-  --fs-small: 0.8125rem; /* 13px */
+  /* Typographic Scale */
+  --fs-hero: clamp(3rem, 2.2rem + 3.8vw, 6.25rem);
+  --fs-h2: clamp(2.25rem, 1.5rem + 2.5vw, 4rem);
+  --fs-h3: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.75rem;
 
   /* Radii */
   --radius-xs: 8px;
   --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
   --radius-pill: 9999px;
 
-  /* Shadows */
-  --shadow-float: 0 1px 3px rgba(22, 21, 20, 0.08), 0 12px 32px -8px rgba(22, 21, 20, 0.14);
-  --shadow-modal: 0 4px 16px rgba(0, 0, 0, 0.10), 0 32px 80px -16px rgba(0, 0, 0, 0.28);
+  /* Sophisticated Dark-Theme Shadows & Lighting */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.40);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-accent: 0 0 24px rgba(200, 255, 50, 0.08);
+  --shadow-accent-hover: 0 8px 28px rgba(200, 255, 50, 0.15);
+  --shadow-float: var(--shadow-card);
+  --shadow-modal: var(--shadow-elevated);
+
+  /* Subtle Surface Grids */
+  --dot-r: 1px;
+  --dot-gap: 28px;
+  --dot-light: rgba(255, 255, 255, 0.035);
+  --dot-dark: rgba(255, 255, 255, 0.045);
 }
 
+[data-theme="dark"],
+[data-surface="dark"],
+[data-surface="media"],
 [data-surface="light"] {
-  --bg: #ffffff;
-  --fg: #161514;
-  --fg-muted: #5d5a55;
-  --fg-faint: #8f8a82;
-  --line: rgba(22, 21, 20, 0.12);
-  --card-bg: #ffffff;
-}
-
-[data-surface="dark"] {
-  --bg: #161514;
-  --fg: #ffffff;
-  --fg-muted: #d9d6d1;
-  --fg-faint: #8f8a82;
-  --line: rgba(255, 255, 255, 0.14);
-  --card-bg: #22201d;
-}
-
-[data-surface="media"] {
-  --bg: #161514;
-  --fg: #ffffff;
-  --fg-muted: #d9d6d1;
-  --fg-faint: #8f8a82;
-  --line: rgba(255, 255, 255, 0.18);
-  --card-bg: rgba(22, 21, 20, 0.92);
+  --bg: var(--color-background);
+  --fg: var(--color-text-primary);
+  --fg-muted: var(--color-text-secondary);
+  --fg-faint: var(--color-text-muted);
+  --line: var(--color-border);
+  --card-bg: var(--color-surface);
 }

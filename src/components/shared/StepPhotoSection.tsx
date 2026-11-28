@@ -56,31 +56,28 @@ export function StepPhotoSection({
   const Icon = badge.icon;
 
   return (
-    <section className={`py-20 sm:py-28 border-b border-ink/10 bg-[#F6F3EC] select-none ${className}`}>
+    <section className={`py-20 sm:py-28 border-b border-white/[0.09] bg-[#0B0B0B] text-white select-none ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-12 border-b border-ink/10 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-12 border-b border-white/[0.09] mb-12">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-gold" aria-hidden="true" />
-              <span className="text-xs font-mono tracking-widest uppercase text-stone font-semibold">
+              <span className="w-1.5 h-1.5 bg-[#C8FF32]" aria-hidden="true" />
+              <span className="text-xs font-grotesk tracking-[0.2em] uppercase text-[#A1A1A1] font-semibold">
                 HOW WE DELIVER
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-ink tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight">
               {serviceTitle} roadmap.
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-ink/10 text-xs font-mono text-stone">
-            <Icon className="w-3.5 h-3.5 text-gold" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-white/[0.09] text-xs font-mono text-[#A1A1A1]">
+            <Icon className="w-3.5 h-3.5 text-[#C8FF32]" />
             <span>{badge.label}</span>
           </div>
         </div>
 
-        {/* Interactive Step Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Step Selector List (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-3">
             {steps.map((step, idx) => {
               const isActive = idx === activeStep;
@@ -89,32 +86,32 @@ export function StepPhotoSection({
                   key={step.number}
                   type="button"
                   onClick={() => setActiveStep(idx)}
-                  className={`text-left p-5 rounded-[20px] transition-all duration-300 border flex flex-col gap-1.5 ${
+                  className={`text-left p-5 rounded-[18px] transition-all duration-300 border flex flex-col gap-1.5 ${
                     isActive
-                      ? 'bg-white border-gold/60 shadow-soft-md'
-                      : 'bg-white/60 border-ink/8 hover:bg-white hover:border-ink/15 text-stone'
+                      ? 'bg-[#171717] border-[#C8FF32]/50 shadow-[0_0_24px_rgba(200,255,50,0.08)]'
+                      : 'bg-[#171717]/45 border-white/[0.07] hover:bg-[#171717] hover:border-white/20 text-[#A1A1A1]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span
-                      className={`text-xs font-mono font-bold ${
-                        isActive ? 'text-gold-deep' : 'text-stone'
+                      className={`text-xs font-grotesk font-semibold ${
+                        isActive ? 'text-[#C8FF32]' : 'text-[#777777]'
                       }`}
                     >
                       STEP {step.number}
                     </span>
                     {isActive && (
-                      <span className="w-2 h-2 rounded-full bg-gold" />
+                      <span className="w-2 h-2 rounded-full bg-[#C8FF32]" />
                     )}
                   </div>
                   <h4
                     className={`text-base font-display font-bold ${
-                      isActive ? 'text-ink' : 'text-stone'
+                      isActive ? 'text-white' : 'text-[#A1A1A1]'
                     }`}
                   >
                     {step.name}
                   </h4>
-                  <p className="text-xs font-sans text-stone line-clamp-2 leading-relaxed">
+                  <p className="text-xs font-sans text-[#777777] line-clamp-2 leading-relaxed">
                     {step.description}
                   </p>
                 </button>
@@ -122,10 +119,8 @@ export function StepPhotoSection({
             })}
           </div>
 
-          {/* Visual Showcase (7 cols) tailored to transition style */}
           <div className="lg:col-span-7">
-            <div className="relative w-full rounded-[28px] overflow-hidden bg-charcoal border border-ink/15 shadow-soft-lg">
-              {/* Style 1: Lens / Magnifier */}
+            <div className="relative w-full rounded-[24px] overflow-hidden bg-[#171717] border border-white/[0.09] shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
               {style === 'lens' && (
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -135,14 +130,13 @@ export function StepPhotoSection({
                     sizes="(max-width: 1024px) 100vw, 700px"
                     className="object-cover transition-transform duration-700 ease-out scale-100 hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-mono font-bold text-ink uppercase tracking-wider">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#050505]/90 backdrop-blur-md text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-wider border border-white/10">
                     Focal Scan Active
                   </div>
                 </div>
               )}
 
-              {/* Style 2: Feed / Ad Feed */}
               {style === 'feed' && (
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -152,17 +146,16 @@ export function StepPhotoSection({
                     sizes="(max-width: 1024px) 100vw, 700px"
                     className="object-cover transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-mono font-bold text-ink uppercase tracking-wider">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#050505]/90 backdrop-blur-md text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-wider border border-white/10">
                     Paid Creative Stream
                   </div>
                 </div>
               )}
 
-              {/* Style 3: Stories / 9:16 Frame */}
               {style === 'stories' && (
-                <div className="relative aspect-[16/10] overflow-hidden flex items-center justify-center bg-graphite p-6">
-                  <div className="relative w-64 aspect-[9/16] rounded-[22px] overflow-hidden shadow-2xl border-2 border-white/20">
+                <div className="relative aspect-[16/10] overflow-hidden flex items-center justify-center bg-[#0B0B0B] p-6">
+                  <div className="relative w-64 aspect-[9/16] rounded-[22px] overflow-hidden shadow-2xl border border-white/15">
                     <Image
                       src={current.image.src}
                       alt={current.image.alt}
@@ -175,7 +168,7 @@ export function StepPhotoSection({
                         <div
                           key={i}
                           className={`h-1 flex-1 rounded-full ${
-                            i === activeStep ? 'bg-gold' : 'bg-white/40'
+                            i === activeStep ? 'bg-[#C8FF32]' : 'bg-white/30'
                           }`}
                         />
                       ))}
@@ -184,15 +177,14 @@ export function StepPhotoSection({
                 </div>
               )}
 
-              {/* Style 4: Browser Frame */}
               {style === 'browser' && (
-                <div className="relative aspect-[16/10] overflow-hidden flex flex-col bg-charcoal">
-                  <div className="h-9 bg-[#2B2D30] border-b border-white/10 flex items-center px-4 gap-2">
+                <div className="relative aspect-[16/10] overflow-hidden flex flex-col bg-[#0B0B0B]">
+                  <div className="h-9 bg-[#171717] border-b border-white/[0.09] flex items-center px-4 gap-2">
                     <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
                     <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
                     <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <div className="mx-auto px-4 py-0.5 rounded-md bg-white/10 text-xs font-mono text-white/60">
-                      leadedge.marketing/{current.number}
+                    <div className="mx-auto px-4 py-0.5 rounded-md bg-[#242424] text-xs font-mono text-[#A1A1A1]">
+                      leadedge.agency/{current.number}
                     </div>
                   </div>
                   <div className="relative flex-1 overflow-hidden">
@@ -207,7 +199,6 @@ export function StepPhotoSection({
                 </div>
               )}
 
-              {/* Style 5: Iris Shutter */}
               {style === 'iris' && (
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
@@ -217,25 +208,24 @@ export function StepPhotoSection({
                     sizes="(max-width: 1024px) 100vw, 700px"
                     className="object-cover transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-mono font-bold text-ink uppercase tracking-wider flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-gold" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#050505]/90 backdrop-blur-md text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-wider border border-white/10 flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#C8FF32]" />
                     Editorial Aperture
                   </div>
                 </div>
               )}
 
-              {/* Overlay Metadata Bar */}
-              <div className="p-5 sm:p-6 bg-white border-t border-ink/10 flex items-center justify-between">
+              <div className="p-5 sm:p-6 bg-[#171717] border-t border-white/[0.09] flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-mono text-stone uppercase tracking-widest">
+                  <div className="text-xs font-grotesk text-[#777777] uppercase tracking-widest">
                     Step Output
                   </div>
-                  <div className="text-sm font-display font-bold text-ink mt-0.5">
+                  <div className="text-sm font-display font-bold text-white mt-0.5">
                     {current.deliverable}
                   </div>
                 </div>
-                <div className="text-xs font-mono font-bold text-gold-deep">
+                <div className="text-xs font-mono font-bold text-[#C8FF32]">
                   0{activeStep + 1} / 0{steps.length}
                 </div>
               </div>

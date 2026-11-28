@@ -371,7 +371,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#161514] selection:bg-[#f7ac4f] selection:text-[#161514]">
+    <div className="min-h-screen bg-[#0B0B0B] text-white selection:bg-[#C8FF32] selection:text-[#050505]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -382,77 +382,65 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
       />
 
       <div className="pt-24 sm:pt-32">
-        {/* =========================================================================
-            1. BREADCRUMBS
-            ========================================================================= */}
+        {/* 1. BREADCRUMBS */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 pb-2">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#5d5a55]">
-            <Link href="/" className="hover:text-[#161514] transition-colors">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-[#777777]">
+            <Link href="/" className="hover:text-[#C8FF32] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-[#161514] transition-colors">
+            <Link href="/services" className="hover:text-[#C8FF32] transition-colors">
               Services
             </Link>
             <span>/</span>
-            <Link href={data.parentHref} className="hover:text-[#161514] transition-colors">
+            <Link href={data.parentHref} className="hover:text-[#C8FF32] transition-colors">
               {data.serviceCategoryName}
             </Link>
             <span>/</span>
-            <span className="text-[#161514] font-bold">{data.title}</span>
+            <span className="text-white font-semibold">{data.title}</span>
           </nav>
         </div>
 
-        {/* =========================================================================
-            2. BESPOKE SUB-SERVICE HERO SECTION
-            ========================================================================= */}
-        <section className="relative w-full py-12 sm:py-20 bg-white overflow-hidden border-b border-[#e8e6e2]">
+        {/* 2. HERO SECTION */}
+        <section className="relative w-full py-12 sm:py-20 bg-[#050505] overflow-hidden border-b border-white/[0.09]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              
-              {/* Left Headline & Action */}
               <div className="lg:col-span-7 flex flex-col justify-center text-left">
-                {/* Category Badge */}
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-2 h-2 rounded-full bg-[#f7ac4f]" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+                  <span className="w-1.5 h-1.5 bg-[#C8FF32]" />
+                  <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
                     {data.badge}
                   </span>
                 </div>
 
-                {/* Main H1 */}
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.06] mb-6">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-6">
                   {data.heroHeadline}
                 </h1>
 
-                {/* Value Subtitle */}
-                <p className="font-sans text-base sm:text-lg text-[#5d5a55] leading-relaxed mb-8 max-w-2xl font-normal">
+                <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed mb-8 max-w-2xl font-normal">
                   {data.heroSubheadline}
                 </p>
 
-                {/* Stat Pill & Action Row */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 mb-8">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-sm sm:text-base tracking-tight transition-all duration-150 shadow-sm active:scale-95"
+                    className="btn-primary inline-flex items-center justify-center px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base"
                   >
                     <span>Get a Free Strategy Blueprint</span>
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </div>
 
-                {/* Stat Highlight Card */}
-                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FAF8F5] border border-[#e8e6e2] max-w-fit">
-                  <div className="text-xl sm:text-2xl font-display font-extrabold text-[#161514]">
+                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#171717] border border-white/[0.09] max-w-fit">
+                  <div className="text-xl sm:text-2xl font-display font-extrabold text-[#C8FF32]">
                     {data.statPill.value}
                   </div>
-                  <div className="text-xs font-sans text-[#5d5a55] font-medium border-l border-black/10 pl-3">
+                  <div className="text-xs font-sans text-[#A1A1A1] font-medium border-l border-white/[0.09] pl-3">
                     {data.statPill.label}
                   </div>
                 </div>
               </div>
 
-              {/* Right Media: Video Hero Frame with Realistic Screen Preview */}
               <div className="lg:col-span-5 relative select-none">
                 <SubServiceVideoPlayer
                   mp4={data.heroVideo?.mp4 || getCategoryMedia(slug, subtopic).video.mp4}
@@ -462,67 +450,60 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
                   tagline={data.tagline}
                 />
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* =========================================================================
-            2b. SIGNATURE RADIAL METHODOLOGY HUB (Client Reference Match)
-            ========================================================================= */}
+        {/* 2b. RADIAL METHODOLOGY HUB */}
         <ServiceApproachSection slug={slug} customTitle={data.title} />
 
-        {/* =========================================================================
-            3. "HOW WE HELP" 4-PHASE STRATEGIC METHODOLOGY
-            ========================================================================= */}
-        <section className="py-20 sm:py-28 bg-[#FAF8F5] border-b border-[#e8e6e2]">
+        {/* 3. 4-PHASE METHODOLOGY */}
+        <section className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div className="max-w-3xl mb-14">
-              <span className="text-xs font-mono font-bold text-[#b45309] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
                 Implementation Methodology
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#161514] tracking-tight leading-tight mb-4">
-                How Lead Edge Marketers delivers {data.title}.
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-white tracking-tight leading-tight mb-4">
+                How LeadEdge delivers {data.title}.
               </h2>
-              <p className="text-base sm:text-lg font-sans text-[#5d5a55] leading-relaxed">
+              <p className="text-base sm:text-lg font-sans text-[#A1A1A1] leading-relaxed">
                 {data.guideIntroduction}
               </p>
             </div>
 
-            {/* 4 Phases Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               {data.guidePhases.map((phase) => (
                 <div
                   key={phase.phase}
-                  className="rounded-[28px] bg-white border border-[#e8e6e2] p-7 sm:p-8 shadow-sm flex flex-col justify-between"
+                  className="rounded-[20px] bg-[#171717] border border-white/[0.09] p-7 sm:p-8 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.25)] hover:border-[#C8FF32]/35 transition-colors"
                 >
                   <div>
-                    <div className="flex items-center justify-between pb-4 border-b border-black/5 mb-4">
-                      <span className="text-xs font-mono font-bold text-[#b45309] bg-[#fef3c7] px-2.5 py-0.5 rounded-full uppercase">
+                    <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-4">
+                      <span className="text-xs font-grotesk font-semibold text-[#050505] bg-[#C8FF32] px-2.5 py-0.5 rounded-full uppercase">
                         {phase.phase}
                       </span>
-                      <span className="text-xs font-mono font-semibold text-[#5d5a55]">
+                      <span className="text-xs font-mono font-medium text-[#777777]">
                         Verified Sprint
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-display font-extrabold text-[#161514] mb-3 leading-snug">
+                    <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-3 leading-snug">
                       {phase.title}
                     </h3>
-                    <p className="text-sm font-sans text-[#5d5a55] leading-relaxed mb-6">
+                    <p className="text-sm font-sans text-[#A1A1A1] leading-relaxed mb-6">
                       {phase.description}
                     </p>
                   </div>
 
-                  {/* Concrete Deliverables Checklist */}
-                  <div className="pt-4 border-t border-black/5">
-                    <span className="text-[11px] font-mono font-bold text-[#161514] uppercase tracking-wider block mb-2.5">
+                  <div className="pt-4 border-t border-white/[0.08]">
+                    <span className="text-[11px] font-grotesk font-semibold text-white uppercase tracking-wider block mb-2.5">
                       Key Deliverables:
                     </span>
-                    <ul className="flex flex-col gap-2 text-xs font-sans text-[#5d5a55]">
+                    <ul className="flex flex-col gap-2 text-xs font-sans text-[#A1A1A1]">
                       {phase.deliverables.map((item, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1f7a37] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#C8FF32] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -534,33 +515,29 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
           </div>
         </section>
 
-        {/* =========================================================================
-            4. COMMERCIAL BENEFITS & CASE STUDY PROOF
-            ========================================================================= */}
-        <section className="py-20 sm:py-28 bg-white border-b border-[#e8e6e2]">
+        {/* 4. COMMERCIAL BENEFITS & CASE STUDY PROOF */}
+        <section className="py-20 sm:py-28 bg-[#050505] border-b border-white/[0.09]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              
-              {/* Left Key Benefits */}
               <div className="lg:col-span-6">
-                <span className="text-xs font-mono font-bold text-[#b45309] uppercase tracking-wider block mb-2">
+                <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
                   Commercial Impact
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#161514] tracking-tight leading-tight mb-8">
+                <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight mb-8">
                   Engineered for bottom-line business growth.
                 </h2>
 
                 <div className="flex flex-col gap-6">
                   {data.keyBenefits.map((b, i) => (
                     <div key={i} className="flex items-start gap-4">
-                      <div className="w-9 h-9 rounded-full bg-[#fef3c7] text-[#b45309] flex items-center justify-center font-bold text-sm shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-[#171717] border border-[#C8FF32]/30 text-[#C8FF32] flex items-center justify-center font-grotesk font-bold text-sm shrink-0">
                         0{i + 1}
                       </div>
                       <div>
-                        <h4 className="text-lg font-display font-bold text-[#161514] mb-1">
+                        <h4 className="text-lg font-display font-bold text-white mb-1">
                           {b.title}
                         </h4>
-                        <p className="text-sm font-sans text-[#5d5a55] leading-relaxed">
+                        <p className="text-sm font-sans text-[#A1A1A1] leading-relaxed">
                           {b.description}
                         </p>
                       </div>
@@ -569,27 +546,24 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
                 </div>
               </div>
 
-              {/* Right Client Case Study Card */}
               <div className="lg:col-span-6">
-                <div className="rounded-[32px] bg-[#161514] text-white p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-[#f7ac4f]/15 rounded-full blur-[80px] pointer-events-none" />
-
-                  <div className="flex items-center justify-between pb-6 border-b border-white/10 mb-6">
-                    <span className="text-xs font-mono font-bold text-[#f7ac4f] tracking-wider uppercase">
+                <div className="rounded-[24px] bg-[#171717] border border-white/[0.09] text-white p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.4)] relative overflow-hidden">
+                  <div className="flex items-center justify-between pb-6 border-b border-white/[0.08] mb-6">
+                    <span className="text-xs font-grotesk font-semibold text-[#C8FF32] tracking-wider uppercase">
                       VERIFIED CLIENT REVIEW
                     </span>
-                    <span className="text-amber-400 font-bold text-sm">
+                    <span className="text-[#C8FF32] font-bold text-sm">
                       {data.review.rating}
                     </span>
                   </div>
 
-                  <p className="font-sans text-base sm:text-lg text-[#F6F3EC] leading-relaxed mb-8 italic">
+                  <p className="font-sans text-base sm:text-lg text-[#E5E5E5] leading-relaxed mb-8 italic">
                     &ldquo;{data.review.quote}&rdquo;
                   </p>
 
-                  <div className="flex items-center justify-between pt-6 border-t border-white/10">
+                  <div className="flex items-center justify-between pt-6 border-t border-white/[0.08]">
                     <div className="flex items-center gap-3">
-                      <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#f7ac4f]/40">
+                      <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#C8FF32]/40">
                         <Image
                           src={data.review.image}
                           alt={data.review.clientName}
@@ -601,33 +575,30 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
                         <div className="font-display font-bold text-sm sm:text-base text-white">
                           {data.review.clientName}
                         </div>
-                        <div className="text-xs text-[#a8a49c] font-sans">
+                        <div className="text-xs text-[#777777] font-sans">
                           {data.review.clientRole} · {data.review.company}
                         </div>
                       </div>
                     </div>
 
-                    <span className="px-3 py-1 rounded-full bg-[#f7ac4f]/20 text-[#f7ac4f] text-xs font-mono font-bold">
+                    <span className="px-3 py-1 rounded-full bg-[#242424] border border-[#C8FF32]/30 text-[#C8FF32] text-xs font-mono font-semibold">
                       {data.review.metric}
                     </span>
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* =========================================================================
-            5. ACCORDION FAQS SPECIFIC TO THIS SUB-SERVICE
-            ========================================================================= */}
-        <section className="py-20 sm:py-28 bg-[#FAF8F5] border-b border-[#e8e6e2]">
+        {/* 5. FAQS */}
+        <section className="py-20 sm:py-28 bg-[#0B0B0B] border-b border-white/[0.09]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center pb-12">
-              <span className="text-xs font-mono font-bold text-[#b45309] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-grotesk font-semibold text-[#C8FF32] uppercase tracking-[0.2em] block mb-2">
                 Expert Consultation
               </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-[#161514] tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight leading-tight">
                 Frequently asked questions about {data.title}.
               </h2>
             </div>
@@ -636,12 +607,12 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
               {data.faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="rounded-[20px] bg-white border border-[#e8e6e2] p-6 sm:p-7 shadow-sm"
+                  className="rounded-[18px] bg-[#171717] border border-white/[0.09] p-6 sm:p-7"
                 >
-                  <h4 className="font-display font-bold text-base sm:text-lg text-[#161514] mb-2.5">
+                  <h4 className="font-display font-bold text-base sm:text-lg text-white mb-2.5">
                     {faq.question}
                   </h4>
-                  <p className="text-sm sm:text-base font-sans text-[#5d5a55] leading-relaxed">
+                  <p className="text-sm sm:text-base font-sans text-[#A1A1A1] leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>
@@ -650,28 +621,26 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
           </div>
         </section>
 
-        {/* =========================================================================
-            6. BOTTOM FREE REBUILD CONVERSION CTA
-            ========================================================================= */}
-        <section className="py-20 sm:py-28 bg-white select-none">
+        {/* 6. BOTTOM CTA */}
+        <section className="py-20 sm:py-28 bg-[#050505] select-none">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-[#161514] tracking-tight leading-tight mb-4">
+            <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight mb-4">
               Ready to scale your {data.title.toLowerCase()}?
             </h2>
-            <p className="text-base sm:text-lg font-sans text-[#5d5a55] max-w-xl mx-auto mb-8 leading-relaxed">
-              Send your website address. We analyze your growth opportunities from scratch and walk you through every optimization on a 15-minute call tomorrow.
+            <p className="text-base sm:text-lg font-sans text-[#A1A1A1] max-w-xl mx-auto mb-8 leading-relaxed">
+              Send your website address. We analyze your growth opportunities from scratch and walk you through every optimization on a 15-minute call.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-base tracking-tight transition-all duration-150 shadow-sm active:scale-95"
+                className="btn-primary w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-base"
               >
                 Claim Your Free Strategy Blueprint
               </Link>
               <Link
                 href="/how-it-works"
-                className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#f4f3f1] hover:bg-[#e8e6e2] text-[#161514] font-sans font-bold text-base tracking-tight transition-all duration-150 text-center"
+                className="btn-secondary w-full sm:w-auto px-8 py-4 rounded-full font-medium text-base text-center"
               >
                 How It Works
               </Link>

@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 export default function MarketingPage() {
   return (
-    <main className="bg-white text-[#161514] select-none">
-      {/* 1. Interactive Multi-Channel Simulator Hero (Matching Reference Screen with Dynamic Tabs) */}
+    <main className="bg-[#0B0B0B] text-white select-none">
+      {/* 1. Interactive Multi-Channel Simulator Hero */}
       <MarketingHeroSimulator />
 
       {/* 2. Interactive Return on Ad Spend (ROAS) & Revenue Growth Calculator */}
@@ -32,45 +32,41 @@ export default function MarketingPage() {
       <MarketingFaqSection />
 
       {/* 5. Bottom Strategy Consultation Blueprint Banner */}
-      <section className="py-20 sm:py-28 bg-[#161514] text-white select-none relative overflow-hidden">
+      <section className="py-20 sm:py-28 bg-[#050505] border-t border-white/[0.09] text-white select-none relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-white/90 text-xs font-mono font-bold uppercase mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 text-[#C8FF32] text-xs font-grotesk font-semibold uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
             <span>Free 15-Minute Strategy Review · Zero Obligation</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.06] mb-4">
-            Ready to capture more high-intent customers?
+            Ready to capture more <span className="text-[#C8FF32]">high-intent customers?</span>
           </h2>
 
-          <p className="font-sans text-base sm:text-lg text-[#d9d6d1] max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
-            Send your current website address or Google Business profile. We audit your search presence, competitor ads, and booking friction, then present a tailored growth roadmap on a 15-minute call tomorrow.
+          <p className="font-sans text-base sm:text-lg text-[#A1A1A1] max-w-2xl mx-auto mb-8 font-normal leading-relaxed">
+            Send your current website address or Google Business profile. We audit your search presence, competitor ads, and booking friction, then present a tailored growth roadmap.
           </p>
 
           <div className="max-w-md mx-auto mb-6">
             <Link
               href="/contact"
-              className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-base transition-transform active:scale-95 shadow-lg"
+              className="btn-primary w-full inline-flex items-center justify-center gap-2 text-base"
             >
               <span>Book Your Free 15-Minute Strategy Call</span>
-              <ArrowRight className="w-5 h-5 text-[#161514]" />
+              <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
 
-          <p className="text-xs font-sans text-[#d1cec7] flex items-center justify-center gap-2">
+          <p className="text-xs font-sans text-[#777777] flex items-center justify-center gap-2">
             <span>Direct partner review · Confidential briefs transmitted to</span>
             <a
               href="mailto:hello@leadedge.agency"
-              className="text-[#f7ac4f] hover:underline font-bold inline-flex items-center gap-1"
+              className="text-[#C8FF32] hover:underline font-semibold inline-flex items-center gap-1"
             >
               <span>hello@leadedge.agency</span>
             </a>
           </p>
         </div>
-
-        {/* Ambient Glow */}
-        <div className="absolute top-1/2 -left-24 -translate-y-1/2 w-72 h-72 rounded-full bg-[#f7ac4f]/10 blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 -right-24 -translate-y-1/2 w-72 h-72 rounded-full bg-[#2563eb]/10 blur-3xl pointer-events-none" />
       </section>
     </main>
   );

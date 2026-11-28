@@ -1,0 +1,11 @@
+<svg width="320" height="260" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(88, 12) scale(1.2)">
+    <path d="M20 14H40V40H58L42 56H20V14Z" fill="#FFFFFF"/>
+    <path d="M14 94L50 51L96 12L57 58L14 94Z" fill="#C8FF32"/>
+    <path d="M72 44H102V59H75V68H97V82H75V91H102V106H57V59L72 44Z" fill="#FFFFFF"/>
+  </g>
+  <text x="160" y="206" text-anchor="middle" font-family="Manrope, Inter, Arial, sans-serif" font-weight="800" font-size="48" letter-spacing="-1.4">
+    <tspan fill="#FFFFFF">Lead</tspan><tspan fill="#C8FF32">Edge</tspan>
+  </text>
+  <text x="160" y="234" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13" letter-spacing="5.4" fill="#A1A1A1">MARKETING AGENCY</text>
+</svg>

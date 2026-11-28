@@ -90,99 +90,74 @@ export function MarketingHeroSimulator() {
   const currentConfig = CHANNELS.find((c) => c.id === activeChannel) || CHANNELS[0];
 
   return (
-    <section className="pt-24 sm:pt-36 pb-20 sm:pb-32 bg-[#FAF8F5] text-[#161514] select-none border-b border-[#e8e6e2] relative overflow-hidden">
-      {/* Background Subtle Tech Dot Matrix */}
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage:
-            'radial-gradient(#161514 1px, transparent 1px), radial-gradient(#161514 1px, #FAF8F5 1px)',
-          backgroundSize: '28px 28px',
-        }}
-      />
-
+    <section className="pt-28 sm:pt-36 pb-20 sm:pb-32 bg-[#0B0B0B] text-white select-none border-b border-white/[0.09] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        
-        {/* =========================================================================
-            1. TOP EYEBROW BADGE & HEADLINE ROW
-            ========================================================================= */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f7ac4f]/15 border border-[#f7ac4f]/30 mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#f7ac4f] animate-pulse" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#b45309]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] border border-[#C8FF32]/25 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
+            <span className="text-xs font-grotesk font-semibold uppercase tracking-[0.2em] text-[#C8FF32]">
               Full-Funnel Acquisition Engine
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-[#161514] leading-[1.04] mb-6">
-            More of the right customers finding you.
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.04] mb-6">
+            More of the right customers <span className="text-[#C8FF32]">finding you.</span>
           </h1>
 
-          <p className="font-sans text-base sm:text-xl text-[#5d5a55] leading-relaxed max-w-2xl">
-            Lead Edge looks at where you show up now, who’s ahead of you and why, before a 15-minute call. Then we show you the exact multi-channel strategy to capture them.
+          <p className="font-sans text-base sm:text-xl text-[#A1A1A1] leading-relaxed max-w-2xl">
+            LeadEdge audits where you show up now, who&apos;s ahead of you and why, before a 15-minute call. Then we map the exact multi-channel strategy to capture them.
           </p>
         </div>
 
-        {/* =========================================================================
-            2. SIMULATOR WORKSPACE: SPLIT GRID
-               Left: Active Channel Context & CTA
-               Center: Realistic Phone Simulator
-               Right: 4 Numbered Channel Selector Cards
-            ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          {/* =========================================================================
-              LEFT 4 COLS: Active Channel Value Proof & Walkthrough CTA
-              ========================================================================= */}
+          {/* LEFT 4 COLS */}
           <div className="lg:col-span-4 flex flex-col justify-between order-2 lg:order-1">
-            <div className="p-6 sm:p-8 rounded-[28px] bg-white border border-[#e8e6e2] shadow-sm mb-6">
+            <div className="p-6 sm:p-8 rounded-[24px] bg-[#171717] border border-white/[0.09] shadow-[0_8px_24px_rgba(0,0,0,0.25)] mb-6">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold text-[#b45309] bg-[#f7ac4f]/20 px-2.5 py-1 rounded-full uppercase">
+                <span className="text-xs font-grotesk font-semibold text-[#050505] bg-[#C8FF32] px-2.5 py-1 rounded-full uppercase">
                   {currentConfig.badge}
                 </span>
-                <span className="text-xs font-mono text-[#787570] font-bold">
+                <span className="text-xs font-mono text-[#777777] font-bold">
                   Channel 0{currentConfig.number} of 04
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-display font-extrabold text-[#161514] mb-2 leading-snug">
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-white mb-2 leading-snug">
                 {currentConfig.title}
               </h2>
-              <p className="font-sans text-xs sm:text-sm text-[#b45309] font-semibold mb-3">
+              <p className="font-sans text-xs sm:text-sm text-[#C8FF32] font-medium mb-3">
                 {currentConfig.subtitle}
               </p>
-              <p className="font-sans text-xs sm:text-sm text-[#5d5a55] leading-relaxed mb-6">
+              <p className="font-sans text-xs sm:text-sm text-[#A1A1A1] leading-relaxed mb-6">
                 {currentConfig.description}
               </p>
 
-              {/* Metric Box */}
-              <div className="p-4 rounded-2xl bg-[#161514] text-white flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-[#0B0B0B] border border-white/[0.08] text-white flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono text-[#f7ac4f] uppercase block">
+                  <span className="text-[10px] font-mono text-[#C8FF32] uppercase block">
                     Verified Benchmark
                   </span>
-                  <span className="text-lg sm:text-xl font-display font-black text-white">
+                  <span className="text-lg sm:text-xl font-display font-extrabold text-white">
                     {currentConfig.metric}
                   </span>
                 </div>
-                <span className="text-[11px] font-sans text-white/70 max-w-[130px] text-right">
+                <span className="text-[11px] font-sans text-[#777777] max-w-[130px] text-right">
                   {currentConfig.metricLabel}
                 </span>
               </div>
             </div>
 
-            {/* CTA Box */}
             <div className="flex flex-col gap-3">
               <Link
                 href="/contact"
-                className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full bg-[#f7ac4f] hover:bg-[#f29a2e] text-[#161514] font-sans font-bold text-sm sm:text-base tracking-tight transition-all duration-150 shadow-md active:scale-95"
+                className="btn-primary w-full inline-flex items-center justify-center gap-2 text-sm sm:text-base"
               >
                 <span>Book a 15-Minute Strategy Call</span>
-                <ArrowRight className="w-4 h-4 text-[#161514]" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
-              <p className="text-center text-xs font-sans text-[#787570] flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#1f7a37]" />
-                <span>The call is free. If marketing isn’t viable yet, we tell you openly.</span>
+              <p className="text-center text-xs font-sans text-[#777777] flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#C8FF32]" />
+                <span>The call is free. Honest assessment guaranteed.</span>
               </p>
             </div>
           </div>
@@ -487,9 +462,7 @@ export function MarketingHeroSimulator() {
             </div>
           </div>
 
-          {/* =========================================================================
-              RIGHT 4 COLS: 4 Interactive Channel Selector Cards (User Screenshot Match)
-              ========================================================================= */}
+          {/* RIGHT 4 COLS */}
           <div className="lg:col-span-4 flex flex-col gap-3.5 order-3">
             {CHANNELS.map((channel) => {
               const isActive = activeChannel === channel.id;
@@ -499,36 +472,34 @@ export function MarketingHeroSimulator() {
                   key={channel.id}
                   type="button"
                   onClick={() => setActiveChannel(channel.id)}
-                  className={`w-full p-4 sm:p-5 rounded-[24px] text-left border transition-all duration-200 flex items-start gap-4 ${
+                  className={`w-full p-4 sm:p-5 rounded-[20px] text-left border transition-all duration-200 flex items-start gap-4 ${
                     isActive
-                      ? 'bg-white border-[#f7ac4f] ring-2 ring-[#f7ac4f]/30 shadow-lg -translate-x-1'
-                      : 'bg-white/70 border-[#e8e6e2] hover:bg-white hover:border-[#161514]/30 shadow-xs'
+                      ? 'bg-[#242424] border-[#C8FF32] shadow-[0_0_24px_rgba(200,255,50,0.08)] -translate-x-1'
+                      : 'bg-[#171717] border-white/[0.09] hover:border-white/25'
                   }`}
                 >
-                  {/* Number Badge */}
                   <div
                     className={`w-9 h-9 rounded-full flex items-center justify-center font-display font-extrabold text-xs shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-[#f7ac4f] text-[#161514]'
-                        : 'bg-[#FAF8F5] text-[#5d5a55] border border-[#e8e6e2]'
+                        ? 'bg-[#C8FF32] text-[#050505]'
+                        : 'bg-[#0B0B0B] text-[#A1A1A1] border border-white/[0.09]'
                     }`}
                   >
                     {channel.number}
                   </div>
 
-                  {/* Text Content */}
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="font-display font-extrabold text-sm sm:text-base text-[#161514] leading-snug">
+                      <h3 className="font-display font-bold text-sm sm:text-base text-white leading-snug">
                         {channel.title}
                       </h3>
                       <ArrowRight
                         className={`w-4 h-4 transition-transform ${
-                          isActive ? 'text-[#f7ac4f] translate-x-1' : 'text-[#787570]'
+                          isActive ? 'text-[#C8FF32] translate-x-1' : 'text-[#777777]'
                         }`}
                       />
                     </div>
-                    <p className="text-xs font-sans text-[#5d5a55] leading-snug">
+                    <p className="text-xs font-sans text-[#A1A1A1] leading-snug">
                       {channel.subtitle}
                     </p>
                   </div>

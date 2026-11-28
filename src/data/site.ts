@@ -6,25 +6,27 @@ export interface ClientConfig {
   enableMarquee: boolean;
 }
 
-export const BRAND_NAME = "Lead Edge Marketers";
-export const BRAND_NAME_DOC = "Lead Edge Marketers";
+export const BRAND_NAME = "LeadEdge";
+export const BRAND_DESCRIPTOR = "MARKETING AGENCY";
+export const BRAND_NAME_DOC = "LeadEdge Marketing Agency";
 
 export const clientConfig: ClientConfig = {
-  showPlaceholders: true, // Shows non-intrusive "PLACEHOLDER - REPLACE" indicators in dev
-  experienceClaimApproved: false, // Pending client confirmation (CIR-02)
-  statsVerified: false, // Pending client audited numbers (CIR-03)
-  enableExtraServices: false, // Confirmed 4 core services in Google Doc (CIR-10)
-  enableMarquee: false, // Marquee disabled until client provides approved logo assets
+  showPlaceholders: true,
+  experienceClaimApproved: false,
+  statsVerified: false,
+  enableExtraServices: false,
+  enableMarquee: true,
 };
 
 export const siteConfig = {
   name: BRAND_NAME,
-  shortName: "Lead Edge",
-  tagline: "We Don't Just Rank Websites. We Scale Revenue.",
+  descriptor: BRAND_DESCRIPTOR,
+  shortName: "LeadEdge",
+  tagline: "Built to Lead. Made to Grow.",
   description:
-    "Lead Edge Marketers is a premier digital growth studio delivering strategic SEO, PPC Services, social media marketing, and high-speed web development.",
+    "LeadEdge Marketing Agency combines strategy, creativity, and technology to build brands, generate leads, and deliver measurable business growth.",
   url: "https://leadedge.agency",
-  ogImage: "/logo/lead-edge-logo.png",
+  ogImage: "/logo/logo-stacked.svg",
   contact: {
     email: "hello@leadedge.agency",
     phone: "+44 (0) 20 7946 0921",
