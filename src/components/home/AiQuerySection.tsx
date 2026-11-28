@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Sparkles, Search, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
-import { AiNeuralLogo } from '@/components/ui/AiNeuralLogo';
+import { EdgeAiLogo } from '@/components/chat/EdgeAiLogo';
 
 const POPULAR_PROMPTS = [
   'How does your pricing and retainer work?',
@@ -42,11 +42,11 @@ export function AiQuerySection() {
       id="ai-query"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Refined AI Eyebrow */}
+        {/* Refined EDGE AI Eyebrow */}
         <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#171717] text-white border border-[#C8FF32]/25 mb-6">
-          <AiNeuralLogo className="w-4 h-4" size={16} glow={false} />
+          <EdgeAiLogo variant="transparent" size={18} />
           <span className="text-[11px] font-grotesk font-semibold tracking-[0.18em] text-[#C8FF32] uppercase">
-            LeadEdge Intelligence · Instant Strategy Answers
+            EDGE AI · LeadEdge Assistant
           </span>
         </div>
 
@@ -78,7 +78,7 @@ export function AiQuerySection() {
               type="submit"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl sm:rounded-full bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505] font-sans font-semibold text-sm tracking-tight transition-all duration-200 hover:-translate-y-0.5 shrink-0 group cursor-pointer"
             >
-              <span>Ask AI</span>
+              <span>Ask EDGE AI</span>
               <Sparkles className="w-4 h-4 text-[#050505] transition-transform group-hover:rotate-12" />
             </button>
           </form>

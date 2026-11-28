@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Transparent Outline Speech Bubble with LE Monogram -->
+  <path
+    d="M36 16H88C98.5 16 106 23.5 106 34V74C106 84.5 98.5 92 88 92H44L22 106L26 86C20 82 18 76 18 68V34C18 23.5 25.5 16 36 16Z"
+    stroke="#C8FF32"
+    stroke-width="3.4"
+    stroke-linejoin="round"
+  />
+  <circle cx="77" cy="28" r="2.7" fill="#C8FF32" />
+  <circle cx="86" cy="28" r="2.7" fill="#C8FF32" />
+  <circle cx="95" cy="28" r="2.7" fill="#C8FF32" />
+  <path d="M35 30H47V46H58L48 56H35V30Z" fill="#FFFFFF" />
+  <path d="M31 79L53 53L81 29L57 57L31 79Z" fill="#C8FF32" />
+  <path d="M67 48H86V57H69V62H83V70H69V75H86V84H58V57L67 48Z" fill="#FFFFFF" />
+</svg>

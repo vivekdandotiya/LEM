@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" fill="none">
+  <defs>
+    <linearGradient id="pBubbleFill" x1="12" y1="10" x2="98" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232325" />
+      <stop offset="100%" stop-color="#0A0A0B" />
+    </linearGradient>
+    <linearGradient id="pBubbleRim" x1="14" y1="12" x2="96" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4F4F5" />
+      <stop offset="40%" stop-color="#C8FF32" />
+      <stop offset="75%" stop-color="#71717A" />
+      <stop offset="100%" stop-color="#C8FF32" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(8, 5) scale(0.84)">
+    <path
+      d="M36 16H88C98.5 16 106 23.5 106 34V74C106 84.5 98.5 92 88 92H44L22 106L26 86C20 82 18 76 18 68V34C18 23.5 25.5 16 36 16Z"
+      fill="url(#pBubbleFill)"
+      stroke="url(#pBubbleRim)"
+      stroke-width="3.6"
+      stroke-linejoin="round"
+    />
+    <circle cx="77" cy="28" r="2.7" fill="#C8FF32" />
+    <circle cx="86" cy="28" r="2.7" fill="#C8FF32" />
+    <circle cx="95" cy="28" r="2.7" fill="#C8FF32" />
+    <path d="M35 30H47V46H58L48 56H35V30Z" fill="#FFFFFF" />
+    <path d="M31 79L53 53L81 29L57 57L31 79Z" fill="#C8FF32" />
+    <path d="M67 48H86V57H69V62H83V70H69V75H86V84H58V57L67 48Z" fill="#FFFFFF" />
+  </g>
+  <text x="118" y="64" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="40" letter-spacing="-1">
+    EDGE <tspan fill="#C8FF32">AI</tspan>
+  </text>
+  <text x="120" y="86" fill="#A1A1A1" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="11" letter-spacing="3.2">
+    LEADEDGE ASSISTANT
+  </text>
+</svg>

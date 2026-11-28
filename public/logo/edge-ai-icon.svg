@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="edgeBubbleFill" x1="16" y1="12" x2="104" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222224" />
+      <stop offset="55%" stop-color="#121213" />
+      <stop offset="100%" stop-color="#09090A" />
+    </linearGradient>
+    <linearGradient id="edgeBubbleRim" x1="16" y1="14" x2="106" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5E7EB" />
+      <stop offset="32%" stop-color="#C8FF32" />
+      <stop offset="68%" stop-color="#6B7280" />
+      <stop offset="100%" stop-color="#C8FF32" />
+    </linearGradient>
+  </defs>
+  <!-- Dark Metallic Speech Bubble with Tail -->
+  <path
+    d="M36 16H88C98.5 16 106 23.5 106 34V74C106 84.5 98.5 92 88 92H44L22 106L26 86C20 82 18 76 18 68V34C18 23.5 25.5 16 36 16Z"
+    fill="url(#edgeBubbleFill)"
+    stroke="url(#edgeBubbleRim)"
+    stroke-width="3.6"
+    stroke-linejoin="round"
+  />
+  <!-- Top-Right Ellipsis Thinking Dots -->
+  <circle cx="77" cy="28" r="2.7" fill="#C8FF32" />
+  <circle cx="86" cy="28" r="2.7" fill="#C8FF32" />
+  <circle cx="95" cy="28" r="2.7" fill="#C8FF32" />
+  <!-- Geometric Upper-Left L -->
+  <path d="M35 30H47V46H58L48 56H35V30Z" fill="#FFFFFF" />
+  <!-- Sharp Diagonal Electric-Lime Blade -->
+  <path d="M31 79L53 53L81 29L57 57L31 79Z" fill="#C8FF32" />
+  <!-- Geometric Lower-Right E -->
+  <path d="M67 48H86V57H69V62H83V70H69V75H86V84H58V57L67 48Z" fill="#FFFFFF" />
+</svg>

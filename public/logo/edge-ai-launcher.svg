@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="launcherBg" cx="35%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#242426" />
+      <stop offset="65%" stop-color="#121213" />
+      <stop offset="100%" stop-color="#080809" />
+    </radialGradient>
+    <linearGradient id="launcherRim" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#C8FF32" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.18" />
+    </linearGradient>
+    <linearGradient id="launcherBubbleRim" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5E7EB" />
+      <stop offset="45%" stop-color="#C8FF32" />
+      <stop offset="100%" stop-color="#A1A1AA" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="34" fill="url(#launcherBg)" stroke="url(#launcherRim)" stroke-width="2" />
+  <path
+    d="M44 30H86C94.5 30 100 35.5 100 44V74C100 82.5 94.5 88 86 88H50L33 99L36 83C31 80 29 75 29 69V44C29 35.5 35.5 30 44 30Z"
+    fill="#0B0B0C"
+    stroke="url(#launcherBubbleRim)"
+    stroke-width="2.8"
+    stroke-linejoin="round"
+  />
+  <circle cx="75" cy="40" r="2.2" fill="#C8FF32" />
+  <circle cx="82.5" cy="40" r="2.2" fill="#C8FF32" />
+  <circle cx="90" cy="40" r="2.2" fill="#C8FF32" />
+  <path d="M43 42H52.5V54.5H61L53 62.5H43V42Z" fill="#FFFFFF" />
+  <path d="M40 80L57 59L79 41L60 63L40 80Z" fill="#C8FF32" />
+  <path d="M68 56H83V63H70V67H80.5V73.5H70V77.5H83V84.5H61V63L68 56Z" fill="#FFFFFF" />
+</svg>

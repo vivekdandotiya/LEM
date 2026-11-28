@@ -1,381 +1,773 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
-  X,
-  Send,
-  ArrowUpRight,
+  ArrowDown,
+  Check,
+  Copy,
+  Minus,
+  RefreshCw,
   RotateCcw,
-  Sparkles,
+  Send,
+  Square,
+  ThumbsDown,
+  ThumbsUp,
+  UserPlus,
+  WifiOff,
+  X,
 } from 'lucide-react';
-import { generateAiMarketingResponse, AiAction } from '@/lib/ai-marketing-brain';
-import { AiNeuralLogo } from '@/components/ui/AiNeuralLogo';
+import { EdgeAiLogo } from './EdgeAiLogo';
+import { SafeMarkdown } from './SafeMarkdown';
+import { LeadCaptureCard } from './LeadCaptureCard';
 
-interface ChatMessage {
+interface ClientMessage {
   id: string;
-  sender: 'bot' | 'user';
-  text: string;
-  bullets?: string[];
-  actions?: AiAction[];
-  followUps?: string[];
-  timestamp: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: string;
+  feedback?: 'up' | 'down';
+  error?: boolean;
 }
 
-function getCurrentTime() {
-  const now = new Date();
-  return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-}
+const SESSION_STORAGE_KEY = 'edge_ai_session_id';
+const TOOLTIP_STORAGE_KEY = 'edge_ai_tooltip_dismissed';
+
+const DEFAULT_SUGGESTIONS = [
+  'How can LeadEdge help grow my business?',
+  'What SEO and Google Maps services do you offer?',
+  'How do Google & Meta Ads retainers work?',
+  'Can I book a free 15-minute strategy review?',
+];
 
 export function FloatingChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showPopup, setShowPopup] = useState(false);
-  const [popupDismissed, setPopupDismissed] = useState(false);
-  const [inputValue, setInputValue] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [showTooltip, setShowTooltip] = useState(false);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [welcomeMessage, setWelcomeMessage] = useState(
+    "Hi! I'm EDGE AI, the LeadEdge Marketing Agency assistant. How can I help you today?"
+  );
+  const [suggestions, setSuggestions] = useState<string[]>(DEFAULT_SUGGESTIONS);
+  const [messages, setMessages] = useState<ClientMessage[]>([]);
+  const [input, setInput] = useState('');
+  const [isStreaming, setIsStreaming] = useState(false);
+  const [streamingText, setStreamingText] = useState('');
+  const [streamError, setStreamError] = useState<string | null>(null);
+  const [lastFailedPrompt, setLastFailedPrompt] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isOnline, setIsOnline] = useState(true);
+  const [isNearBottom, setIsNearBottom] = useState(true);
+  const [showLeadCard, setShowLeadCard] = useState<{ service?: string; requirements?: string } | null>(null);
 
-  const processQuery = useCallback((queryText: string) => {
-    const clean = queryText.trim();
-    if (!clean) return;
+  const abortRef = useRef<AbortController | null>(null);
+  const messagesContainerRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const launcherRef = useRef<HTMLButtonElement | null>(null);
+  const pendingExternalQueryRef = useRef<string | null>(null);
 
-    const time = getCurrentTime();
-    const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
-      sender: 'user',
-      text: clean,
-      timestamp: time,
+  // Track connectivity
+  useEffect(() => {
+    setIsOnline(typeof navigator !== 'undefined' ? navigator.onLine : true);
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
     };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setIsTyping(true);
-
-    setTimeout(() => {
-      const response = generateAiMarketingResponse(clean);
-
-      const botMsg: ChatMessage = {
-        id: `bot-${Date.now()}`,
-        sender: 'bot',
-        text: response.text,
-        bullets: response.bullets,
-        actions: response.actions,
-        followUps: response.followUps,
-        timestamp: getCurrentTime(),
-      };
-
-      setMessages((prev) => [...prev, botMsg]);
-      setIsTyping(false);
-    }, 350);
   }, []);
 
+  // Show introductory tooltip at most once per browser session without interrupting browsing
   useEffect(() => {
-    setMessages([
-      {
-        id: 'welcome-1',
-        sender: 'bot',
-        text: "Hi! How can I help you with your marketing today? Feel free to ask about our pricing, SEO, ad campaigns, or request a free growth blueprint.",
-        followUps: [
-          'How does pricing work?',
-          'Which services do you offer?',
-          'What is the Free Blueprint?'
-        ],
-        timestamp: getCurrentTime(),
-      },
-    ]);
-
-    const popupTimer = setTimeout(() => {
-      setShowPopup(true);
-    }, 2500);
-
-    return () => clearTimeout(popupTimer);
-  }, []);
-
-  useEffect(() => {
-    const handleOpenAi = (e: Event) => {
-      const customEvent = e as CustomEvent<{ query?: string }>;
-      setIsOpen(true);
-      setShowPopup(false);
-      if (customEvent.detail?.query) {
-        processQuery(customEvent.detail.query);
-      }
+    if (typeof window === 'undefined') return;
+    if (sessionStorage.getItem(TOOLTIP_STORAGE_KEY)) return;
+    const showTimer = setTimeout(() => {
+      setShowTooltip((prev) => (isOpen ? prev : true));
+    }, 2800);
+    const hideTimer = setTimeout(() => {
+      setShowTooltip(false);
+      sessionStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
+    }, 11500);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
     };
-
-    window.addEventListener('open-lead-edge-ai', handleOpenAi);
-    return () => window.removeEventListener('open-lead-edge-ai', handleOpenAi);
-  }, [processQuery]);
-
-  useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, [messages, isTyping, isOpen]);
-
-  useEffect(() => {
-    if (isOpen) {
-      setShowPopup(false);
-      setTimeout(() => inputRef.current?.focus(), 250);
-    }
   }, [isOpen]);
 
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inputValue.trim()) return;
-    const text = inputValue;
-    setInputValue('');
-    processQuery(text);
-  };
+  const scrollToBottom = useCallback((smooth = true) => {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    el.scrollTo({
+      top: el.scrollHeight,
+      behavior: smooth ? 'smooth' : 'auto',
+    });
+  }, []);
 
-  const handleResetChat = () => {
-    setMessages([
-      {
-        id: `reset-${Date.now()}`,
-        sender: 'bot',
-        text: "Chat cleared. How can I help you today?",
-        followUps: [
-          'How does pricing work?',
-          'Which services do you offer?',
-          'What is the Free Blueprint?'
-        ],
-        timestamp: getCurrentTime(),
-      },
-    ]);
-  };
+  // Only auto-scroll when user hasn't intentionally scrolled up to read earlier messages
+  useEffect(() => {
+    if (isNearBottom) {
+      scrollToBottom(false);
+    }
+  }, [messages, streamingText, isNearBottom, scrollToBottom]);
+
+  const initSession = useCallback(async (forceReset = false): Promise<string | null> => {
+    try {
+      const savedId = !forceReset ? window.localStorage.getItem(SESSION_STORAGE_KEY) || undefined : undefined;
+      const res = await fetch('/api/chat/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: savedId, reset: forceReset }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data.ok) return null;
+
+      window.localStorage.setItem(SESSION_STORAGE_KEY, data.sessionId);
+      setSessionId(data.sessionId);
+      if (data.welcomeMessage) setWelcomeMessage(data.welcomeMessage);
+      if (Array.isArray(data.starterSuggestions)) setSuggestions(data.starterSuggestions);
+      if (Array.isArray(data.messages)) setMessages(data.messages);
+      setStreamError(null);
+      setLastFailedPrompt(null);
+      return data.sessionId;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isOpen && !sessionId) {
+      void initSession(false);
+    }
+  }, [isOpen, sessionId, initSession]);
+
+  const sendMessage = useCallback(
+    async (textToSend: string, regenerate = false) => {
+      const trimmed = textToSend.trim();
+      if (!trimmed || isStreaming) return;
+      if (!isOnline) {
+        setStreamError('You appear to be offline. Reconnect to send a message.');
+        return;
+      }
+
+      let activeSessionId = sessionId;
+      if (!activeSessionId) {
+        activeSessionId = await initSession(false);
+      }
+      if (!activeSessionId) {
+        setStreamError('Unable to initialize chat session. Please refresh or use /contact.');
+        return;
+      }
+
+      setStreamError(null);
+      setLastFailedPrompt(null);
+
+      if (!regenerate) {
+        const optimisticUser: ClientMessage = {
+          id: `temp-${Date.now()}`,
+          role: 'user',
+          content: trimmed,
+          createdAt: new Date().toISOString(),
+        };
+        setMessages((prev) => [...prev, optimisticUser]);
+        setInput('');
+        if (textareaRef.current) {
+          textareaRef.current.style.height = 'auto';
+        }
+      } else {
+        setMessages((prev) => {
+          const copy = [...prev];
+          if (copy.length > 0 && copy[copy.length - 1].role === 'assistant') {
+            copy.pop();
+          }
+          return copy;
+        });
+      }
+
+      setIsNearBottom(true);
+      setIsStreaming(true);
+      setStreamingText('');
+
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      try {
+        const res = await fetch('/api/chat/message', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId: activeSessionId,
+            message: trimmed,
+            regenerate,
+          }),
+          signal: controller.signal,
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+
+        if (!res.ok || !contentType.includes('text/event-stream')) {
+          const errJson = await res.json().catch(() => ({}));
+          setStreamError(
+            errJson.error ||
+              'EDGE AI is temporarily unavailable. Please reach our team at /contact or hello@leadedge.agency.'
+          );
+          setLastFailedPrompt(trimmed);
+          setIsStreaming(false);
+          return;
+        }
+
+        if (!res.body) {
+          setStreamError('Empty stream received from server.');
+          setLastFailedPrompt(trimmed);
+          setIsStreaming(false);
+          return;
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let fullReply = '';
+        let currentEvent = 'message';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() ?? '';
+
+          for (const rawLine of lines) {
+            const line = rawLine.trimEnd();
+            if (!line) {
+              currentEvent = 'message';
+              continue;
+            }
+            if (line.startsWith('event:')) {
+              currentEvent = line.slice(6).trim();
+              continue;
+            }
+            if (line.startsWith('data:')) {
+              const payload = line.slice(5).trim();
+              try {
+                const parsed = JSON.parse(payload);
+                if (currentEvent === 'chunk' && typeof parsed.text === 'string') {
+                  fullReply += parsed.text;
+                  setStreamingText(fullReply);
+                } else if (currentEvent === 'done' && parsed.message) {
+                  const doneMsg: ClientMessage = parsed.message;
+                  setMessages((prev) => [...prev, doneMsg]);
+                  setStreamingText('');
+
+                  // Check if assistant suggested lead confirmation marker
+                  const markerMatch = doneMsg.content.match(/\[\[LEAD_CAPTURE_PROMPT:(\{[\s\S]*?\})\]\]/);
+                  if (markerMatch) {
+                    try {
+                      const leadDefaults = JSON.parse(markerMatch[1]);
+                      setShowLeadCard({
+                        service: leadDefaults.service || '',
+                        requirements: leadDefaults.requirements || '',
+                      });
+                    } catch {
+                      setShowLeadCard({});
+                    }
+                  }
+                } else if (currentEvent === 'error') {
+                  setStreamError(parsed.message || 'EDGE AI encountered an error generating this response.');
+                  setLastFailedPrompt(trimmed);
+                }
+              } catch {
+                // Ignore incomplete frame
+              }
+            }
+          }
+        }
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          setStreamError('Connection interrupted while receiving response. Please retry.');
+          setLastFailedPrompt(trimmed);
+        }
+      } finally {
+        setIsStreaming(false);
+        setStreamingText('');
+        abortRef.current = null;
+      }
+    },
+    [isStreaming, isOnline, sessionId, initSession]
+  );
+
+  // Listen to homepage CTA / AiQuerySection events (`open-lead-edge-ai`)
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const custom = event as CustomEvent<{ query?: string }>;
+      setIsOpen(true);
+      setShowTooltip(false);
+      sessionStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
+      if (custom.detail?.query?.trim()) {
+        pendingExternalQueryRef.current = custom.detail.query.trim();
+      }
+    };
+    window.addEventListener('open-lead-edge-ai', handler as EventListener);
+    return () => window.removeEventListener('open-lead-edge-ai', handler as EventListener);
+  }, []);
+
+  // Dispatch queued query from external section once session is ready
+  useEffect(() => {
+    if (isOpen && sessionId && pendingExternalQueryRef.current && !isStreaming) {
+      const q = pendingExternalQueryRef.current;
+      pendingExternalQueryRef.current = null;
+      void sendMessage(q);
+    }
+  }, [isOpen, sessionId, isStreaming, sendMessage]);
+
+  // Escape key to close chat window cleanly
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        launcherRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
+  function stopGeneration() {
+    abortRef.current?.abort();
+    setIsStreaming(false);
+  }
+
+  async function handleCopy(msg: ClientMessage) {
+    const clean = msg.content.replace(/\[\[LEAD_CAPTURE_PROMPT:[\s\S]*?\]\]/g, '').trim();
+    try {
+      await navigator.clipboard.writeText(clean);
+      setCopiedId(msg.id);
+      setTimeout(() => setCopiedId((curr) => (curr === msg.id ? null : curr)), 1800);
+    } catch {
+      // Clipboard blocked
+    }
+  }
+
+  async function handleFeedback(msg: ClientMessage, rating: 'up' | 'down') {
+    if (!sessionId || msg.id.startsWith('temp-')) return;
+    setMessages((prev) =>
+      prev.map((m) => (m.id === msg.id ? { ...m, feedback: rating } : m))
+    );
+    await fetch('/api/chat/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId, messageId: msg.id, rating }),
+    }).catch(() => undefined);
+  }
+
+  function handleTextareaInput(e: React.ChangeEvent<HTMLTextAreaElement>) {
+    setInput(e.target.value);
+    const el = e.target;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!isStreaming && input.trim()) {
+        void sendMessage(input);
+      }
+    }
+  }
+
+  function handleMessagesScroll() {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
+    setIsNearBottom(distanceFromBottom < 48);
+  }
+
+  const lastUserMessage = [...messages].reverse().find((m) => m.role === 'user');
+  const lastAssistantMessage = [...messages].reverse().find((m) => m.role === 'assistant');
 
   return (
-    <>
-      {/* 1. OBSIDIAN AI CHAT DRAWER */}
-      {isOpen && (
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+      {/* Subtle one-time introductory tooltip */}
+      {!isOpen && showTooltip && (
         <div
-          role="dialog"
-          aria-label="LeadEdge AI Marketing Assistant"
-          data-lenis-prevent="true"
-          className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[620px] h-[560px] flex flex-col rounded-[22px] bg-[#0B0B0B] border border-white/[0.12] shadow-[0_24px_70px_rgba(0,0,0,0.75)] overflow-hidden font-sans text-white animate-in fade-in slide-in-from-bottom-4 duration-200"
-          style={{ overscrollBehavior: 'contain' }}
+          role="status"
+          className="mb-3 flex items-center gap-2 rounded-xl bg-[#171717] border border-white/10 px-3.5 py-2 shadow-xl text-xs text-white animate-fadeIn"
         >
-          {/* Header */}
-          <div className="flex items-center justify-between px-5 py-3.5 bg-[#171717] text-white select-none shrink-0 border-b border-white/[0.09]">
-            <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-xl bg-[#0B0B0B] border border-[#C8FF32]/40 flex items-center justify-center shrink-0">
-                <AiNeuralLogo className="w-5 h-5" size={20} glow={false} />
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#C8FF32] rounded-full border-2 border-[#171717]" />
-              </div>
+          <button
+            type="button"
+            onClick={() => {
+              setShowTooltip(false);
+              sessionStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
+              setIsOpen(true);
+            }}
+            className="text-left hover:text-[#C8FF32] transition-colors font-medium"
+          >
+            How can I help you?
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowTooltip(false);
+              sessionStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
+            }}
+            className="text-[#777777] hover:text-white p-0.5 rounded"
+            aria-label="Dismiss chat prompt"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
-              <div className="flex flex-col text-left">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display font-bold text-sm tracking-tight text-white leading-tight">
-                    Lead<span className="text-[#C8FF32]">Edge</span> AI
-                  </span>
-                </div>
-                <span className="text-[11px] text-[#A1A1A1] font-medium flex items-center gap-1.5 leading-none mt-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32]" />
-                  Online · Instant Answers
-                </span>
+      {/* Floating EDGE AI Launcher Button */}
+      {!isOpen && (
+        <div className="flex justify-end">
+          <button
+            ref={launcherRef}
+            type="button"
+            onClick={() => {
+              setShowTooltip(false);
+              sessionStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
+              setIsOpen(true);
+            }}
+            aria-label="Open EDGE AI chat assistant"
+            className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#171717] border border-[#C8FF32]/30 hover:border-[#C8FF32]/65 shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF32]"
+          >
+            <EdgeAiLogo
+              variant="launcher"
+              size={44}
+              className="transition-transform duration-200 group-hover:scale-105"
+            />
+          </button>
+        </div>
+      )}
+
+      {/* EDGE AI Conversational Drawer */}
+      {isOpen && (
+        <section
+          role="dialog"
+          aria-modal="false"
+          aria-label="EDGE AI Assistant"
+          className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 w-full h-[100dvh] sm:w-[400px] sm:h-[min(630px,calc(100vh-100px))] flex flex-col bg-[#0B0B0B] sm:rounded-2xl border-0 sm:border sm:border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.8)] overflow-hidden"
+        >
+          {/* Chat Header */}
+          <header className="flex items-center justify-between px-4 py-3 bg-[#101010] border-b border-white/10 shrink-0">
+            <div className="flex items-center gap-2.5">
+              <EdgeAiLogo variant="avatar" size={34} />
+              <div>
+                <h2 className="text-sm font-semibold text-white leading-tight tracking-tight flex items-center gap-1">
+                  <span>EDGE</span>
+                  <span className="text-[#C8FF32]">AI</span>
+                </h2>
+                <p className="text-[11px] text-[#A1A1A1] leading-tight">LeadEdge Assistant</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1 text-[#A1A1A1]">
+            <div className="flex items-center gap-1">
+              {sessionId && !showLeadCard && (
+                <button
+                  type="button"
+                  onClick={() => setShowLeadCard({})}
+                  title="Connect with LeadEdge team"
+                  aria-label="Connect with LeadEdge team"
+                  className="p-2 rounded-lg text-[#A1A1A1] hover:text-[#C8FF32] hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8FF32]"
+                >
+                  <UserPlus className="w-4 h-4" />
+                </button>
+              )}
               <button
-                onClick={handleResetChat}
-                title="Reset conversation"
-                className="p-1.5 hover:text-white hover:bg-white/[0.06] rounded-full transition-colors"
-                aria-label="Reset chat"
+                type="button"
+                onClick={() => {
+                  if (isStreaming) stopGeneration();
+                  setShowLeadCard(null);
+                  void initSession(true);
+                }}
+                title="New conversation"
+                aria-label="Start new conversation"
+                className="p-2 rounded-lg text-[#A1A1A1] hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8FF32]"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                title="Close chat"
-                className="p-1.5 hover:text-white hover:bg-white/[0.06] rounded-full transition-colors"
-                aria-label="Close chat window"
+                title="Minimize"
+                aria-label="Minimize chat"
+                className="p-2 rounded-lg text-[#A1A1A1] hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8FF32]"
+              >
+                <Minus className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                title="Close"
+                aria-label="Close chat"
+                className="p-2 rounded-lg text-[#A1A1A1] hover:text-white hover:bg-white/5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C8FF32]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </header>
 
-          {/* Messages Scroll Area */}
+          {/* Offline Notice */}
+          {!isOnline && (
+            <div className="px-4 py-2 bg-[#171717] border-b border-white/10 text-xs text-amber-300 flex items-center gap-2 shrink-0">
+              <WifiOff className="w-3.5 h-3.5 shrink-0" />
+              <span>You are offline. Reconnect to send messages.</span>
+            </div>
+          )}
+
+          {/* Chat Body */}
           <div
-            data-lenis-prevent="true"
-            className="chat-scroll-area flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs sm:text-[13px] leading-relaxed bg-[#0B0B0B]"
-            style={{ overscrollBehavior: 'contain' }}
+            ref={messagesContainerRef}
+            onScroll={handleMessagesScroll}
+            className="relative flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[#0B0B0B]"
           >
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${
-                  msg.sender === 'user' ? 'items-end' : 'items-start'
-                }`}
-              >
-                <div
-                  className={`max-w-[92%] rounded-2xl px-4 py-3 transition-all ${
-                    msg.sender === 'user'
-                      ? 'bg-[#C8FF32] text-[#050505] font-medium rounded-br-xs'
-                      : 'bg-[#171717] text-white border border-white/[0.09] rounded-tl-xs shadow-[0_8px_24px_rgba(0,0,0,0.25)]'
-                  }`}
-                >
-                  <p className={`whitespace-pre-line leading-relaxed ${msg.sender === 'user' ? 'text-[#050505]' : 'text-[#E5E5E5]'}`}>
-                    {msg.text}
-                  </p>
-
-                  {msg.bullets && msg.bullets.length > 0 && (
-                    <ul className="mt-2.5 space-y-1.5 text-[#A1A1A1]">
-                      {msg.bullets.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2 text-xs leading-relaxed">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32] mt-1.5 shrink-0" />
-                          <span
-                            dangerouslySetInnerHTML={{
-                              __html: b.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>'),
-                            }}
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {msg.actions && msg.actions.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3 pt-2.5 border-t border-white/[0.08]">
-                      {msg.actions.map((act) => (
-                        <Link
-                          key={act.label}
-                          href={act.href}
-                          onClick={() => setIsOpen(false)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-semibold text-xs transition-all ${
-                            act.isPrimary
-                              ? 'bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505]'
-                              : 'bg-[#242424] hover:bg-[#383838] text-white border border-white/[0.09]'
-                          }`}
-                        >
-                          <span>{act.label}</span>
-                          <ArrowUpRight className="w-3 h-3" />
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {msg.followUps && msg.followUps.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2 max-w-[92%]">
-                    {msg.followUps.map((q, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => processQuery(q)}
-                        className="px-2.5 py-1 rounded-full bg-[#171717] hover:bg-[#242424] border border-white/[0.09] hover:border-[#C8FF32]/50 text-[#A1A1A1] hover:text-white text-[11px] font-medium transition-all text-left cursor-pointer"
-                      >
-                        {q} ↗
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <span className="text-[10px] text-[#777777] mt-1 px-1">
-                  {msg.timestamp}
-                </span>
+            {/* Assistant Greeting */}
+            <div className="flex items-start gap-2.5">
+              <EdgeAiLogo variant="avatar" size={28} className="shrink-0 mt-0.5" />
+              <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#171717] border border-white/10 px-3.5 py-2.5">
+                <SafeMarkdown content={welcomeMessage} />
               </div>
-            ))}
+            </div>
 
-            {isTyping && (
-              <div className="flex items-center gap-2 bg-[#171717] border border-white/[0.09] rounded-2xl px-3.5 py-2 w-fit">
-                <AiNeuralLogo className="w-3.5 h-3.5 animate-spin" size={14} glow={false} />
-                <span className="text-xs text-[#A1A1A1] font-medium">Thinking...</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32] animate-bounce" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32] animate-bounce [animation-delay:0.15s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF32] animate-bounce [animation-delay:0.3s]" />
+            {/* Starter Suggestions (when fresh conversation) */}
+            {messages.length === 0 && !isStreaming && (
+              <div className="pl-9 flex flex-wrap gap-2">
+                {suggestions.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => void sendMessage(q)}
+                    className="text-left text-xs px-3 py-1.5 rounded-xl bg-[#171717] hover:bg-[#242424] border border-white/10 hover:border-[#C8FF32]/35 text-[#EAEAEA] hover:text-white transition-colors"
+                  >
+                    {q}
+                  </button>
+                ))}
               </div>
             )}
 
-            <div ref={messagesEndRef} />
+            {/* Conversation Messages */}
+            {messages.map((msg) => {
+              const isUser = msg.role === 'user';
+              const isLastAssistant = !isUser && lastAssistantMessage?.id === msg.id;
+
+              if (isUser) {
+                return (
+                  <div key={msg.id} className="flex justify-end">
+                    <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-[#242424] border border-white/10 px-3.5 py-2.5 text-[13.5px] leading-[1.55] text-white whitespace-pre-wrap break-words">
+                      {msg.content}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <div key={msg.id} className="flex items-start gap-2.5">
+                  <EdgeAiLogo variant="avatar" size={28} className="shrink-0 mt-0.5" />
+                  <div className="max-w-[85%] space-y-1.5">
+                    <div className="rounded-2xl rounded-tl-sm bg-[#171717] border border-white/10 px-3.5 py-2.5">
+                      <SafeMarkdown content={msg.content} />
+                    </div>
+
+                    {/* Response Controls */}
+                    <div className="flex items-center gap-1 px-1 text-[#777777]">
+                      <button
+                        type="button"
+                        onClick={() => void handleCopy(msg)}
+                        aria-label="Copy response"
+                        className="p-1 rounded hover:text-white hover:bg-white/5 transition-colors"
+                        title="Copy"
+                      >
+                        {copiedId === msg.id ? (
+                          <Check className="w-3.5 h-3.5 text-[#C8FF32]" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                      </button>
+
+                      {!msg.id.startsWith('temp-') && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => void handleFeedback(msg, 'up')}
+                            aria-label="Helpful response"
+                            title="Helpful"
+                            className={`p-1 rounded hover:bg-white/5 transition-colors ${
+                              msg.feedback === 'up' ? 'text-[#C8FF32]' : 'hover:text-white'
+                            }`}
+                          >
+                            <ThumbsUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleFeedback(msg, 'down')}
+                            aria-label="Unhelpful response"
+                            title="Needs improvement"
+                            className={`p-1 rounded hover:bg-white/5 transition-colors ${
+                              msg.feedback === 'down' ? 'text-red-400' : 'hover:text-white'
+                            }`}
+                          >
+                            <ThumbsDown className="w-3.5 h-3.5" />
+                          </button>
+                        </>
+                      )}
+
+                      {isLastAssistant && lastUserMessage && !isStreaming && (
+                        <button
+                          type="button"
+                          onClick={() => void sendMessage(lastUserMessage.content, true)}
+                          aria-label="Regenerate response"
+                          title="Regenerate"
+                          className="p-1 rounded hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1 text-[11px]"
+                        >
+                          <RefreshCw className="w-3 h-3" />
+                          <span>Regenerate</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Active Streaming Bubble or Thinking State */}
+            {isStreaming && (
+              <div className="flex items-start gap-2.5">
+                <EdgeAiLogo variant="loading" size={28} className="shrink-0 mt-0.5" />
+                <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[#171717] border border-[#C8FF32]/25 px-3.5 py-2.5">
+                  {streamingText ? (
+                    <SafeMarkdown content={streamingText} />
+                  ) : (
+                    <div className="flex items-center gap-1.5 py-1 text-xs text-[#A1A1A1]">
+                      <span>EDGE AI is thinking</span>
+                      <span className="inline-flex gap-1">
+                        <span className="w-1 h-1 rounded-full bg-[#C8FF32] animate-bounce [animation-delay:0ms]" />
+                        <span className="w-1 h-1 rounded-full bg-[#C8FF32] animate-bounce [animation-delay:150ms]" />
+                        <span className="w-1 h-1 rounded-full bg-[#C8FF32] animate-bounce [animation-delay:300ms]" />
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Consent-Based Lead Capture Card */}
+            {showLeadCard && sessionId && (
+              <div className="pl-9">
+                <LeadCaptureCard
+                  sessionId={sessionId}
+                  defaultService={showLeadCard.service}
+                  defaultRequirements={showLeadCard.requirements}
+                  onSubmitted={(summaryText) => {
+                    setShowLeadCard(null);
+                    setMessages((prev) => [
+                      ...prev,
+                      {
+                        id: `lead-ack-${Date.now()}`,
+                        role: 'assistant',
+                        content: summaryText,
+                        createdAt: new Date().toISOString(),
+                      },
+                    ]);
+                  }}
+                  onDismiss={() => setShowLeadCard(null)}
+                />
+              </div>
+            )}
+
+            {/* Honest Error / Unavailable Banner */}
+            {streamError && !isStreaming && (
+              <div
+                role="alert"
+                className="rounded-xl bg-[#171717] border border-red-400/30 p-3 text-xs text-[#EAEAEA] space-y-2"
+              >
+                <p className="text-red-300 leading-relaxed">{streamError}</p>
+                <div className="flex items-center gap-3">
+                  {lastFailedPrompt && (
+                    <button
+                      type="button"
+                      onClick={() => void sendMessage(lastFailedPrompt, true)}
+                      className="inline-flex items-center gap-1 text-[#C8FF32] hover:text-[#D8FF65] font-medium"
+                    >
+                      <RefreshCw className="w-3 h-3" />
+                      <span>Retry</span>
+                    </button>
+                  )}
+                  <Link
+                    href="/contact"
+                    onClick={() => setIsOpen(false)}
+                    className="text-white underline decoration-white/30 underline-offset-2 hover:text-[#C8FF32]"
+                  >
+                    Go to /contact
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Bottom Input */}
-          <form
-            onSubmit={handleSendMessage}
-            className="p-3 bg-[#171717] border-t border-white/[0.09] flex items-center gap-2 shrink-0 select-none"
-          >
-            <div className="flex-1 bg-[#0B0B0B] border border-white/[0.09] focus-within:border-[#C8FF32]/60 rounded-full px-4 py-2 flex items-center gap-2 transition-all">
-              <input
-                ref={inputRef}
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask anything (e.g. 'how does pricing work?')..."
-                className="w-full bg-transparent text-xs sm:text-[13px] text-white placeholder-[#777777] focus:outline-none"
+          {/* Scroll to bottom affordance when user scrolls up */}
+          {!isNearBottom && (
+            <button
+              type="button"
+              onClick={() => scrollToBottom(true)}
+              aria-label="Scroll to latest message"
+              className="absolute bottom-24 right-6 z-10 p-2 rounded-full bg-[#242424] border border-white/15 text-white hover:border-[#C8FF32]/50 shadow-lg"
+            >
+              <ArrowDown className="w-4 h-4" />
+            </button>
+          )}
+
+          {/* Input Composer */}
+          <footer className="px-3.5 pt-2.5 pb-3 bg-[#101010] border-t border-white/10 shrink-0 space-y-1.5">
+            <div className="flex items-end gap-2 rounded-xl bg-[#171717] border border-white/10 focus-within:border-[#C8FF32]/40 px-3 py-2 transition-colors">
+              <textarea
+                ref={textareaRef}
+                rows={1}
+                maxLength={2000}
+                value={input}
+                onChange={handleTextareaInput}
+                onKeyDown={handleKeyDown}
+                placeholder="Ask EDGE AI about SEO, ads, web design..."
+                aria-label="Message EDGE AI"
+                disabled={!isOnline}
+                className="flex-1 max-h-[120px] bg-transparent text-[13.5px] text-white placeholder-[#777777] resize-none focus:outline-none leading-5 py-0.5"
               />
+
+              {isStreaming ? (
+                <button
+                  type="button"
+                  onClick={stopGeneration}
+                  aria-label="Stop generating"
+                  title="Stop generating"
+                  className="shrink-0 w-8 h-8 rounded-lg bg-[#2A2A2A] hover:bg-[#383838] border border-white/15 text-white flex items-center justify-center transition-colors"
+                >
+                  <Square className="w-3.5 h-3.5 fill-current" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void sendMessage(input)}
+                  disabled={!input.trim() || !isOnline}
+                  aria-label="Send message"
+                  title="Send message"
+                  className="shrink-0 w-8 h-8 rounded-lg bg-[#C8FF32] hover:bg-[#D8FF65] disabled:opacity-35 disabled:hover:bg-[#C8FF32] text-[#0B0B0B] flex items-center justify-center transition-colors"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
-            <button
-              type="submit"
-              disabled={!inputValue.trim()}
-              title="Send message"
-              aria-label="Send message"
-              className="w-9 h-9 rounded-full bg-[#C8FF32] disabled:opacity-35 disabled:hover:bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505] font-bold flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 cursor-pointer"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
-        </div>
+
+            <div className="flex items-center justify-between px-1 text-[10.5px] text-[#777777]">
+              <span>Powered by LeadEdge</span>
+              <span>Shift + Enter for new line</span>
+            </div>
+          </footer>
+        </section>
       )}
-
-      {/* 2. FLOATING POPOVER */}
-      {!isOpen && showPopup && !popupDismissed && (
-        <div
-          onClick={() => setIsOpen(true)}
-          className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 cursor-pointer animate-in fade-in slide-in-from-bottom-2 duration-300 select-none"
-        >
-          <div className="relative flex items-center gap-3 bg-[#171717] text-white border border-white/[0.12] px-4 py-2.5 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.45)] hover:border-[#C8FF32]/50 transition-all group">
-            <div className="w-7 h-7 rounded-xl bg-[#0B0B0B] border border-[#C8FF32]/40 flex items-center justify-center shrink-0">
-              <AiNeuralLogo className="w-4 h-4" size={18} glow={false} />
-            </div>
-
-            <div className="flex flex-col text-left">
-              <span className="text-xs font-semibold text-white group-hover:text-[#C8FF32] transition-colors flex items-center gap-1 leading-none">
-                Ask LeadEdge AI
-                <Sparkles className="w-3 h-3 text-[#C8FF32]" />
-              </span>
-              <span className="text-[10px] text-[#A1A1A1] leading-none mt-1">
-                SEO, Ads &amp; Strategy Answers
-              </span>
-            </div>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                setPopupDismissed(true);
-              }}
-              title="Dismiss"
-              className="ml-1 text-[#777777] hover:text-white transition-colors"
-              aria-label="Dismiss tip"
-            >
-              <X className="w-3 h-3" />
-            </button>
-
-            <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-[#171717] border-r border-b border-white/[0.12] rotate-45" />
-          </div>
-        </div>
-      )}
-
-      {/* 3. FLOATING CORNER TOGGLE BUTTON */}
-      <button
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? 'Close AI chat' : 'Open AI chat assistant'}
-        className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-[0_12px_36px_rgba(0,0,0,0.5)] transition-all duration-300 group cursor-pointer ${
-          isOpen
-            ? 'bg-[#171717] text-white border border-[#C8FF32]/50 rotate-90 scale-95'
-            : 'bg-[#171717] hover:bg-[#242424] text-white border border-white/[0.15] hover:border-[#C8FF32] hover:scale-105 active:scale-95'
-        }`}
-      >
-        {isOpen ? (
-          <X className="w-6 h-6 text-[#C8FF32] transition-transform duration-200" />
-        ) : (
-          <div className="relative flex items-center justify-center">
-            <AiNeuralLogo className="w-7 h-7 sm:w-8 sm:h-8" size={30} glow={false} />
-            <span className="absolute -top-3.5 -right-3.5 px-1.5 py-0.5 rounded-full bg-[#C8FF32] text-[#050505] text-[9px] font-mono font-bold border border-[#050505] pointer-events-none tracking-tight">
-              AI
-            </span>
-          </div>
-        )}
-      </button>
-    </>
+    </div>
   );
 }
