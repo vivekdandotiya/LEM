@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   RotateCcw,
   Sparkles,
-  TrendingUp,
 } from 'lucide-react';
 import { generateAiMarketingResponse, AiAction } from '@/lib/ai-marketing-brain';
 import { AiNeuralLogo } from '@/components/ui/AiNeuralLogo';
@@ -16,23 +15,12 @@ import { AiNeuralLogo } from '@/components/ui/AiNeuralLogo';
 interface ChatMessage {
   id: string;
   sender: 'bot' | 'user';
-  headline?: string;
   text: string;
   bullets?: string[];
-  benchmarks?: string;
   actions?: AiAction[];
   followUps?: string[];
   timestamp: string;
 }
-
-const POPULAR_QUERIES = [
-  { icon: '💰', label: 'How does pricing work?', query: 'How does your pricing and retainer structure work?' },
-  { icon: '🔍', label: 'How does SEO produce ROI?', query: 'How long does SEO take to generate revenue and rank on Google?' },
-  { icon: '🎯', label: 'Google Ads vs Meta Ads', query: 'What is the difference between Google Ads and Meta Ads for our business?' },
-  { icon: '📋', label: 'Free Growth Blueprint', query: 'What is included in the complimentary 15-minute Marketing Blueprint?' },
-  { icon: '⚡', label: 'Why no lock-in contracts?', query: 'Why do you offer month-to-month contracts without lock-in?' },
-  { icon: '👥', label: 'Hire a dedicated squad', query: 'How does hiring a dedicated agency squad compare to in-house hiring?' },
-];
 
 function getCurrentTime() {
   const now = new Date();
@@ -65,17 +53,15 @@ export function FloatingChatWidget() {
     setMessages((prev) => [...prev, userMsg]);
     setIsTyping(true);
 
-    // Call the 500+ Knowledge AI Brain with natural conversation support
+    // Call the Real AI Marketing Brain (fast, natural, conversational response)
     setTimeout(() => {
       const response = generateAiMarketingResponse(clean);
 
       const botMsg: ChatMessage = {
         id: `bot-${Date.now()}`,
         sender: 'bot',
-        headline: response.headline,
-        text: response.executiveSummary,
+        text: response.text,
         bullets: response.bullets,
-        benchmarks: response.benchmarks,
         actions: response.actions,
         followUps: response.followUps,
         timestamp: getCurrentTime(),
@@ -83,22 +69,20 @@ export function FloatingChatWidget() {
 
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
-    }, 450);
+    }, 350);
   }, []);
 
-  // Initial welcome message
+  // Initial natural welcome message (Crisp like ChatGPT)
   useEffect(() => {
     setMessages([
       {
         id: 'welcome-1',
         sender: 'bot',
-        headline: 'Lead Edge Neural AI · v5.0',
-        text: "👋 Hey there! Welcome to Lead Edge Marketers. I'm your senior AI growth advisor, trained on over 500+ digital marketing, SEO, PPC, and revenue scaling playbooks.\n\nWhether you're looking to scale organic search rankings, improve paid ad ROAS, build a high-converting website, or want a free audit of your current marketing, I'm here to help. What are you looking to achieve today?",
+        text: "Hi! How can I help you with your marketing today? Feel free to ask about our pricing, SEO, ad campaigns, or request a free growth blueprint.",
         followUps: [
-          'How does your pricing work?',
-          'What is included in the Free Blueprint?',
-          'How long does SEO take to see results?',
-          'Why no long-term lock-ins?'
+          'How does pricing work?',
+          'Which services do you offer?',
+          'What is the Free Blueprint?'
         ],
         timestamp: getCurrentTime(),
       },
@@ -154,12 +138,11 @@ export function FloatingChatWidget() {
       {
         id: `reset-${Date.now()}`,
         sender: 'bot',
-        headline: 'Lead Edge Neural AI',
-        text: 'Chat history reset. How can I assist you with your marketing strategy or business goals next?',
+        text: "Chat cleared. How can I help you today?",
         followUps: [
-          'How does your pricing work?',
-          'How long does SEO take to produce revenue?',
-          'What is included in the Free Strategy Blueprint?'
+          'How does pricing work?',
+          'Which services do you offer?',
+          'What is the Free Blueprint?'
         ],
         timestamp: getCurrentTime(),
       },
@@ -169,37 +152,38 @@ export function FloatingChatWidget() {
   return (
     <>
       {/* =========================================================================
-          1. ELEVATED AI CHAT DRAWER (ChatGPT Grade UX & Luxury Aesthetic)
+          1. ELEVATED AI CHAT DRAWER (Real-AI Grade Clean UX)
           ========================================================================= */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Lead Edge AI Marketing Assistant"
           data-lenis-prevent="true"
-          className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[430px] max-h-[640px] h-[590px] flex flex-col rounded-[28px] bg-white/98 backdrop-blur-2xl border border-[#e8e5de] shadow-[0_30px_90px_-15px_rgba(20,20,20,0.28),0_0_0_1px_rgba(0,0,0,0.06)] overflow-hidden font-sans text-[#161514] animate-in fade-in slide-in-from-bottom-4 duration-200"
+          className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[620px] h-[560px] flex flex-col rounded-[26px] bg-white/98 backdrop-blur-2xl border border-[#e8e5de] shadow-[0_30px_90px_-15px_rgba(20,20,20,0.28),0_0_0_1px_rgba(0,0,0,0.06)] overflow-hidden font-sans text-[#161514] animate-in fade-in slide-in-from-bottom-4 duration-200"
           style={{ overscrollBehavior: 'contain' }}
         >
-          {/* AI Header with Best-in-Class Neural Branding */}
-          <div className="flex items-center justify-between px-5 py-4 bg-[#161514] text-white select-none shrink-0 border-b border-white/10 shadow-sm">
+          {/* AI Header with Glowing Neural Branding */}
+          <div className="flex items-center justify-between px-5 py-3.5 bg-[#161514] text-white select-none shrink-0 border-b border-white/10 shadow-sm">
             <div className="flex items-center gap-3">
               {/* Premium 3D Glowing Neural Logo */}
-              <div className="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-[#262420] to-[#12110e] border border-[#FFAD49]/50 flex items-center justify-center shadow-[0_0_20px_rgba(255,173,73,0.35)] shrink-0">
-                <AiNeuralLogo className="w-6 h-6" size={24} glow={true} />
+              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-[#262420] to-[#12110e] border border-[#FFAD49]/50 flex items-center justify-center shadow-[0_0_16px_rgba(255,173,73,0.35)] shrink-0">
+                <AiNeuralLogo className="w-5 h-5" size={20} glow={true} />
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-[#161514] animate-pulse" />
               </div>
 
-              {/* Title & Neural Status */}
+              {/* Title & Status */}
               <div className="flex flex-col text-left">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-sans font-bold text-sm sm:text-base tracking-tight text-white leading-tight">
-                    Lead Edge AI Core
+                  <span className="font-sans font-bold text-sm tracking-tight text-white leading-tight">
+                    Lead Edge AI
                   </span>
                   <span className="px-1.5 py-0.2 rounded-full bg-[#FFAD49]/20 text-[#FFAD49] text-[9px] font-mono font-bold">
-                    v5.0
+                    PRO
                   </span>
                 </div>
-                <span className="text-[11px] text-emerald-400 font-medium tracking-wide flex items-center gap-1.5 leading-none mt-1">
-                  500+ Marketing Frameworks Trained
+                <span className="text-[11px] text-white/60 font-medium tracking-wide flex items-center gap-1.5 leading-none mt-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  Online · Instant Answers
                 </span>
               </div>
             </div>
@@ -239,53 +223,42 @@ export function FloatingChatWidget() {
                 }`}
               >
                 <div
-                  className={`max-w-[90%] rounded-2xl px-4 py-3.5 shadow-sm transition-all ${
+                  className={`max-w-[92%] rounded-2xl px-4 py-3 shadow-sm transition-all ${
                     msg.sender === 'user'
                       ? 'bg-[#161514] text-white font-medium rounded-br-xs'
                       : 'bg-white text-[#161514] border border-[#e8e5dc] rounded-tl-xs shadow-xs'
                   }`}
                 >
-                  {/* Topic Headline (For Bot Responses) */}
-                  {msg.headline && msg.sender === 'bot' && (
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#b45309] mb-1.5 pb-1 border-b border-[#f3eee5]">
-                      <Sparkles className="w-3 h-3 text-[#FFAD49]" />
-                      <span>{msg.headline}</span>
-                    </div>
-                  )}
-
-                  {/* Body Text */}
+                  {/* Clean Body Text without loud banners */}
                   <p className="whitespace-pre-line leading-relaxed text-[#2c2b28]">
                     {msg.text}
                   </p>
 
-                  {/* Deep-Dive Bullet Points */}
+                  {/* Clean Markdown Bullet Points */}
                   {msg.bullets && msg.bullets.length > 0 && (
-                    <ul className="mt-3 space-y-2 pl-2 border-l-2 border-[#FFAD49] text-[#3d3a35]">
+                    <ul className="mt-2.5 space-y-1.5 text-[#3d3a35]">
                       {msg.bullets.map((b, i) => (
-                        <li key={i} className="pl-2 text-xs leading-relaxed">
-                          {b}
+                        <li key={i} className="flex items-start gap-2 text-xs leading-relaxed">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FFAD49] mt-1.5 shrink-0" />
+                          <span
+                            dangerouslySetInnerHTML={{
+                              __html: b.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'),
+                            }}
+                          />
                         </li>
                       ))}
                     </ul>
                   )}
 
-                  {/* Benchmark Ribbon */}
-                  {msg.benchmarks && (
-                    <div className="mt-3 px-3 py-1.5 rounded-lg bg-[#faf8f5] border border-[#ece7dc] text-[11px] font-medium text-[#78716c] flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5 text-[#FFAD49] shrink-0" />
-                      <span>{msg.benchmarks}</span>
-                    </div>
-                  )}
-
                   {/* Action CTA Buttons */}
                   {msg.actions && msg.actions.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3.5 pt-2.5 border-t border-[#f0ece2]">
+                    <div className="flex flex-wrap gap-2 mt-3 pt-2.5 border-t border-[#f0ece2]">
                       {msg.actions.map((act) => (
                         <Link
                           key={act.label}
                           href={act.href}
                           onClick={() => setIsOpen(false)}
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-bold text-xs transition-all shadow-xs ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-bold text-xs transition-all ${
                             act.isPrimary
                               ? 'bg-[#FFAD49] hover:bg-[#ffbe6a] text-[#000000]'
                               : 'bg-[#161514] hover:bg-[#2b2a27] text-white'
@@ -301,12 +274,12 @@ export function FloatingChatWidget() {
 
                 {/* Follow-up question suggestion chips */}
                 {msg.followUps && msg.followUps.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-2 max-w-[90%]">
+                  <div className="flex flex-wrap gap-1.5 mt-2 max-w-[92%]">
                     {msg.followUps.map((q, idx) => (
                       <button
                         key={idx}
                         onClick={() => processQuery(q)}
-                        className="px-2.5 py-1 rounded-full bg-white hover:bg-[#fff7ed] border border-[#e8e4db] hover:border-[#FFAD49] text-[#6b665f] hover:text-[#161514] text-[11px] font-medium transition-all text-left shadow-2xs"
+                        className="px-2.5 py-1 rounded-full bg-white hover:bg-[#fff7ed] border border-[#e8e4db] hover:border-[#FFAD49] text-[#5c5750] hover:text-[#161514] text-[11px] font-medium transition-all text-left shadow-2xs cursor-pointer"
                       >
                         {q} ↗
                       </button>
@@ -323,38 +296,12 @@ export function FloatingChatWidget() {
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex items-center gap-2 bg-white border border-[#e8e5dc] rounded-2xl px-4 py-2.5 w-fit shadow-xs">
+              <div className="flex items-center gap-2 bg-white border border-[#e8e5dc] rounded-2xl px-3.5 py-2 w-fit shadow-xs">
                 <AiNeuralLogo className="w-3.5 h-3.5 animate-spin" size={14} glow={false} />
-                <span className="text-xs text-[#78716c] font-medium">Synthesizing strategy...</span>
+                <span className="text-xs text-[#78716c] font-medium">Thinking...</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FFAD49] animate-bounce" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FFAD49] animate-bounce [animation-delay:0.15s]" />
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FFAD49] animate-bounce [animation-delay:0.3s]" />
-              </div>
-            )}
-
-            {/* Quick Topic Chips (When starting) */}
-            {messages.length <= 2 && (
-              <div className="pt-2">
-                <span className="block text-[10px] font-bold text-[#8c887f] uppercase tracking-wider mb-2">
-                  Frequently Asked Questions:
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                  {POPULAR_QUERIES.map((item, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => processQuery(item.query)}
-                      className="text-left px-3 py-2 rounded-xl bg-white hover:bg-[#fffaf0] border border-[#e8e4db] hover:border-[#FFAD49] text-[#1c1b18] text-xs font-medium transition-all flex items-center justify-between group shadow-2xs"
-                    >
-                      <span className="flex items-center gap-2 truncate">
-                        <span>{item.icon}</span>
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      <span className="text-[#a8a29a] group-hover:text-[#FFAD49] transition-transform group-hover:translate-x-0.5 text-xs font-bold">
-                        →
-                      </span>
-                    </button>
-                  ))}
-                </div>
               </div>
             )}
 
@@ -372,7 +319,7 @@ export function FloatingChatWidget() {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask any question (e.g. 'hi' or 'how does pricing work?')..."
+                placeholder="Ask anything (e.g. 'how does pricing work?')..."
                 className="w-full bg-transparent text-xs sm:text-[13px] text-[#161514] placeholder-[#8c887f] focus:outline-none"
               />
             </div>
@@ -381,7 +328,7 @@ export function FloatingChatWidget() {
               disabled={!inputValue.trim()}
               title="Send message"
               aria-label="Send message"
-              className="w-9 h-9 rounded-full bg-[#FFAD49] disabled:opacity-35 disabled:hover:bg-[#FFAD49] hover:bg-[#ffbe6a] text-[#000000] font-bold flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 shadow-xs"
+              className="w-9 h-9 rounded-full bg-[#FFAD49] disabled:opacity-35 disabled:hover:bg-[#FFAD49] hover:bg-[#ffbe6a] text-[#000000] font-bold flex items-center justify-center transition-all hover:scale-105 active:scale-95 shrink-0 shadow-xs cursor-pointer"
             >
               <Send className="w-4 h-4" />
             </button>
@@ -438,48 +385,27 @@ export function FloatingChatWidget() {
           ========================================================================= */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        title={isOpen ? 'Close AI Assistant' : 'Ask Lead Edge Neural AI (500+ Frameworks)'}
-        aria-label={isOpen ? 'Close AI Assistant' : 'Open AI Assistant'}
-        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#161514] text-white hover:bg-[#242320] border-2 border-[#FFAD49]/60 shadow-[0_12px_35px_rgba(0,0,0,0.4),0_0_25px_rgba(255,173,73,0.3)] transition-all duration-300 hover:scale-105 active:scale-95 group select-none"
+        aria-label={isOpen ? 'Close AI chat' : 'Open AI chat assistant'}
+        className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-[0_12px_36px_rgba(0,0,0,0.32)] transition-all duration-300 group cursor-pointer ${
+          isOpen
+            ? 'bg-[#161514] text-white border border-[#FFAD49]/50 rotate-90 scale-95'
+            : 'bg-[#161514] hover:bg-[#23211e] text-white border border-[#FFAD49]/60 hover:border-[#FFAD49] hover:scale-105 active:scale-95 shadow-[0_0_25px_rgba(255,173,73,0.3)]'
+        }`}
       >
         {isOpen ? (
-          <X className="w-5 h-5 text-white group-hover:rotate-90 transition-transform duration-200" />
+          <X className="w-6 h-6 text-[#FFAD49] transition-transform duration-200" />
         ) : (
           <div className="relative flex items-center justify-center">
-            {/* Custom 3D Glowing Neural AI Icon */}
-            <AiNeuralLogo className="w-7 h-7 transition-transform group-hover:scale-110 duration-200" size={28} glow={true} />
+            {/* Custom 3D Glowing Neural AI Logo */}
+            <AiNeuralLogo className="w-7 h-7 sm:w-8 sm:h-8" size={30} glow={true} />
 
-            {/* "AI ✨" pill badge floating on top-right */}
-            <span className="absolute -top-3.5 -right-3.5 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FFC876] to-[#FFAD49] text-[#161514] font-black text-[9px] font-sans tracking-tight leading-none shadow-md flex items-center gap-0.5 border border-black/20">
-              <span>AI</span>
-              <Sparkles className="w-2.5 h-2.5 text-black" />
+            {/* Subtle Friendly Corner "Hi" Tag */}
+            <span className="absolute -top-3.5 -right-3.5 px-1.5 py-0.5 rounded-full bg-[#FFAD49] text-[#161514] text-[9px] font-mono font-extrabold shadow-sm border border-[#161514] pointer-events-none tracking-tight">
+              AI · Hi
             </span>
           </div>
         )}
       </button>
-
-      {/* Embedded Smooth Scrollbar Styles */}
-      <style jsx global>{`
-        .chat-scroll-area {
-          scrollbar-width: thin;
-          scrollbar-color: #d1cdc7 transparent;
-          overscroll-behavior: contain;
-          -webkit-overflow-scrolling: touch;
-        }
-        .chat-scroll-area::-webkit-scrollbar {
-          width: 5px;
-        }
-        .chat-scroll-area::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .chat-scroll-area::-webkit-scrollbar-thumb {
-          background: #d1cdc7;
-          border-radius: 9999px;
-        }
-        .chat-scroll-area::-webkit-scrollbar-thumb:hover {
-          background: #a8a29a;
-        }
-      `}</style>
     </>
   );
 }
