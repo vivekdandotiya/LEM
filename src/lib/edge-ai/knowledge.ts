@@ -130,6 +130,46 @@ export function isSimpleGreetingOrChitchat(query: string): boolean {
   return false;
 }
 
+const STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'that', 'this', 'from', 'have', 'want', 'make',
+  'good', 'best', 'better', 'need', 'help', 'your', 'our', 'you', 'can', 'how',
+  'what', 'why', 'who', 'are', 'was', 'will', 'just', 'like', 'some', 'more',
+  'about', 'into', 'they', 'them', 'there', 'here', 'very', 'really', 'please',
+]);
+
+function editDistance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const dp: number[][] = Array.from({ length: a.length + 1 }, () =>
+    Array(b.length + 1).fill(0)
+  );
+  for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+function tokenMatchesKeyword(tok: string, keyword: string): boolean {
+  if (keyword === tok) return true;
+  if (tok.length >= 4 && (keyword.includes(tok) || tok.includes(keyword))) return true;
+  if (tok.length >= 4 && keyword.length >= 4) {
+    const maxDist = tok.length >= 6 ? 2 : 1;
+    return editDistance(tok, keyword) <= maxDist;
+  }
+  return false;
+}
+
 /**
  * Lightweight deterministic document retriever returning only the most relevant chunks
  * for the current user message and active session context.
@@ -154,7 +194,7 @@ export function retrieveRelevantKnowledge(
 
   const tokens = combinedText
     .split(/[^a-z0-9]+/)
-    .filter((t) => t.length >= 2);
+    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
 
   // Merge dynamic admin-managed overrides/entries cleanly
   const allChunks: KnowledgeChunk[] = [...VERIFIED_BASE_CHUNKS];
@@ -220,8 +260,9 @@ export function retrieveRelevantKnowledge(
       keywords: [
         ...entry.title.toLowerCase().split(/\W+/),
         ...entry.category.toLowerCase().split(/\W+/),
+        ...(entry.keywords || '').toLowerCase().split(/\W+/),
         ...entry.content.toLowerCase().split(/\W+/).slice(0, 15),
-      ],
+      ].filter(Boolean),
     });
   }
 
@@ -231,7 +272,7 @@ export function retrieveRelevantKnowledge(
       const haystack = `${chunk.title} ${chunk.content}`.toLowerCase();
 
       for (const tok of tokens) {
-        if (chunk.keywords.some((k) => k.includes(tok) || tok.includes(k))) {
+        if (chunk.keywords.some((k) => tokenMatchesKeyword(tok, k))) {
           score += 3;
         } else if (haystack.includes(tok)) {
           score += 1;

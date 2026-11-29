@@ -48,17 +48,6 @@ export function Footer() {
           ORGANIC LIQUID WAVE TRANSITION BAND (Dark Architectural Grid -> White Canvas)
           ========================================================================= */}
       <div className="relative w-full bg-[#0B0B0B] pt-14 sm:pt-20 overflow-hidden">
-        {/* Subtle dark architectural line grid above the wave */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)',
-            backgroundSize: '72px 72px',
-          }}
-        />
-
         {/* Sweeping Organic Bezier Wave Mask */}
         <div className="relative w-full leading-none">
           <svg

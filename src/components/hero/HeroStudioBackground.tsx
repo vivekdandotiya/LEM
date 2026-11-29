@@ -67,19 +67,7 @@ export function HeroStudioBackground() {
         />
       </div>
 
-      {/* 2. Precision Technical Grid Lines */}
-      <div
-        className="absolute inset-0 opacity-[0.16]"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)
-          `,
-          backgroundSize: '72px 72px',
-        }}
-      />
-
-      {/* 3. Ambient Warm Gold & Amber Studio Lighting Orb */}
+      {/* 2. Ambient Warm Gold & Amber Studio Lighting Orb */}
       <div
         ref={orbRef}
         className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] rounded-full blur-[130px] opacity-25"

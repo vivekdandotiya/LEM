@@ -139,23 +139,23 @@ export function extractContextFromMessage(
     next.preferredLanguage = 'Hinglish';
   }
 
-  // Service interest extraction
-  if (/\b(seo|local seo|google maps|search engine|ranking)\b/i.test(lower)) {
+  // Service interest extraction (typo-tolerant for common queries)
+  if (/\b(seo|seoo|local seo|google maps|search engine|ranking|organic traffic)\b/i.test(lower)) {
     next.selectedService = 'Search & SEO';
     next.currentTopic = 'Search & SEO';
-  } else if (/\b(ppc|google ads|paid ads|meta ads|facebook ads|instagram ads|roas|ad spend)\b/i.test(lower)) {
+  } else if (/\b(ppc|googl\w* ads|paid ads|meta ads|facebook ads|facbook|instagram ads|roas|ad spend)\b/i.test(lower)) {
     next.selectedService = 'Paid Media & Ads';
     next.currentTopic = 'Paid Advertising';
-  } else if (/\b(website|web dev|next\.?js|landing page|ecommerce|storefront|redesign)\b/i.test(lower)) {
+  } else if (/\b(website|webiste|web dev|next\.?js|landing page|ecommerce|storefront|redesign)\b/i.test(lower)) {
     next.selectedService = 'Web Development';
     next.currentTopic = 'Web Development';
-  } else if (/\b(social media|instagram|tiktok|reels|content|video|photo)\b/i.test(lower)) {
+  } else if (/\b(social|socila|soical|instagram|instgram|tiktok|reels|content|video|photo|followers|engagement)\b/i.test(lower)) {
     next.selectedService = 'Social Media & Creative';
     next.currentTopic = 'Social Media & Creative';
-  } else if (/\b(email|klaviyo|retention|lifecycle|automation|newsletter)\b/i.test(lower)) {
+  } else if (/\b(email|emial|klaviyo|retention|lifecycle|automation|newsletter)\b/i.test(lower)) {
     next.selectedService = 'Email Marketing';
     next.currentTopic = 'Email Marketing';
-  } else if (/\b(price|pricing|cost|retainer|quote|budget|kitna)\b/i.test(lower)) {
+  } else if (/\b(price|prcing|pricing|cost|retainer|quote|budget|kitna)\b/i.test(lower)) {
     next.currentTopic = 'Pricing & Scope';
   }
 
