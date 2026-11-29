@@ -19,7 +19,8 @@ const SERVICES_ITEMS = [
   { title: 'Search Engine Optimization', href: '/services/seo', cue: 'Discoverability' },
   { title: 'Pay-Per-Click Advertising', href: '/services/ppc', cue: 'Paid Acquisition' },
   { title: 'Social Media Marketing', href: '/services/social-media', cue: 'Brand Presence' },
-  { title: 'Web Development', href: '/services/web-development', cue: 'Custom Next.js' },
+  { title: 'Website Design & Dev', href: '/services/web-development', cue: 'Custom Next.js' },
+  { title: 'Email Marketing', href: '/services/email-marketing', cue: 'Lifecycle Flows' },
   { title: 'Video & Photo Production', href: '/services/video-photo', cue: 'Creative Studio' },
 ];
 

@@ -14,7 +14,8 @@ import {
   Search,
   Zap,
   Sparkles,
-  ShoppingBag,
+  Layout,
+  Mail,
   ChevronRight,
   ArrowUpRight,
 } from 'lucide-react';
@@ -136,15 +137,15 @@ export function Navbar() {
                       />
                     </button>
 
-                    {/* Dark Metallic 4-Column Megamenu */}
+                    {/* Dark Metallic 5-Column Megamenu */}
                     <div
-                      className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[880px] max-w-[94vw] rounded-[20px] bg-[#121212] border border-white/[0.12] shadow-[0_28px_72px_rgba(0,0,0,0.92)] p-7 transition-all duration-200 z-50 ${
+                      className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[980px] max-w-[94vw] rounded-[20px] bg-[#121212] border border-white/[0.12] shadow-[0_28px_72px_rgba(0,0,0,0.92)] p-7 transition-all duration-200 z-50 ${
                         isServicesOpen
                           ? 'opacity-100 translate-y-0 pointer-events-auto'
                           : 'opacity-0 translate-y-2 pointer-events-none'
                       }`}
                     >
-                      <div className="grid grid-cols-4 gap-6 xl:gap-7">
+                      <div className="grid grid-cols-5 gap-5 xl:gap-6">
                         {serviceColumns.map((col) => (
                           <div key={col.id} className="flex flex-col">
                             <div className="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-white/[0.08]">
@@ -152,7 +153,8 @@ export function Navbar() {
                                 {col.id === 'seo' && <Search className="w-3.5 h-3.5" />}
                                 {col.id === 'ppc' && <Zap className="w-3.5 h-3.5" />}
                                 {col.id === 'social' && <Sparkles className="w-3.5 h-3.5" />}
-                                {col.id === 'ecommerce' && <ShoppingBag className="w-3.5 h-3.5" />}
+                                {col.id === 'web-design' && <Layout className="w-3.5 h-3.5" />}
+                                {col.id === 'email' && <Mail className="w-3.5 h-3.5" />}
                               </span>
                               <h3 className="font-display font-bold text-white text-[13.5px] tracking-tight">
                                 {col.title}
