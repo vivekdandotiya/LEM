@@ -75,6 +75,7 @@ export interface CustomKnowledgeEntry {
   id: string;
   title: string;
   category: string;
+  keywords?: string;
   content: string;
   url?: string;
   updatedAt: string;

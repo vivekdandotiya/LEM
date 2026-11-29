@@ -32,6 +32,7 @@ const updateKnowledgeSchema = z.object({
     .object({
       title: z.string().min(2).max(120),
       category: z.string().min(2).max(60),
+      keywords: z.string().max(250).optional(),
       content: z.string().min(5).max(2000),
       url: z.string().max(200).optional(),
     })
@@ -110,6 +111,7 @@ export async function POST(req: NextRequest) {
     const entry = await addCustomKnowledgeEntry({
       title: sanitizeUserText(data.entry.title),
       category: sanitizeUserText(data.entry.category),
+      keywords: data.entry.keywords ? sanitizeUserText(data.entry.keywords) : undefined,
       content: sanitizeUserText(data.entry.content),
       url: data.entry.url ? sanitizeUserText(data.entry.url) : undefined,
     });

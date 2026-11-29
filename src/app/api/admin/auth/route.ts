@@ -14,10 +14,11 @@ const loginSchema = z.object({
 
 export async function GET(req: NextRequest) {
   const configured = Boolean(process.env.ADMIN_API_SECRET && process.env.ADMIN_API_SECRET.length >= 8);
-  const authorized = isAdminAuthorized(req);
+  const authorized = !configured ? true : isAdminAuthorized(req);
   return NextResponse.json({
     ok: true,
     configured,
+    manualMode: !configured,
     authorized,
   });
 }

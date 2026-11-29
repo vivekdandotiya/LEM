@@ -222,6 +222,7 @@ export async function addCustomKnowledgeEntry(
       id: `ck-${crypto.randomUUID()}`,
       title: entry.title.trim(),
       category: entry.category.trim() || 'Custom',
+      keywords: entry.keywords?.trim() || undefined,
       content: entry.content.trim(),
       url: entry.url?.trim() || undefined,
       updatedAt: new Date().toISOString(),

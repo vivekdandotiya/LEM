@@ -69,6 +69,7 @@ interface CustomEntry {
   id: string;
   title: string;
   category: string;
+  keywords?: string;
   content: string;
   url?: string;
   updatedAt: string;
@@ -94,6 +95,7 @@ interface SettingsState {
 export function ChatbotAdminDashboard() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authorized, setAuthorized] = useState(false);
+  const [manualMode, setManualMode] = useState(false);
   const [secretConfigured, setSecretConfigured] = useState(true);
   const [secretInput, setSecretInput] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -108,7 +110,7 @@ export function ChatbotAdminDashboard() {
   const [selectedConvo, setSelectedConvo] = useState<ConversationSummary | null>(null);
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
 
-  const [newEntry, setNewEntry] = useState({ title: '', category: 'FAQ', content: '', url: '' });
+  const [newEntry, setNewEntry] = useState({ title: '', category: 'FAQ', keywords: '', content: '', url: '' });
 
   const loadAllDashboardData = useCallback(async () => {
     setLoading(true);
@@ -147,6 +149,7 @@ export function ChatbotAdminDashboard() {
         const res = await fetch('/api/admin/auth');
         const json = await res.json();
         setSecretConfigured(Boolean(json.configured));
+        setManualMode(Boolean(json.manualMode));
         setAuthorized(Boolean(json.authorized));
         if (json.authorized) {
           await loadAllDashboardData();
@@ -238,7 +241,7 @@ export function ChatbotAdminDashboard() {
         ...settings,
         customKnowledge: [json.entry, ...settings.customKnowledge],
       });
-      setNewEntry({ title: '', category: 'FAQ', content: '', url: '' });
+      setNewEntry({ title: '', category: 'FAQ', keywords: '', content: '', url: '' });
     }
   }
 
@@ -346,11 +349,11 @@ export function ChatbotAdminDashboard() {
                 <span className="text-white font-medium">Console</span>
               </h1>
               <p className="text-xs text-[#A1A1A1]">
-                Provider:{' '}
+                Mode:{' '}
                 <span className="text-white font-medium">
                   {providerDiag?.configured
-                    ? `${providerDiag.activeProvider} (${providerDiag.activeModel})`
-                    : 'Not configured (set OPENAI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY)'}
+                    ? `Live AI (${providerDiag.activeProvider} · ${providerDiag.activeModel})`
+                    : 'Built-in Manual Assistant (Works without external API keys)'}
                 </span>
               </p>
             </div>
@@ -365,14 +368,16 @@ export function ChatbotAdminDashboard() {
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh
             </button>
-            <button
-              type="button"
-              onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#171717] hover:bg-[#242424] border border-white/10 text-xs text-[#A1A1A1] hover:text-white transition-colors"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Sign Out
-            </button>
+            {!manualMode && (
+              <button
+                type="button"
+                onClick={() => void handleLogout()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#171717] hover:bg-[#242424] border border-white/10 text-xs text-[#A1A1A1] hover:text-white transition-colors"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                Sign Out
+              </button>
+            )}
           </div>
         </div>
 
@@ -605,7 +610,7 @@ export function ChatbotAdminDashboard() {
               className="rounded-2xl bg-[#171717] border border-white/10 p-5 space-y-4 text-xs"
             >
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-white">Runtime &amp; Prompt Controls</h2>
+                <h2 className="text-sm font-semibold text-white">General &amp; Manual Controls</h2>
                 <label className="inline-flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
@@ -615,69 +620,6 @@ export function ChatbotAdminDashboard() {
                   />
                   <span className="text-white font-medium">Chatbot Enabled</span>
                 </label>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[#A1A1A1] mb-1">Provider Preference</label>
-                  <select
-                    value={settings.provider}
-                    onChange={(e) =>
-                      setSettings({ ...settings, provider: e.target.value as SettingsState['provider'] })
-                    }
-                    className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
-                  >
-                    <option value="auto">Auto (Env priority)</option>
-                    <option value="openai">OpenAI</option>
-                    <option value="gemini">Google Gemini</option>
-                    <option value="groq">Groq</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[#A1A1A1] mb-1">Model Override (optional)</label>
-                  <input
-                    type="text"
-                    value={settings.model}
-                    onChange={(e) => setSettings({ ...settings, model: e.target.value })}
-                    placeholder="e.g. gpt-4o-mini or gemini-2.5-flash"
-                    className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-[#A1A1A1] mb-1">Max Output Tokens</label>
-                  <input
-                    type="number"
-                    min={150}
-                    max={2048}
-                    value={settings.maxOutputTokens}
-                    onChange={(e) => setSettings({ ...settings, maxOutputTokens: Number(e.target.value) })}
-                    className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[#A1A1A1] mb-1">Daily Token Cap</label>
-                  <input
-                    type="number"
-                    min={5000}
-                    value={settings.dailyTokenLimit}
-                    onChange={(e) => setSettings({ ...settings, dailyTokenLimit: Number(e.target.value) })}
-                    className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[#A1A1A1] mb-1">Retention (Days)</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={365}
-                    value={settings.retentionDays}
-                    onChange={(e) => setSettings({ ...settings, retentionDays: Number(e.target.value) })}
-                    className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
-                  />
-                </div>
               </div>
 
               <div>
@@ -696,21 +638,91 @@ export function ChatbotAdminDashboard() {
                   rows={2}
                   value={settings.pricingInfoOverride}
                   onChange={(e) => setSettings({ ...settings, pricingInfoOverride: e.target.value })}
-                  placeholder="Optional admin notes on current packages or pricing guidance..."
+                  placeholder="Optional notes on current packages or pricing guidance..."
                   className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-[#A1A1A1] mb-1">Custom Assistant Behavior / Tone Notes</label>
+                <label className="block text-[#A1A1A1] mb-1">Custom Assistant Tone / Behavior Notes</label>
                 <textarea
                   rows={2}
                   value={settings.behaviorNotes}
                   onChange={(e) => setSettings({ ...settings, behaviorNotes: e.target.value })}
-                  placeholder="Extra guidance injected into the system prompt..."
+                  placeholder="Optional instructions for how the assistant should reply..."
                   className="w-full rounded-lg bg-[#101010] border border-white/10 px-2.5 py-2 text-white"
                 />
               </div>
+
+              <details className="rounded-xl bg-[#101010] border border-white/10 p-3">
+                <summary className="cursor-pointer text-[#A1A1A1] hover:text-white font-medium">
+                  Optional: External AI API &amp; Retention Settings
+                </summary>
+                <div className="mt-3 space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[#A1A1A1] mb-1">Provider Preference</label>
+                      <select
+                        value={settings.provider}
+                        onChange={(e) =>
+                          setSettings({ ...settings, provider: e.target.value as SettingsState['provider'] })
+                        }
+                        className="w-full rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                      >
+                        <option value="auto">Auto (Built-in fallback if no key)</option>
+                        <option value="openai">OpenAI</option>
+                        <option value="gemini">Google Gemini</option>
+                        <option value="groq">Groq</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[#A1A1A1] mb-1">Model Override (optional)</label>
+                      <input
+                        type="text"
+                        value={settings.model}
+                        onChange={(e) => setSettings({ ...settings, model: e.target.value })}
+                        placeholder="e.g. gpt-4o-mini or gemini-2.5-flash"
+                        className="w-full rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-[#A1A1A1] mb-1">Max Output Tokens</label>
+                      <input
+                        type="number"
+                        min={150}
+                        max={2048}
+                        value={settings.maxOutputTokens}
+                        onChange={(e) => setSettings({ ...settings, maxOutputTokens: Number(e.target.value) })}
+                        className="w-full rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[#A1A1A1] mb-1">Daily Token Cap</label>
+                      <input
+                        type="number"
+                        min={5000}
+                        value={settings.dailyTokenLimit}
+                        onChange={(e) => setSettings({ ...settings, dailyTokenLimit: Number(e.target.value) })}
+                        className="w-full rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[#A1A1A1] mb-1">Retention (Days)</label>
+                      <input
+                        type="number"
+                        min={1}
+                        max={365}
+                        value={settings.retentionDays}
+                        onChange={(e) => setSettings({ ...settings, retentionDays: Number(e.target.value) })}
+                        className="w-full rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </details>
 
               <div className="flex items-center justify-between pt-2">
                 <span className="text-[#C8FF32]">{saveStatus || ''}</span>
@@ -724,11 +736,11 @@ export function ChatbotAdminDashboard() {
               </div>
             </form>
 
-            {/* Custom Knowledge Base Entries */}
+            {/* Manual Q&A / Custom Knowledge Entries */}
             <div className="rounded-2xl bg-[#171717] border border-white/10 p-5 space-y-4 text-xs">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-[#C8FF32]" />
-                <h2 className="text-sm font-semibold text-white">Custom Knowledge Entries</h2>
+                <h2 className="text-sm font-semibold text-white">Manual Q&amp;A &amp; Custom Knowledge</h2>
               </div>
 
               <form onSubmit={handleAddKnowledgeEntry} className="space-y-2.5 bg-[#101010] border border-white/5 p-3.5 rounded-xl">
@@ -738,7 +750,7 @@ export function ChatbotAdminDashboard() {
                     required
                     value={newEntry.title}
                     onChange={(e) => setNewEntry({ ...newEntry, title: e.target.value })}
-                    placeholder="Entry title *"
+                    placeholder="Question or topic title *"
                     className="rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
                   />
                   <input
@@ -750,20 +762,36 @@ export function ChatbotAdminDashboard() {
                     className="rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
                   />
                 </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={newEntry.keywords}
+                    onChange={(e) => setNewEntry({ ...newEntry, keywords: e.target.value })}
+                    placeholder="Trigger keywords (comma-separated)"
+                    className="rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                  />
+                  <input
+                    type="text"
+                    value={newEntry.url}
+                    onChange={(e) => setNewEntry({ ...newEntry, url: e.target.value })}
+                    placeholder="Optional page link (e.g. /services/seo)"
+                    className="rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
+                  />
+                </div>
                 <textarea
                   required
                   rows={2}
                   value={newEntry.content}
                   onChange={(e) => setNewEntry({ ...newEntry, content: e.target.value })}
-                  placeholder="Verified fact or answer text *"
+                  placeholder="Manual reply or verified fact *"
                   className="w-full rounded-lg bg-[#171717] border border-white/10 px-2.5 py-2 text-white"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#242424] hover:bg-[#2A2A2A] border border-white/15 px-3 py-1.5 text-white font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#C8FF32] hover:bg-[#D8FF65] px-3.5 py-2 text-[#0B0B0B] font-semibold transition-colors"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#C8FF32]" />
-                  Add Knowledge Item
+                  <Plus className="w-3.5 h-3.5" />
+                  Add Manual Reply
                 </button>
               </form>
 

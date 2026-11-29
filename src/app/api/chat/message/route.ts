@@ -21,6 +21,7 @@ import {
   retrieveRelevantKnowledge,
 } from '@/lib/edge-ai/knowledge';
 import { buildSystemPrompt } from '@/lib/edge-ai/prompt';
+import { generateLocalEdgeAiReply } from '@/lib/edge-ai/local-responder';
 import {
   ProviderUnavailableError,
   resolveProviderConfig,
@@ -145,34 +146,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Honest availability check — never simulate fake LLM output
+  // Check if an external LLM provider key is configured; otherwise run Built-in Manual/Local Assistant seamlessly
   const resolved = resolveProviderConfig(settings);
-  if (!resolved) {
-    await recordUnansweredQuery({
-      sessionId,
-      query: cleanMessage,
-      reason: 'ai_unavailable',
-    });
-    await recordUsageEvent({
-      sessionId,
-      provider: 'none',
-      model: 'unconfigured',
-      promptTokens: 0,
-      completionTokens: 0,
-      totalTokens: 0,
-      latencyMs: 0,
-      status: 'unavailable',
-    });
-    return NextResponse.json(
-      {
-        ok: false,
-        code: 'AI_UNAVAILABLE',
-        error:
-          'EDGE AI is temporarily unavailable while the live AI model connection is not configured. For immediate help, please contact our team at /contact or hello@leadedge.agency.',
-      },
-      { status: 503 }
-    );
-  }
 
   // Retrieve targeted knowledge chunks only when relevant (keeps greetings light & natural)
   const knowledgeChunks = isSimpleGreetingOrChitchat(cleanMessage)
@@ -194,8 +169,8 @@ export async function POST(req: NextRequest) {
     async start(controller) {
       let accumulated = '';
       let usage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
-      let providerName = resolved.provider;
-      let modelName = resolved.model;
+      let providerName: string = resolved ? resolved.provider : 'manual-local';
+      let modelName: string = resolved ? resolved.model : 'built-in';
 
       try {
         controller.enqueue(
@@ -207,19 +182,37 @@ export async function POST(req: NextRequest) {
           })
         );
 
-        for await (const chunk of streamAiCompletion({
-          settings,
-          systemInstruction,
-          history: session.messages,
-          signal: req.signal,
-        })) {
-          if (chunk.type === 'delta' && chunk.text) {
-            accumulated += chunk.text;
-            controller.enqueue(formatSse('chunk', { text: chunk.text }));
-          } else if (chunk.type === 'done') {
-            if (chunk.usage) usage = chunk.usage;
-            if (chunk.provider) providerName = chunk.provider;
-            if (chunk.model) modelName = chunk.model;
+        if (!resolved) {
+          const reply = generateLocalEdgeAiReply({
+            userMessage: cleanMessage,
+            context: session.context,
+            settings,
+            knowledgeChunks,
+          });
+          const tokens = reply.split(/(\s+)/);
+          for (const part of tokens) {
+            if (req.signal.aborted) break;
+            accumulated += part;
+            controller.enqueue(formatSse('chunk', { text: part }));
+            if (part.trim()) {
+              await new Promise((r) => setTimeout(r, 12));
+            }
+          }
+        } else {
+          for await (const chunk of streamAiCompletion({
+            settings,
+            systemInstruction,
+            history: session.messages,
+            signal: req.signal,
+          })) {
+            if (chunk.type === 'delta' && chunk.text) {
+              accumulated += chunk.text;
+              controller.enqueue(formatSse('chunk', { text: chunk.text }));
+            } else if (chunk.type === 'done') {
+              if (chunk.usage) usage = chunk.usage;
+              if (chunk.provider) providerName = chunk.provider;
+              if (chunk.model) modelName = chunk.model;
+            }
           }
         }
 
