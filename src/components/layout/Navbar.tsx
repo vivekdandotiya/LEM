@@ -138,7 +138,7 @@ export function Navbar() {
 
                     {/* Dark Metallic 4-Column Megamenu */}
                     <div
-                      className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[880px] max-w-[94vw] rounded-[20px] bg-[#141414]/98 backdrop-blur-xl border border-white/[0.1] shadow-[0_24px_64px_rgba(0,0,0,0.7)] p-7 transition-all duration-200 z-50 ${
+                      className={`absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[880px] max-w-[94vw] rounded-[20px] bg-[#121212] border border-white/[0.12] shadow-[0_28px_72px_rgba(0,0,0,0.92)] p-7 transition-all duration-200 z-50 ${
                         isServicesOpen
                           ? 'opacity-100 translate-y-0 pointer-events-auto'
                           : 'opacity-0 translate-y-2 pointer-events-none'
@@ -165,7 +165,7 @@ export function Navbar() {
                                   <Link
                                     href={subItem.href}
                                     onClick={() => setIsServicesOpen(false)}
-                                    className="group/sub flex items-center justify-between text-[13px] font-sans font-normal text-[#A1A1A1] hover:text-white hover:bg-white/[0.04] px-2.5 py-1.5 -mx-2.5 rounded-lg transition-all duration-150"
+                                    className="group/sub flex items-center justify-between text-[13.5px] font-sans font-normal text-[#D4D4D4] hover:text-[#C8FF32] hover:bg-white/[0.06] px-2.5 py-1.5 -mx-2.5 rounded-lg transition-all duration-150"
                                   >
                                     <span>{subItem.label}</span>
                                     {subItem.isNew ? (
