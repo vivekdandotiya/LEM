@@ -125,7 +125,7 @@ export function Footer() {
       <div className="relative bg-[#FFFFFF] text-[#0B0B0B]">
         <WhiteDotPattern />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 pb-12">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-10 sm:pt-12 pb-5">
           {/* Top CTA Strip */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-12 mb-12 border-b border-black/10">
             <div>
@@ -282,7 +282,7 @@ export function Footer() {
           </div>
 
           {/* Bottom Copyright & Legal */}
-          <div className="pt-8 pb-6 sm:pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+          <div className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
             <p>
               © {new Date().getFullYear()} LeadEdge Marketing Agency. All rights reserved.
             </p>
@@ -297,14 +297,18 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Oversized Bottom Agency Wordmark (Visible on Every Page) */}
+        {/* Balanced Bottom Agency Wordmark with Soft White Sheen (Visible on Every Page) */}
         <div
           aria-hidden="true"
-          className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-2 pt-2"
+          className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-4 pb-2"
         >
-          <p className="font-display font-black uppercase tracking-[-0.045em] leading-[0.76] whitespace-nowrap text-[clamp(3.75rem,17.5vw,16.5rem)] translate-y-[14%] text-[#0B0B0B]">
-            <span>LEAD</span>
-            <span className="text-[#8CE000]">EDGE</span>
+          <p className="font-display font-black uppercase tracking-[-0.035em] leading-[0.88] whitespace-nowrap text-[clamp(2.4rem,9.2vw,7.75rem)]">
+            <span className="bg-gradient-to-b from-[#0B0B0B] via-[#3F3F46] to-white/90 bg-clip-text text-transparent">
+              LEAD
+            </span>
+            <span className="bg-gradient-to-b from-[#79CC00] via-[#A3E635] to-white/90 bg-clip-text text-transparent">
+              EDGE
+            </span>
           </p>
         </div>
       </div>
