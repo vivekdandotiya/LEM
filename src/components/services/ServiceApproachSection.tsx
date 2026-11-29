@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { Sparkles } from 'lucide-react';
 
 export interface ApproachTenet {
   titlePrimary: string;
@@ -21,33 +20,67 @@ export interface ApproachData {
 }
 
 export const APPROACH_DATA: Record<string, ApproachData> = {
-  seo: {
+  // =========================================================================
+  // HUB & TOP-LEVEL SERVICE CATEGORIES
+  // =========================================================================
+  'all-services': {
     centerTop: 'OUR APPROACH',
-    centerBottom: 'TO SEO',
+    centerBottom: 'TO DIGITAL GROWTH',
     tenets: {
       topLeft: {
-        titlePrimary: 'AUDIENCES,',
-        titleSecondary: 'NOT KEYWORDS',
+        titlePrimary: 'RESEARCH,',
+        titleSecondary: 'NOT GUESSWORK',
         description:
-          'We sweat to understand more about your audience and their search behaviour before we start. We might surprise you here :)',
+          'We study your customers, competitors, and search demand before launching—so every campaign starts with clear direction.',
       },
       topRight: {
-        titlePrimary: 'PROBLEMS,',
-        titleSecondary: 'NOT CHECKBOXES',
+        titlePrimary: 'EXECUTION,',
+        titleSecondary: 'NOT COMPLEXITY',
         description:
-          'Index bloat, load time, thin content, we get to the heart of the SEO pain points of your site & kill the Kraken.',
+          'Design, web engineering, search, and paid ads work together in one unified plan instead of disconnected freelancers.',
       },
       bottomLeft: {
-        titlePrimary: 'SOLUTIONS,',
+        titlePrimary: 'CLARITY,',
         titleSecondary: 'NOT JARGON',
         description:
-          'Our solutions will not look like a developer’s handbook, it will be easy to understand, measure & growth linked.',
+          'You receive straightforward explanations and transparent reporting you can read in two minutes—never confusing buzzwords.',
       },
       bottomRight: {
-        titlePrimary: 'GROWTH,',
-        titleSecondary: 'NOT BS',
+        titlePrimary: 'RESULTS,',
+        titleSecondary: 'NOT VANITY METRICS',
         description:
-          'We track growth metrics like Organic Revenue & Organic Traffic, not vanity metrics like link count & DA/PA.',
+          'We measure success by qualified leads, booked calls, and real revenue growth rather than empty impressions.',
+      },
+    },
+  },
+
+  seo: {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO SEARCH & SEO',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'BUYER INTENT,',
+        titleSecondary: 'NOT RANDOM KEYWORDS',
+        description:
+          'We target the exact searches your customers type when they are ready to compare options, call, or request a quote.',
+      },
+      topRight: {
+        titlePrimary: 'TECHNICAL HEALTH,',
+        titleSecondary: 'NOT QUICK TRICKS',
+        description:
+          'Fast page loads, clean mobile layouts, and clear site structure help Google and AI search engines trust your website.',
+      },
+      bottomLeft: {
+        titlePrimary: 'HELPFUL CONTENT,',
+        titleSecondary: 'NOT KEYWORD STUFFING',
+        description:
+          'Every service page and guide is written in clear human language that answers real customer questions and earns trust.',
+      },
+      bottomRight: {
+        titlePrimary: 'ORGANIC LEADS,',
+        titleSecondary: 'NOT VANITY TRAFFIC',
+        description:
+          'We track phone calls, form submissions, and search revenue—never meaningless visitor counts that do not convert.',
       },
     },
   },
@@ -57,28 +90,28 @@ export const APPROACH_DATA: Record<string, ApproachData> = {
     centerBottom: 'TO PAID ADS',
     tenets: {
       topLeft: {
-        titlePrimary: 'OFFERS,',
-        titleSecondary: 'NOT GUESSWORK',
+        titlePrimary: 'CLEAR OFFERS,',
+        titleSecondary: 'NOT BLIND SPENDING',
         description:
-          'Before spending a single dollar on ads, we refine the offer, hook, and angle. Great ads amplify an offer people already want to buy.',
+          'Before spending ad budget, we sharpen your offer and landing page so paid clicks turn into real customer inquiries.',
       },
       topRight: {
-        titlePrimary: 'BUYERS,',
-        titleSecondary: 'NOT EMPTY CLICKS',
+        titlePrimary: 'ACCURATE TRACKING,',
+        titleSecondary: 'NOT BLIND OPTIMIZATION',
         description:
-          'Clicks don’t pay your team; paying customers and booked calls do. We optimize every dollar for qualified inbound inquiries and sales.',
+          'Server-side conversion tracking connects every lead and purchase back to the exact ad and audience that drove it.',
       },
       bottomLeft: {
-        titlePrimary: 'CREATIVE,',
+        titlePrimary: 'FRESH CREATIVE,',
         titleSecondary: 'NOT AD FATIGUE',
         description:
-          'We script, shoot, and test fresh video hooks and copy variations every single week so your audience never gets tired of seeing your brand.',
+          'We test clear headlines, short videos, and multiple angles regularly so your cost per lead stays low over time.',
       },
       bottomRight: {
-        titlePrimary: 'PROFIT,',
-        titleSecondary: 'NOT VANITY ROAS',
+        titlePrimary: 'PROFITABLE ROAS,',
+        titleSecondary: 'NOT EMPTY CLICKS',
         description:
-          'We track blended acquisition cost and real revenue in your bank account, not inflated in-platform dashboard numbers.',
+          'We cut wasted spend quickly and scale only the campaigns delivering profitable customers with 0% ad spend markup.',
       },
     },
   },
@@ -88,90 +121,434 @@ export const APPROACH_DATA: Record<string, ApproachData> = {
     centerBottom: 'TO SOCIAL MEDIA',
     tenets: {
       topLeft: {
-        titlePrimary: 'ATTENTION,',
-        titleSecondary: 'NOT ALGORITHM CHASING',
+        titlePrimary: 'GENUINE VALUE,',
+        titleSecondary: 'NOT RANDOM POSTING',
         description:
-          'We create content that stops thumbs because it is genuinely helpful, authentic, or entertaining—not lazy copy-pasting or trend-hopping.',
+          'Every post is planned around your audience—combining short videos, educational tips, and brand proof that earn attention.',
       },
       topRight: {
-        titlePrimary: 'CONVERSATIONS,',
-        titleSecondary: 'NOT BROADCASTS',
+        titlePrimary: 'ACTIVE ENGAGEMENT,',
+        titleSecondary: 'NOT SILENT INBOXES',
         description:
-          'Social is a two-way street. We reply to comments, triage direct messages, and turn casual followers into warm business leads.',
+          'We monitor comments and direct messages promptly in your brand voice, turning interested followers into warm leads.',
       },
       bottomLeft: {
-        titlePrimary: 'CONSISTENCY,',
-        titleSecondary: 'NOT BURNOUT',
+        titlePrimary: 'MONTHLY CALENDARS,',
+        titleSecondary: 'NOT LAST-MINUTE RUSH',
         description:
-          'Never disappear for weeks at a time. We plan and produce monthly calendars in advance so your brand stays reliably active and visible.',
+          'Your content is planned, scripted, and approved ahead of time so your channels stay consistent without taking your time.',
       },
       bottomRight: {
-        titlePrimary: 'REPUTATION,',
-        titleSecondary: 'NOT FLUFF',
+        titlePrimary: 'BRAND TRUST,',
+        titleSecondary: 'NOT FAKE FOLLOWERS',
         description:
-          'Every post builds brand authority and customer trust, positioning your business as the obvious first choice in your market.',
+          'We focus on real reach, saves, shares, and customer inquiries that build lasting credibility in your market.',
       },
     },
   },
 
   'email-marketing': {
     centerTop: 'OUR APPROACH',
-    centerBottom: 'TO EMAIL',
+    centerBottom: 'TO EMAIL MARKETING',
     tenets: {
       topLeft: {
-        titlePrimary: 'RELATIONSHIPS,',
-        titleSecondary: 'NOT SPAM',
+        titlePrimary: 'OWNED AUDIENCE,',
+        titleSecondary: 'NOT RENTED REACH',
         description:
-          'We write emails your customers actually look forward to opening—relevant, engaging, and respectful of their inbox.',
+          'Unlike social algorithms, your email list belongs to you—giving you a direct line to customers whenever you launch.',
       },
       topRight: {
-        titlePrimary: 'AUTOMATION,',
-        titleSecondary: 'NOT BUSYWORK',
+        titlePrimary: 'SMART AUTOMATION,',
+        titleSecondary: 'NOT MANUAL FOLLOW-UPS',
         description:
-          'Always-on welcome sequences, abandoned cart triggers, and browse flows that generate revenue on autopilot while you run your business.',
+          'Welcome, abandoned-cart, and win-back flows run automatically 24/7 so no interested lead slips through the cracks.',
       },
       bottomLeft: {
-        titlePrimary: 'SEGMENTS,',
-        titleSecondary: 'NOT MASS BLASTS',
+        titlePrimary: 'INBOX PLACEMENT,',
+        titleSecondary: 'NOT SPAM FOLDERS',
         description:
-          'Send the right message to the right person based on what they have bought and what they care about, maximizing repeat orders.',
+          'Proper SPF/DKIM authentication and clean list hygiene ensure your emails land safely in the primary inbox.',
       },
       bottomRight: {
-        titlePrimary: 'REVENUE,',
-        titleSecondary: 'NOT OPEN RATES',
+        titlePrimary: 'REPEAT REVENUE,',
+        titleSecondary: 'NOT MASS BLASTS',
         description:
-          'We track booked revenue and customer lifetime value, not misleading open rates that tech privacy updates distort anyway.',
+          'Segmented messaging sends relevant offers to each customer group, driving higher clicks and repeat orders.',
       },
     },
   },
 
   'web-development': {
     centerTop: 'OUR APPROACH',
-    centerBottom: 'TO WEB ARCHITECTURE',
+    centerBottom: 'TO WEB DESIGN',
     tenets: {
       topLeft: {
-        titlePrimary: 'CONVERSIONS,',
-        titleSecondary: 'NOT JUST PRETTY DESIGNS',
+        titlePrimary: 'CLEAR CONVERSIONS,',
+        titleSecondary: 'NOT JUST DECORATION',
         description:
-          'A pretty website is useless if visitors don’t call. Every page is engineered with clear pathways that guide prospects to inquire or book.',
+          'Every page guides visitors smoothly to call, book a consultation, or request a quote without clutter or confusion.',
       },
       topRight: {
-        titlePrimary: 'SPEED,',
-        titleSecondary: 'NOT SLOW PLUGINS',
+        titlePrimary: 'SUB-SECOND SPEED,',
+        titleSecondary: 'NOT BLOATED TEMPLATES',
         description:
-          'Sub-second load times on mobile and desktop. Zero bloated templates, zero sluggish WordPress plugins, zero lost customers.',
+          'Built with clean modern code so your website opens almost instantly on mobile phones and passes Core Web Vitals.',
       },
       bottomLeft: {
-        titlePrimary: 'CLARITY,',
-        titleSecondary: 'NOT CONFUSION',
+        titlePrimary: 'MOBILE FIRST,',
+        titleSecondary: 'NOT DESKTOP ONLY',
         description:
-          'Visitors decide in 3 seconds whether to stay. We write simple, punchy copy that tells them immediately who you are and why choose you.',
+          'Since most visitors browse on their phones, every layout, button, and form is designed for effortless mobile use.',
       },
       bottomRight: {
-        titlePrimary: 'OWNERSHIP,',
-        titleSecondary: 'NOT HOSTAGE CODE',
+        titlePrimary: 'FULL OWNERSHIP,',
+        titleSecondary: 'NOT LOCKED PLATFORMS',
         description:
-          'You own 100% of your codebase, domains, and content. Built on Next.js 15 for world-class security and zero lock-in contracts.',
+          'You own 100% of your domain, website code, and content—giving you complete freedom with zero platform lock-in.',
+      },
+    },
+  },
+
+  'video-photo': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO VIDEO & PHOTO',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'STRONG HOOKS,',
+        titleSecondary: 'NOT BORING INTROS',
+        description:
+          'The first three seconds decide whether viewers stay. We frame every video to capture attention immediately.',
+      },
+      topRight: {
+        titlePrimary: 'BRAND CONSISTENCY,',
+        titleSecondary: 'NOT STOCK PHOTOS',
+        description:
+          'Authentic photography and sharp color grading showcase your real team, products, and craft at a studio standard.',
+      },
+      bottomLeft: {
+        titlePrimary: 'PLATFORM FORMATS,',
+        titleSecondary: 'NOT ONE-SIZE-FITS-ALL',
+        description:
+          'Deliverables are exported in 9:16 vertical for Reels/TikTok and 16:9 widescreen for your website and ads.',
+      },
+      bottomRight: {
+        titlePrimary: 'BUILT TO CONVERT,',
+        titleSecondary: 'NOT JUST LOOK NICE',
+        description:
+          'Every visual asset is crafted to explain your value clearly and drive more clicks, trust, and inquiries.',
+      },
+    },
+  },
+
+  // =========================================================================
+  // SPECIFIC SUB-SERVICE PAGES (Tailored, Accurate & Plain-English)
+  // =========================================================================
+  'local-seo': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO LOCAL SEO',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'GOOGLE BUSINESS,',
+        titleSecondary: 'FULLY OPTIMIZED',
+        description:
+          'We verify categories, service areas, photos, and weekly updates so your Google Maps profile stands out cleanly.',
+      },
+      topRight: {
+        titlePrimary: 'LOCAL CITATIONS,',
+        titleSecondary: '100% CONSISTENT',
+        description:
+          'Your business name, address, and phone number are matched accurately across trusted local directories and maps.',
+      },
+      bottomLeft: {
+        titlePrimary: 'CUSTOMER REVIEWS,',
+        titleSecondary: 'STEADY GROWTH',
+        description:
+          'Simple review workflows help happy customers leave 5-star Google feedback, building instant trust with locals.',
+      },
+      bottomRight: {
+        titlePrimary: 'MAP PACK CALLS,',
+        titleSecondary: 'REAL FOOT TRAFFIC',
+        description:
+          'We track phone calls, direction requests, and website clicks from Google Maps—turning nearby searches into bookings.',
+      },
+    },
+  },
+
+  'on-page-seo': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO ON-PAGE SEO',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'SEARCH INTENT,',
+        titleSecondary: 'MATCHED CLEARLY',
+        description:
+          'We map every service page to what real buyers search for so visitors immediately see they are in the right place.',
+      },
+      topRight: {
+        titlePrimary: 'CLEAN STRUCTURE,',
+        titleSecondary: 'EASY TO SCAN',
+        description:
+          'Clear headings, meta titles, and readable paragraphs help both human visitors and Google understand your offer.',
+      },
+      bottomLeft: {
+        titlePrimary: 'INTERNAL LINKS,',
+        titleSecondary: 'GUIDED JOURNEYS',
+        description:
+          'Thoughtful links connect related pages across your website, helping search engines crawl and buyers take action.',
+      },
+      bottomRight: {
+        titlePrimary: 'CONVERSION COPY,',
+        titleSecondary: 'MORE INQUIRIES',
+        description:
+          'Every page balances search relevance with clear calls to action so organic visitors become paying clients.',
+      },
+    },
+  },
+
+  'off-page-seo': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO OFF-PAGE SEO',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'QUALITY LINKS,',
+        titleSecondary: 'NOT SPAM VOLUME',
+        description:
+          'We earn backlinks from genuine industry publications and trusted websites—never low-quality link farms.',
+      },
+      topRight: {
+        titlePrimary: 'BRAND MENTIONS,',
+        titleSecondary: 'DIGITAL PR',
+        description:
+          'Reputable citations and editorial features show Google and AI engines that your business is an established leader.',
+      },
+      bottomLeft: {
+        titlePrimary: 'COMPETITOR GAPS,',
+        titleSecondary: 'SMART OUTREACH',
+        description:
+          'We analyze where top competitors earn their authority and systematically build stronger credibility for your domain.',
+      },
+      bottomRight: {
+        titlePrimary: 'SAFE AUTHORITY,',
+        titleSecondary: 'LONG-TERM RANKINGS',
+        description:
+          'White-hat link building protects your website from algorithm penalties while steadily lifting competitive keywords.',
+      },
+    },
+  },
+
+  'technical-seo': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO TECHNICAL SEO',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'CLEAN CRAWLING,',
+        titleSecondary: 'ZERO DEAD ENDS',
+        description:
+          'We fix broken links, duplicate pages, sitemaps, and indexing errors so Google reads your entire site cleanly.',
+      },
+      topRight: {
+        titlePrimary: 'CORE WEB VITALS,',
+        titleSecondary: 'FAST LOADING',
+        description:
+          'Optimizing scripts, images, and layout stability keeps your site fast and smooth on mobile and desktop.',
+      },
+      bottomLeft: {
+        titlePrimary: 'SCHEMA MARKUP,',
+        titleSecondary: 'AI & RICH RESULTS',
+        description:
+          'Structured JSON-LD data helps Google, ChatGPT, and AI Overviews accurately understand your services and reviews.',
+      },
+      bottomRight: {
+        titlePrimary: 'SITE HEALTH,',
+        titleSecondary: 'HIGHER RANKINGS',
+        description:
+          'A technically sound foundation multiplies the impact of every piece of content and campaign you launch.',
+      },
+    },
+  },
+
+  'campaign-strategy-funnel-alignment': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO AD STRATEGY',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'AUDIENCE TARGETING,',
+        titleSecondary: 'BUYER FOCUSED',
+        description:
+          'We structure campaigns around high-intent customer segments rather than broad audiences that waste ad spend.',
+      },
+      topRight: {
+        titlePrimary: 'FUNNEL ALIGNMENT,',
+        titleSecondary: 'MATCHED PAGES',
+        description:
+          'Every ad sends visitors to a focused landing page that repeats the promise and makes booking effortless.',
+      },
+      bottomLeft: {
+        titlePrimary: 'RETARGETING FLOWS,',
+        titleSecondary: 'WARM RECOVERY',
+        description:
+          'Follow-up ads re-engage visitors who viewed your offer without converting yet, bringing them back to book.',
+      },
+      bottomRight: {
+        titlePrimary: 'PIPELINE ROI,',
+        titleSecondary: 'MEASURED DAILY',
+        description:
+          'Campaigns are judged on qualified leads, booked appointments, and cost per acquisition—not cheap clicks.',
+      },
+    },
+  },
+
+  'scroll-stopping-ad-creative-copy': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO AD CREATIVE',
+    tenets: {
+      topLeft: {
+        titlePrimary: '3-SECOND HOOKS,',
+        titleSecondary: 'STOP THE SCROLL',
+        description:
+          'Visual openers and clear headlines grab attention in crowded social feeds before users swipe past.',
+      },
+      topRight: {
+        titlePrimary: 'MULTI-ANGLE TESTS,',
+        titleSecondary: 'BEAT AD FATIGUE',
+        description:
+          'We test problem, proof, and offer angles across Reels, carousels, and statics to keep performance fresh.',
+      },
+      bottomLeft: {
+        titlePrimary: 'DIRECT COPY,',
+        titleSecondary: 'CLEAR NEXT STEP',
+        description:
+          'Simple, persuasive ad copy explains who the offer is for and exactly what happens when they click.',
+      },
+      bottomRight: {
+        titlePrimary: 'LOWER CPA,',
+        titleSecondary: 'HIGHER CTR',
+        description:
+          'Stronger ad creative improves platform relevance scores—lowering what you pay for every qualified lead.',
+      },
+    },
+  },
+
+  'tracking-pixel-conversions-api': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO AD TRACKING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'SERVER-SIDE CAPI,',
+        titleSecondary: 'RELIABLE DATA',
+        description:
+          'Direct server-to-server tracking captures conversions missed by browser ad blockers and iOS privacy limits.',
+      },
+      topRight: {
+        titlePrimary: 'CLEAN EVENTS,',
+        titleSecondary: 'ZERO DUPLICATES',
+        description:
+          'Deduplicated lead, booking, and purchase events feed clean signals into Meta and Google Ads algorithms.',
+      },
+      bottomLeft: {
+        titlePrimary: 'GA4 & GTM,',
+        titleSecondary: 'FULL VISIBILITY',
+        description:
+          'Google Tag Manager and GA4 are configured cleanly so you see exactly which campaigns drive form fills and calls.',
+      },
+      bottomRight: {
+        titlePrimary: 'SMARTER BIDDING,',
+        titleSecondary: 'BETTER RESULTS',
+        description:
+          'When ad platforms receive accurate conversion data, their targeting automatically finds more high-value buyers.',
+      },
+    },
+  },
+
+  'budget-control-optimization-scaling': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO BUDGET SCALING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'EARLY CUTS,',
+        titleSecondary: 'ZERO WASTED SPEND',
+        description:
+          'Underperforming ads and expensive placements are paused quickly before they drain your monthly budget.',
+      },
+      topRight: {
+        titlePrimary: 'CONTROLLED SCALING,',
+        titleSecondary: 'PROTECT MARGINS',
+        description:
+          'Winning campaigns are scaled gradually so your cost per lead stays profitable as daily spend grows.',
+      },
+      bottomLeft: {
+        titlePrimary: 'BID DISCIPLINE,',
+        titleSecondary: '0% MARKUP',
+        description:
+          'You pay Google and Meta directly with complete transparency into every dollar spent across your account.',
+      },
+      bottomRight: {
+        titlePrimary: 'NET PROFIT,',
+        titleSecondary: 'STEADY GROWTH',
+        description:
+          'Every budget adjustment is tied to your target cost per customer and real return on ad spend.',
+      },
+    },
+  },
+
+  'nextjs-react-applications': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO CUSTOM WEBSITES',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'BESPOKE DESIGN,',
+        titleSecondary: 'NO GENERIC TEMPLATES',
+        description:
+          'Your site is designed around your brand and customers rather than squeezed into an off-the-shelf theme.',
+      },
+      topRight: {
+        titlePrimary: 'NEXT.JS SPEED,',
+        titleSecondary: 'INSTANT LOADS',
+        description:
+          'Server-rendered React pages load in under a second, keeping visitors engaged instead of bouncing.',
+      },
+      bottomLeft: {
+        titlePrimary: 'SEO READY,',
+        titleSecondary: 'BUILT FROM DAY ONE',
+        description:
+          'Clean semantic HTML, fast Core Web Vitals, and structured metadata are baked into every page automatically.',
+      },
+      bottomRight: {
+        titlePrimary: '100% YOURS,',
+        titleSecondary: 'CLEAN CODEBASE',
+        description:
+          'You own your domain, repository, and hosting with zero proprietary plugins or expensive maintenance traps.',
+      },
+    },
+  },
+
+  'conversion-rate-optimization': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO CONVERSION UX',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'CLEAR HIERARCHY,',
+        titleSecondary: '3-SECOND CLARITY',
+        description:
+          'Visitors immediately see what you offer, who it helps, and how to take the next step above the fold.',
+      },
+      topRight: {
+        titlePrimary: 'FRICTION REMOVAL,',
+        titleSecondary: 'SIMPLE FORMS',
+        description:
+          'We shorten clunky forms, add clear trust signals, and place accessible CTAs where buyers naturally look.',
+      },
+      bottomLeft: {
+        titlePrimary: 'MOBILE THUMB UX,',
+        titleSecondary: 'TAP-FRIENDLY FLOW',
+        description:
+          'Click-to-call buttons, sticky mobile actions, and clean spacing make converting on a phone effortless.',
+      },
+      bottomRight: {
+        titlePrimary: 'MORE LEADS,',
+        titleSecondary: 'SAME TRAFFIC',
+        description:
+          'Raising your conversion rate lowers acquisition costs across SEO, Google Ads, and Meta simultaneously.',
       },
     },
   },
@@ -179,14 +556,15 @@ export const APPROACH_DATA: Record<string, ApproachData> = {
 
 interface ServiceApproachSectionProps {
   slug?: string;
+  subtopic?: string;
   customTitle?: string;
 }
 
 export function ServiceApproachSection({
   slug = 'seo',
+  subtopic,
   customTitle,
 }: ServiceApproachSectionProps) {
-  // Normalize slug
   const normalizedSlug =
     slug === 'meta-ads'
       ? 'ppc'
@@ -196,11 +574,18 @@ export function ServiceApproachSection({
       ? 'social-media'
       : slug;
 
-  const data = APPROACH_DATA[normalizedSlug] || APPROACH_DATA['seo'];
+  // Prefer subtopic-specific tenets when available; fall back cleanly to parent service category
+  const data =
+    (subtopic && APPROACH_DATA[subtopic]) ||
+    APPROACH_DATA[normalizedSlug] ||
+    APPROACH_DATA['all-services'];
 
-  const centerBottomText = customTitle
-    ? `TO ${customTitle.toUpperCase()}`
-    : data.centerBottom;
+  const centerBottomText =
+    subtopic && APPROACH_DATA[subtopic]
+      ? data.centerBottom
+      : customTitle
+      ? `TO ${customTitle.toUpperCase()}`
+      : data.centerBottom;
 
   return (
     <section className="relative w-full py-20 sm:py-28 bg-[#050505] text-white select-none overflow-hidden border-t border-b border-white/[0.09]">
@@ -305,8 +690,16 @@ export function ServiceApproachSection({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-xl">
-            {[data.tenets.topLeft, data.tenets.topRight, data.tenets.bottomLeft, data.tenets.bottomRight].map((t, idx) => (
-              <div key={idx} className="p-5 rounded-2xl bg-[#171717] border border-white/[0.09] flex flex-col justify-between">
+            {[
+              data.tenets.topLeft,
+              data.tenets.topRight,
+              data.tenets.bottomLeft,
+              data.tenets.bottomRight,
+            ].map((t, idx) => (
+              <div
+                key={idx}
+                className="p-5 rounded-2xl bg-[#171717] border border-white/[0.09] flex flex-col justify-between"
+              >
                 <div className="flex items-center gap-2 mb-2">
                   <span className="w-2 h-2 rounded-full bg-[#C8FF32]" />
                   <span className="text-[10px] font-grotesk font-semibold uppercase tracking-wider text-[#C8FF32]">
@@ -317,9 +710,7 @@ export function ServiceApproachSection({
                   <span className="text-white">{t.titlePrimary} </span>
                   <span className="text-[#C8FF32]">{t.titleSecondary}</span>
                 </h3>
-                <p className="mt-2 text-xs text-[#A1A1A1] leading-relaxed">
-                  {t.description}
-                </p>
+                <p className="mt-2 text-xs text-[#A1A1A1] leading-relaxed">{t.description}</p>
               </div>
             ))}
           </div>

@@ -466,7 +466,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
         </section>
 
         {/* 2b. RADIAL METHODOLOGY HUB */}
-        <ServiceApproachSection slug={slug} customTitle={data.title} />
+        <ServiceApproachSection slug={slug} subtopic={subtopic} customTitle={data.title} />
 
         {/* 3. 4-PHASE METHODOLOGY — WHITE MICRO-DOT CANVAS */}
         <section className="relative py-20 sm:py-28 bg-[#FFFFFF] text-[#0B0B0B] border-b border-black/[0.08] overflow-hidden">

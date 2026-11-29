@@ -200,7 +200,7 @@ export default function ServicesPage() {
       <Testimonials theme="white-dotted" />
 
       {/* 3b. Signature Radial Methodology Hub */}
-      <ServiceApproachSection slug="seo" />
+      <ServiceApproachSection slug="all-services" />
 
       {/* 4. Final CTA Banner */}
       <section className="relative py-20 sm:py-28 bg-[#0B0B0B] border-t border-white/[0.09] text-center overflow-hidden">
