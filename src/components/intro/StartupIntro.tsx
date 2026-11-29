@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import gsap from 'gsap';
-import { LeadEdgeLogo } from '@/components/brand/LeadEdgeLogo';
+import { LeadEdgeMonogram } from '@/components/brand/LeadEdgeLogo';
 
 export function StartupIntro() {
   const [mounted, setMounted] = useState(false);
@@ -177,13 +177,13 @@ export function StartupIntro() {
       ease: 'sine.inOut',
     });
 
-    // Rebound 2 (wobbles and settles to natural 1:1)
+    // Rebound 2 (wobbles and settles to natural 1:1 with rich jelly bounce)
     tl.to(inner, {
       scaleX: 1,
       scaleY: 1,
       skewX: 0,
-      duration: 0.35,
-      ease: 'elastic.out(1.2, 0.4)',
+      duration: 0.45,
+      ease: 'elastic.out(1.35, 0.35)',
     });
 
     // =========================================================================
@@ -323,7 +323,7 @@ export function StartupIntro() {
       </svg>
 
       {/* =========================================================================
-          JELLY TEXT: Brand Monogram + LeadEdge Marketing Agency
+          JELLY LOGO: Standalone Large Geometric LE Monogram (No Name Text)
           ========================================================================= */}
       <div
         ref={textWrapperRef}
@@ -331,9 +331,19 @@ export function StartupIntro() {
       >
         <div
           ref={textInnerRef}
-          className="inline-flex items-center will-change-transform"
+          className="relative inline-flex items-center justify-center will-change-transform"
         >
-          <LeadEdgeLogo variant="stacked" size="lg" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 scale-125 rounded-full blur-3xl opacity-25 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle, rgba(200,255,50,0.42) 0%, transparent 70%)',
+            }}
+          />
+          <LeadEdgeMonogram
+            size={190}
+            className="relative w-[140px] h-[140px] sm:w-[190px] sm:h-[190px] drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+          />
         </div>
       </div>
     </div>
