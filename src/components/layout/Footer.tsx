@@ -282,7 +282,7 @@ export function Footer() {
           </div>
 
           {/* Bottom Copyright & Legal */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
+          <div className="pt-8 pb-6 sm:pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
             <p>
               © {new Date().getFullYear()} LeadEdge Marketing Agency. All rights reserved.
             </p>
@@ -295,6 +295,17 @@ export function Footer() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Oversized Bottom Agency Wordmark (Visible on Every Page) */}
+        <div
+          aria-hidden="true"
+          className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-2 pt-2"
+        >
+          <p className="font-display font-black uppercase tracking-[-0.045em] leading-[0.76] whitespace-nowrap text-[clamp(3.75rem,17.5vw,16.5rem)] translate-y-[14%] text-[#0B0B0B]">
+            <span>LEAD</span>
+            <span className="text-[#8CE000]">EDGE</span>
+          </p>
         </div>
       </div>
     </footer>
