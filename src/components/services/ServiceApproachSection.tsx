@@ -552,6 +552,324 @@ export const APPROACH_DATA: Record<string, ApproachData> = {
       },
     },
   },
+
+  'account-profile-management': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO PROFILE MANAGEMENT',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'CLEAR BIOS,',
+        titleSecondary: 'INSTANT CREDIBILITY',
+        description:
+          'We refine your bio, profile photo, highlights, and links so new visitors immediately understand what you offer.',
+      },
+      topRight: {
+        titlePrimary: 'CONSISTENT BRANDING,',
+        titleSecondary: 'ACROSS PLATFORMS',
+        description:
+          'Your Instagram, Facebook, LinkedIn, and YouTube profiles share one cohesive visual look and message.',
+      },
+      bottomLeft: {
+        titlePrimary: 'ACCOUNT SECURITY,',
+        titleSecondary: '100% YOURS',
+        description:
+          'You retain full admin ownership and two-factor security over every social account and asset we manage.',
+      },
+      bottomRight: {
+        titlePrimary: 'ALWAYS ACTIVE,',
+        titleSecondary: 'ZERO GAPS',
+        description:
+          'Regular updates, pinned offers, and clean link tracking ensure your profiles never look neglected.',
+      },
+    },
+  },
+
+  'content-planning-platform-adaptation': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO CONTENT PLANNING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'PLATFORM NATIVE,',
+        titleSecondary: 'NO COPY-PASTE',
+        description:
+          'Each post is shaped for how people actually browse Instagram Reels, LinkedIn, or YouTube Shorts.',
+      },
+      topRight: {
+        titlePrimary: 'MONTHLY CALENDARS,',
+        titleSecondary: 'PRE-APPROVED',
+        description:
+          'You review and approve a full month of posts in advance so there are zero surprises or last-minute rushes.',
+      },
+      bottomLeft: {
+        titlePrimary: 'BALANCED MIX,',
+        titleSecondary: 'VALUE & OFFERS',
+        description:
+          'We blend helpful tips, behind-the-scenes proof, and clear calls to action so followers trust and buy.',
+      },
+      bottomRight: {
+        titlePrimary: 'STEADY REACH,',
+        titleSecondary: 'AUDIENCE GROWTH',
+        description:
+          'Consistent weekly publishing builds momentum with platform algorithms and keeps your brand top of mind.',
+      },
+    },
+  },
+
+  'community-engagement-inbox-care': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO COMMUNITY CARE',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'FAST REPLIES,',
+        titleSecondary: 'IN YOUR VOICE',
+        description:
+          'We respond promptly to comments and direct messages in a friendly, natural tone tailored to your brand.',
+      },
+      topRight: {
+        titlePrimary: 'LEAD ROUTING,',
+        titleSecondary: 'ZERO MISSED DMs',
+        description:
+          'Serious questions and quote requests in your inbox are flagged and forwarded directly to your team.',
+      },
+      bottomLeft: {
+        titlePrimary: 'SPAM FILTERING,',
+        titleSecondary: 'CLEAN COMMENTS',
+        description:
+          'Bot spam and inappropriate comments are cleared promptly so your brand pages stay professional.',
+      },
+      bottomRight: {
+        titlePrimary: 'REAL LOYALTY,',
+        titleSecondary: 'HIGHER TRUST',
+        description:
+          'Active two-way conversations turn passive followers into repeat customers and word-of-mouth advocates.',
+      },
+    },
+  },
+
+  'performance-tracking-monthly-adjustments': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO SOCIAL REPORTING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'PLAIN ENGLISH,',
+        titleSecondary: 'NO CONFUSING CHARTS',
+        description:
+          'Monthly summaries highlight what worked, what reached the most buyers, and how your audience grew.',
+      },
+      topRight: {
+        titlePrimary: 'CONTENT INSIGHTS,',
+        titleSecondary: 'DOUBLE DOWN',
+        description:
+          'We track saves, shares, watch time, and profile clicks to produce more of the topics your audience loves.',
+      },
+      bottomLeft: {
+        titlePrimary: 'LEAD ATTRIBUTION,',
+        titleSecondary: 'REAL INQUIRIES',
+        description:
+          'Website clicks, DM inquiries, and link-in-bio actions are tracked alongside reach so ROI stays clear.',
+      },
+      bottomRight: {
+        titlePrimary: 'MONTHLY TUNING,',
+        titleSecondary: 'CONTINUOUS LIFT',
+        description:
+          'Every month’s data directly shapes next month’s content calendar for stronger engagement.',
+      },
+    },
+  },
+
+  'targeted-email-campaigns': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO EMAIL CAMPAIGNS',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'SMART SEGMENTS,',
+        titleSecondary: 'RELEVANT OFFERS',
+        description:
+          'Subscribers receive campaigns matched to their interests and purchase history rather than generic blasts.',
+      },
+      topRight: {
+        titlePrimary: 'CLEAR COPY,',
+        titleSecondary: 'STRONG CALLS TO ACTION',
+        description:
+          'Concise, scannable emails respect your reader’s time and guide them straight to the offer or booking page.',
+      },
+      bottomLeft: {
+        titlePrimary: 'TIMED LAUNCHES,',
+        titleSecondary: 'CONSISTENT CADENCE',
+        description:
+          'Seasonal promotions, product drops, and helpful newsletters keep your brand top of mind every week.',
+      },
+      bottomRight: {
+        titlePrimary: 'ATTRIBUTED SALES,',
+        titleSecondary: 'MEASURED ROI',
+        description:
+          'Every campaign tracks clicks, conversions, and revenue generated so your email list pays for itself.',
+      },
+    },
+  },
+
+  'automated-email-flows': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO EMAIL AUTOMATION',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'WELCOME SERIES,',
+        titleSecondary: 'FIRST IMPRESSIONS',
+        description:
+          'New leads and subscribers immediately receive your story, best proof, and next step while interest is highest.',
+      },
+      topRight: {
+        titlePrimary: 'CART RECOVERY,',
+        titleSecondary: 'RECOVER LOST SALES',
+        description:
+          'Automated reminders gently bring back shoppers who browsed or left items in their cart without checking out.',
+      },
+      bottomLeft: {
+        titlePrimary: 'POST-PURCHASE,',
+        titleSecondary: 'REPEAT ORDERS',
+        description:
+          'Follow-up sequences request reviews, share helpful tips, and introduce complementary products.',
+      },
+      bottomRight: {
+        titlePrimary: '24/7 REVENUE,',
+        titleSecondary: 'ON AUTOPILOT',
+        description:
+          'Once built and tested, behavior-triggered flows convert subscribers every day without manual sending.',
+      },
+    },
+  },
+
+  'template-design-conversion-testing': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO EMAIL DESIGN',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'MOBILE READABLE,',
+        titleSecondary: 'ON EVERY DEVICE',
+        description:
+          'Templates are tested across iPhone, Android, Gmail, and Outlook dark/light modes so layouts never break.',
+      },
+      topRight: {
+        titlePrimary: 'A/B SUBJECT TESTS,',
+        titleSecondary: 'HIGHER OPENS',
+        description:
+          'Testing subject lines, preview text, and send times steadily improves how many subscribers read your emails.',
+      },
+      bottomLeft: {
+        titlePrimary: 'FAST LOADING,',
+        titleSecondary: 'CLEAN VISUALS',
+        description:
+          'Lightweight graphics and clear CTA buttons ensure emails load instantly and make clicking effortless.',
+      },
+      bottomRight: {
+        titlePrimary: 'BRAND POLISH,',
+        titleSecondary: 'REUSABLE BLOCKS',
+        description:
+          'Modular brand templates keep every campaign looking crisp, trustworthy, and unmistakably yours.',
+      },
+    },
+  },
+
+  'platform-setup-migration-list-growth': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO EMAIL SETUP',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'DOMAIN AUTH,',
+        titleSecondary: 'SPF, DKIM & DMARC',
+        description:
+          'Proper DNS authentication protects your sender reputation so emails land in the primary inbox, not spam.',
+      },
+      topRight: {
+        titlePrimary: 'CLEAN MIGRATION,',
+        titleSecondary: 'ZERO LOST DATA',
+        description:
+          'We smoothly move lists, tags, and automations into Klaviyo, Mailchimp, or ActiveCampaign without downtime.',
+      },
+      bottomLeft: {
+        titlePrimary: 'OPT-IN GROWTH,',
+        titleSecondary: 'QUALITY SUBSCRIBERS',
+        description:
+          'High-converting sign-up forms turn website visitors into permission-based subscribers every day.',
+      },
+      bottomRight: {
+        titlePrimary: 'LIST HYGIENE,',
+        titleSecondary: 'HIGH DELIVERABILITY',
+        description:
+          'Removing bounced and unengaged contacts keeps deliverability strong and platform costs lean.',
+      },
+    },
+  },
+
+  'speed-sub-second-edge-infrastructure': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO WEBSITE SPEED',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'EDGE CACHING,',
+        titleSecondary: 'GLOBAL DELIVERY',
+        description:
+          'Pages and assets are served from nearby edge servers so your site opens in under a second anywhere.',
+      },
+      topRight: {
+        titlePrimary: 'IMAGE OPTIMIZATION,',
+        titleSecondary: 'WEBP & AVIF',
+        description:
+          'Photos are compressed cleanly and sized per screen without losing sharpness, cutting load times dramatically.',
+      },
+      bottomLeft: {
+        titlePrimary: 'ZERO BLOAT,',
+        titleSecondary: 'CLEAN SCRIPTS',
+        description:
+          'We remove heavy unused plugins and render-blocking code that slow down mobile browsers.',
+      },
+      bottomRight: {
+        titlePrimary: 'CORE WEB VITALS,',
+        titleSecondary: 'SEO & CONVERSION BOOST',
+        description:
+          'Faster pages keep visitors engaged longer, lower bounce rates, and improve Google search rankings.',
+      },
+    },
+  },
+
+  'custom-lead-booking-funnels': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO BOOKING FUNNELS',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'SIMPLE STEPS,',
+        titleSecondary: 'HIGH COMPLETION',
+        description:
+          'Short, logical intake steps feel easy to finish on mobile—capturing far more leads than long forms.',
+      },
+      topRight: {
+        titlePrimary: 'CALENDAR SYNC,',
+        titleSecondary: 'INSTANT BOOKINGS',
+        description:
+          'Qualified prospects can pick an open slot directly on your calendar without days of email back-and-forth.',
+      },
+      bottomLeft: {
+        titlePrimary: 'CRM & EMAIL ALERTS,',
+        titleSecondary: 'ZERO MANUAL ENTRY',
+        description:
+          'Every submission syncs cleanly to your inbox or CRM with all project details organized automatically.',
+      },
+      bottomRight: {
+        titlePrimary: 'CLEAR FOLLOW-UP,',
+        titleSecondary: 'FASTER RESPONSE',
+        description:
+          'Instant confirmation messages reassure prospects that their inquiry was received and when you will reply.',
+      },
+    },
+  },
+};
+
+const SUBTOPIC_ALIASES: Record<string, string> = {
+  'campaign-strategy': 'campaign-strategy-funnel-alignment',
+  'ad-creative-copy': 'scroll-stopping-ad-creative-copy',
+  'bid-budget-optimization': 'budget-control-optimization-scaling',
+  'nextjs-15-applications': 'nextjs-react-applications',
+  'content-planning-adaptation': 'content-planning-platform-adaptation',
 };
 
 interface ServiceApproachSectionProps {
@@ -574,14 +892,16 @@ export function ServiceApproachSection({
       ? 'social-media'
       : slug;
 
+  const resolvedSubtopic = subtopic ? SUBTOPIC_ALIASES[subtopic] || subtopic : undefined;
+
   // Prefer subtopic-specific tenets when available; fall back cleanly to parent service category
   const data =
-    (subtopic && APPROACH_DATA[subtopic]) ||
+    (resolvedSubtopic && APPROACH_DATA[resolvedSubtopic]) ||
     APPROACH_DATA[normalizedSlug] ||
     APPROACH_DATA['all-services'];
 
   const centerBottomText =
-    subtopic && APPROACH_DATA[subtopic]
+    resolvedSubtopic && APPROACH_DATA[resolvedSubtopic]
       ? data.centerBottom
       : customTitle
       ? `TO ${customTitle.toUpperCase()}`
