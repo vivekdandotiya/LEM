@@ -16,6 +16,11 @@ const nextConfig = {
         destination: '/services/ppc',
         permanent: true,
       },
+      {
+        source: '/services/digital-marketing',
+        destination: '/marketing',
+        permanent: true,
+      },
     ];
   },
   async headers() {
