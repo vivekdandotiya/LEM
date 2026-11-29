@@ -360,12 +360,11 @@
   }
 }
 
-/* Below-the-fold render optimization */
+/* Below-the-fold layout hint (keep visible paint eager so images never stall on scroll) */
 .cv-auto,
 section[data-cv="auto"],
 .below-fold-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 900px;
+  contain: layout style;
 }
 
 /* Hero Marquee Wall Animations */

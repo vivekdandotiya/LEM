@@ -195,6 +195,8 @@ export function CaseStudiesShowcase() {
                     src={item.image}
                     alt={`${item.client} — ${item.industry}`}
                     fill
+                    loading="eager"
+                    decoding="async"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />

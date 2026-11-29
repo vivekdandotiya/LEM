@@ -215,6 +215,8 @@ export function HomeServicesCards() {
                         src={service.imageSrc}
                         alt={service.imageAlt}
                         fill
+                        loading="eager"
+                        decoding="async"
                         sizes="(max-width: 768px) 100vw, 320px"
                         className="object-cover grayscale-[35%] group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
                       />
