@@ -67,10 +67,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/seo',
     title: 'On-Page SEO',
     tagline: 'Making Every Page on Your Website Clear, Helpful, and Easy to Find',
-    badge: 'ORGANIC SEARCH FOUNDATION',
-    heroHeadline: 'Align Your Web Pages with What Qualified Buyers Are Searching For.',
+    badge: 'WHAT IS ON-PAGE SEO?',
+    heroHeadline: 'Make Your Website Pages Easy for Customers and Google to Find.',
     heroSubheadline:
-      'On-page SEO is all about improving the words, headings, and layout on your actual web pages. When someone searches for what you sell, Google checks your pages to see if you have the best answer. We organize your content so both your visitors and search engines immediately understand what you offer—and why they should choose you.',
+      'On-page SEO means improving the headings, words, and layout on your web pages. When someone searches on Google for what you sell, we make sure your pages give a clear answer so more people click and contact you.',
     heroVideo: {
       mp4: '/videos/catalog/seo/video-01.mp4',
       poster: '/videos/catalog/seo/video-01-poster.webp',
@@ -176,10 +176,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/seo',
     title: 'Off-Page SEO',
     tagline: 'Building Your Reputation, Authority, and Brand Visibility Across the Internet',
-    badge: 'EXTERNAL DOMAIN AUTHORITY',
-    heroHeadline: 'Build Brand Trust & Industry Authority That Search Engines Vouch For.',
+    badge: 'WHAT IS OFF-PAGE SEO?',
+    heroHeadline: 'Build Real Trust Online So Google Ranks You Higher.',
     heroSubheadline:
-      'Even if you have a great website, Google wants to know that real people and trustworthy websites vouch for you. Off-page SEO focuses on everything that happens outside your website to prove your business is credible, active, and worth recommending at the top of search results.',
+      'Off-page SEO is about getting trusted websites and directories to mention and link to your business. When Google sees other reputable sites recommending you, it trusts your business more and moves you up in search results.',
     heroVideo: {
       mp4: '/videos/catalog/seo/video-02.mp4',
       poster: '/videos/catalog/seo/video-02-poster.webp',
@@ -285,10 +285,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/seo',
     title: 'Local SEO',
     tagline: 'Helping Nearby Customers Find, Trust, and Choose You First in Your Area',
-    badge: 'LOCAL PROXIMITY CONQUEST',
-    heroHeadline: 'Dominate Google Maps & Win Customers in Your Local Area.',
+    badge: 'WHAT IS LOCAL SEO?',
+    heroHeadline: 'Show Up First on Google Maps When Nearby Customers Search.',
     heroSubheadline:
-      'If you serve customers in a specific city, neighborhood, or region, Local SEO is how you win local business. When people search for services "near me" or check Google Maps, we handle everything from setting up your listing to keeping it active so locals call or visit you first.',
+      'Local SEO puts your business at the top of Google Maps and "near me" searches. We set up and manage your Google Business Profile, reviews, and local listings so nearby people call or visit you before your competitors.',
     heroVideo: {
       mp4: '/videos/catalog/seo/video-03.mp4',
       poster: '/videos/catalog/seo/video-03-poster.webp',
@@ -392,12 +392,12 @@ export const SUBSERVICES: SubService[] = [
     serviceCategory: 'seo',
     serviceCategoryName: 'Search & SEO',
     parentHref: '/services/seo',
-    title: 'Technical SEO (Including AEO & GEO Readiness)',
+    title: 'Technical SEO',
     tagline: 'Making Sure Your Website Runs Fast, Works Smoothly, and Speaks the Language of Google & AI',
-    badge: 'AI & TECHNICAL CRAWL ARCHITECTURE',
-    heroHeadline: 'Prepare Your Website for Google Crawlers and AI Answer Engines.',
+    badge: 'WHAT IS TECHNICAL SEO?',
+    heroHeadline: 'Make Your Website Fast, Healthy, and Easy for Google & AI to Read.',
     heroSubheadline:
-      'Technical SEO is the behind-the-scenes tune-up that keeps your website healthy and future-proof. Beyond helping traditional search engines crawl your site, we also prepare your website for Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) so AI tools like ChatGPT, Google AI Overviews, and Perplexity can accurately read, understand, and recommend your business.',
+      'Technical SEO fixes behind-the-scenes issues like slow pages, broken links, and mobile layout bugs. It ensures Google—and AI assistants like ChatGPT—can easily read your site and recommend your business.',
     heroVideo: {
       mp4: '/videos/catalog/seo/video-04.mp4',
       poster: '/videos/catalog/seo/video-04-poster.webp',
@@ -507,10 +507,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/ppc',
     title: 'Campaign Strategy & Funnel Alignment',
     tagline: 'Structuring Paid Social Around Real Leads, Bookings, and Sales',
-    badge: 'PAID SOCIAL FUNNEL ARCHITECTURE',
-    heroHeadline: 'Turn Facebook & Instagram Traffic into a Predictable Pipeline of Buyers.',
+    badge: 'WHAT IS AD STRATEGY?',
+    heroHeadline: 'Turn Facebook & Instagram Ads Into Real Customers, Not Just Clicks.',
     heroSubheadline:
-      'Running paid social ads shouldn’t feel like guessing with your budget or watching clicks go nowhere. We structure your campaigns around qualified leads, booked calls, and profitable sales—never vanity engagement.',
+      'Running ads should never feel like guessing with your money. We plan every campaign around real phone calls, form inquiries, and sales—showing your ads to people ready to buy.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-01.mp4',
       poster: '/videos/catalog/ppc/video-01-poster.webp',
@@ -568,10 +568,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/ppc',
     title: 'Scroll-Stopping Ad Creative & Copy',
     tagline: 'Creative That Earns Attention in the First 3 Seconds and Drives Action',
-    badge: 'CREATIVE DIVERSITY ENGINE',
-    heroHeadline: 'Multi-Angle Creative Testing That Beats Ad Fatigue.',
+    badge: 'WHAT IS AD CREATIVE?',
+    heroHeadline: 'Eye-Catching Ad Videos & Text That Make People Stop and Click.',
     heroSubheadline:
-      'In modern social advertising, creative diversity is the primary lever for lower acquisition costs. We produce distinct hooks, vertical Reels, carousels, and actionable copy that stop the scroll and convert buyers.',
+      'People scroll past boring ads in half a second. We create clear headlines, short videos, and clean images that grab attention right away and explain why your offer is worth clicking.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-02.mp4',
       poster: '/videos/catalog/ppc/video-02-poster.webp',
@@ -628,10 +628,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/ppc',
     title: 'Tracking, Pixel & Conversions API Setup',
     tagline: 'Pairing Browser and Server-Side Tracking for Unbreakable Attribution',
-    badge: 'FIRST-PARTY DATA TELEMETRY',
-    heroHeadline: 'Zero Data Loss from iOS 14+ Tracking Blocks with Server-Side CAPI.',
+    badge: 'WHAT IS AD TRACKING?',
+    heroHeadline: 'Know Exactly Which Ads Bring You Calls and Sales.',
     heroSubheadline:
-      'Browser cookies lose up to 35% of conversions. We pair browser pixel tracking with direct server-side Conversions API (CAPI) pipelines so your campaigns optimize around verified revenue and high-value leads.',
+      'Without proper tracking, you cannot tell which ads are making money and which are wasting it. We set up reliable conversion tracking so you see every lead and sale clearly.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-03.mp4',
       poster: '/videos/catalog/ppc/video-03-poster.webp',
@@ -681,10 +681,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/ppc',
     title: 'Budget Control, Optimization & Scaling',
     tagline: 'Trimming Waste Early and Methodically Scaling Winning Campaigns',
-    badge: 'DISCIPLINED PROFIT SCALING',
-    heroHeadline: 'Scale Daily Ad Budgets While Protecting Profit Margins.',
+    badge: 'WHAT IS BUDGET SCALING?',
+    heroHeadline: 'Stop Wasting Ad Money and Grow Only What Works.',
     heroSubheadline:
-      'Scaling ad spend shouldn’t mean blowing up your cost per lead. We actively monitor bids, placements, and early performance indicators to pause losers quickly and scale proven winners.',
+      'We check your campaigns daily to pause ads that cost too much and put more budget behind the ads bringing you real customers at a profitable price.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-04.mp4',
       poster: '/videos/catalog/ppc/video-04-poster.webp',
@@ -738,10 +738,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/social-media',
     title: 'Account & Profile Management',
     tagline: 'Clean, Up-to-Date Profiles and Smooth Day-to-Day Account Care',
-    badge: 'BRAND REPUTATION POLISH',
-    heroHeadline: 'Keep Your Social Profiles Polished, Secure, and Active.',
+    badge: 'WHAT IS PROFILE MANAGEMENT?',
+    heroHeadline: 'Keep Your Social Pages Professional, Updated, and Active Every Week.',
     heroSubheadline:
-      'Clean day-to-day profile care. We keep your handles, bios, visuals, links, and highlights aligned with your offers, ensuring your business always retains full ownership and never goes dark.',
+      'We handle your bio, profile graphics, links, and daily posting schedule so your business always looks trustworthy and never goes silent online.',
     heroVideo: {
       mp4: '/videos/catalog/social-media/video-01.mp4',
       poster: '/videos/catalog/social-media/video-01-poster.webp',
@@ -792,10 +792,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/social-media',
     title: 'Content Planning & Platform Adaptation',
     tagline: 'Posts Tailored to How People Actually Use Each Platform—Not Lazy Copy-Pasting',
-    badge: 'NATIVE CONTENT ARCHITECTURE',
-    heroHeadline: 'Platform-Native Content Mapped to Your Business Goals.',
+    badge: 'WHAT IS CONTENT PLANNING?',
+    heroHeadline: 'Plan & Create Posts That People Actually Enjoy and Share.',
     heroSubheadline:
-      'We adapt captions, visuals, hooks, and formats for Instagram, Facebook, LinkedIn, and YouTube so each post feels native, supported by a clear monthly calendar approval workflow.',
+      'Instead of posting random updates, we plan your monthly content calendar—writing clear captions, short Reels, and graphics tailored to grow your audience and bring in inquiries.',
     heroVideo: {
       mp4: '/videos/catalog/social-media/video-02.mp4',
       poster: '/videos/catalog/social-media/video-02-poster.webp',
@@ -846,10 +846,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/social-media',
     title: 'Community Engagement & Inbox Care',
     tagline: 'Turning Comments and Direct Messages into Trust and Warm Inquiries',
-    badge: 'ACTIVE COMMUNITY NURTURE',
-    heroHeadline: 'Never Leave Customer Comments or Inquiries Unanswered.',
+    badge: 'WHAT IS COMMUNITY CARE?',
+    heroHeadline: 'Reply Fast to Every Comment and Direct Message From Customers.',
     heroSubheadline:
-      'We reply promptly to comments and direct messages in a friendly, natural tone that matches your brand, while smartly routing qualified sales leads and urgent questions to your team.',
+      'Fast, friendly replies build real customer trust. We monitor your comments and DMs in your brand voice and pass serious buyer inquiries straight to your team.',
     heroVideo: {
       mp4: '/videos/catalog/social-media/video-03.mp4',
       poster: '/videos/catalog/social-media/video-03-poster.webp',
@@ -900,10 +900,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/social-media',
     title: 'Performance Tracking & Monthly Adjustments',
     tagline: 'Clear Monthly Insights That Guide Smarter Content Next Month',
-    badge: 'PLAIN-ENGLISH REPORTING',
-    heroHeadline: 'Track Reach, Audience Growth, and Lead Generation Without Confusion.',
+    badge: 'WHAT IS MONTHLY TRACKING?',
+    heroHeadline: 'Simple Monthly Reports Showing What Worked and What Brings Leads.',
     heroSubheadline:
-      'We provide plain-English monthly reports tracking reach, engagement, top-performing posts, and response speed without confusing fluff, using real data to fine-tune topics and rhythm.',
+      'No confusing jargon. Every month we show you how many people saw your posts, which topics worked best, and what we will improve next month.',
     heroVideo: {
       mp4: '/videos/catalog/social-media/video-04.mp4',
       poster: '/videos/catalog/social-media/video-04-poster.webp',
@@ -957,10 +957,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/email-marketing',
     title: 'Targeted Email Campaigns',
     tagline: 'Relevant, Well-Timed Campaigns Built Around Launches, Offers, and Real Needs',
-    badge: 'SUBSCRIBER REVENUE ENGINE',
-    heroHeadline: 'Turn Your Email List into an Asset Your Business Actually Owns.',
+    badge: 'WHAT ARE EMAIL CAMPAIGNS?',
+    heroHeadline: 'Send Helpful Updates & Offers Directly to Your Customers’ Inbox.',
     heroSubheadline:
-      'Social algorithms change overnight and ads stop working when spend pauses—but your email list is an asset you own. We write, design, and send segmented campaigns that keep you top of mind and drive steady sales.',
+      'Social media algorithms hide your posts, but email reaches your customers directly. We write and send clean newsletters and promotions that turn subscribers into repeat buyers.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-01.mp4',
       poster: '/videos/catalog/ppc/video-01-poster.webp',
@@ -1017,10 +1017,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/email-marketing',
     title: 'Automated Email Flows',
     tagline: 'The Right Message Sent Automatically at the Exact Moment a Subscriber Acts',
-    badge: 'ALWAYS-ON REVENUE AUTOMATION',
-    heroHeadline: 'Recover Inquiries and Drive Repeat Orders on Autopilot.',
+    badge: 'WHAT IS EMAIL AUTOMATION?',
+    heroHeadline: 'Follow Up With New Leads and Past Buyers Automatically 24/7.',
     heroSubheadline:
-      'Automated email flows trigger dynamically when a prospect takes action. We build welcome series, abandoned cart follow-ups, and post-purchase win-back sequences that nurture leads 24/7.',
+      'When someone signs up or leaves items in their cart, automated emails follow up right away—welcoming them, answering questions, and bringing back lost sales while you sleep.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-02.mp4',
       poster: '/videos/catalog/ppc/video-02-poster.webp',
@@ -1077,10 +1077,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/email-marketing',
     title: 'Template Design & Conversion Testing',
     tagline: 'Clean, Mobile-Friendly Emails Tested to Earn More Clicks and Actions',
-    badge: 'HIGH-CONVERTING TEMPLATES',
-    heroHeadline: 'Emails That Look Sharp on Every Phone and Desktop.',
+    badge: 'WHAT IS EMAIL DESIGN?',
+    heroHeadline: 'Clean, Easy-to-Read Emails That Look Great on Every Phone.',
     heroSubheadline:
-      'We design responsive brand email templates that look clean, load instantly, and read effortlessly. We A/B test subject lines, send times, and button placements to steadily lift click-through rates.',
+      'Most people check email on their phone. We design clean, branded templates with clear buttons and test subject lines so more people open your emails and click through.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-03.mp4',
       poster: '/videos/catalog/ppc/video-03-poster.webp',
@@ -1130,10 +1130,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/email-marketing',
     title: 'Platform Setup, Migration & List Growth',
     tagline: 'The Right Tools, Healthy Subscriber Lists, and Reliable Inbox Placement',
-    badge: 'DELIVERABILITY & HYGIENE',
-    heroHeadline: 'Protect Sender Reputation and Land in the Primary Inbox.',
+    badge: 'WHAT IS EMAIL SETUP?',
+    heroHeadline: 'Make Sure Your Emails Land in the Main Inbox—Not Spam.',
     heroSubheadline:
-      'We configure or migrate lists, templates, and automations across platforms like Klaviyo, Mailchimp, and ActiveCampaign. We build high-converting sign-up opt-ins and ensure SPF/DKIM authentication protects deliverability.',
+      'We set up your email platform (like Klaviyo or Mailchimp), verify your domain security so emails avoid spam folders, and add clean sign-up forms to grow your subscriber list.',
     heroVideo: {
       mp4: '/videos/catalog/ppc/video-04.mp4',
       poster: '/videos/catalog/ppc/video-04-poster.webp',
@@ -1192,12 +1192,12 @@ export const SUBSERVICES: SubService[] = [
     serviceCategory: 'web-development',
     serviceCategoryName: 'Web Development',
     parentHref: '/services/web-development',
-    title: 'Next.js 15 & React Applications',
-    tagline: 'High-Performance React Server Components Compiled at the Global Edge',
-    badge: 'EDGE SERVER ARCHITECTURE',
-    heroHeadline: 'Sub-Second Web Applications Built with Next.js 15.',
+    title: 'Custom Next.js Websites',
+    tagline: 'Fast, Modern Websites Built Custom for Your Business',
+    badge: 'WHAT IS CUSTOM WEB DESIGN?',
+    heroHeadline: 'A Fast, Modern Website Built to Win Trust and Customers.',
     heroSubheadline:
-      'We replace slow WordPress and template websites with bespoke Next.js 15 applications statically generated and edge-cached for instant 0.4s loads and 100 Lighthouse performance.',
+      'Slow or outdated template websites cost you customers. We design and build custom websites from scratch that load instantly, look great on phones, and clearly explain what you offer.',
     heroVideo: {
       mp4: '/videos/catalog/web-development/video-01.mp4',
       poster: '/videos/catalog/web-development/video-01-poster.webp',
@@ -1241,10 +1241,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/web-development',
     title: 'Conversion Rate Optimization (CRO)',
     tagline: 'Turning Passive Traffic into Confirmed Inquiries, Calls, and Bookings',
-    badge: 'CONVERSION FUNNEL UX',
-    heroHeadline: 'Friction-Free Buyer Journeys Engineered for Maximum Conversion.',
+    badge: 'WHAT IS CONVERSION OPTIMIZATION?',
+    heroHeadline: 'Turn More Website Visitors Into Calls, Bookings, and Sales.',
     heroSubheadline:
-      'Every layout element is placed with commercial intent. We build sticky mobile call triggers, calendar booking embeds, and multi-step inquiry funnels that convert visitors into confirmed clients.',
+      'Getting traffic is only half the job. We improve your buttons, forms, and page flow so people who visit your website easily understand what to do next and actually reach out.',
     heroVideo: {
       mp4: '/videos/catalog/web-development/video-02.mp4',
       poster: '/videos/catalog/web-development/video-02-poster.webp',
@@ -1286,12 +1286,12 @@ export const SUBSERVICES: SubService[] = [
     serviceCategory: 'web-development',
     serviceCategoryName: 'Web Development',
     parentHref: '/services/web-development',
-    title: 'Speed & Global Edge Infrastructure',
-    tagline: 'Sub-Second Global Edge Caching & 100 Core Web Vitals',
-    badge: 'PERFORMANCE FIRST',
-    heroHeadline: 'Lightning-Fast Load Times Delivered Through Edge CDN Networks.',
+    title: 'Speed & Global Performance',
+    tagline: 'Fast Page Loading & Smooth Mobile Experience',
+    badge: 'WHAT IS WEBSITE SPEED?',
+    heroHeadline: 'Make Every Page Load in Under a Second on Phones and Desktops.',
     heroSubheadline:
-      'We deploy assets across global edge CDN networks with next-gen image compression (WebP/AVIF) and zero layout shift, ensuring your site loads instantaneously anywhere in Australia.',
+      'Visitors leave if a website takes more than 3 seconds to load. We optimize images, code, and hosting so your website opens almost instantly—keeping visitors engaged and helping your Google ranking.',
     heroVideo: {
       mp4: '/videos/catalog/web-development/video-03.mp4',
       poster: '/videos/catalog/web-development/video-03-poster.webp',
@@ -1335,10 +1335,10 @@ export const SUBSERVICES: SubService[] = [
     parentHref: '/services/web-development',
     title: 'Custom Lead & Booking Funnels',
     tagline: 'Direct Calendar Integrations, Multi-Step Intakes, and CRM Sync',
-    badge: 'AUTOMATED INQUIRY FUNNELS',
-    heroHeadline: 'Turn Website Traffic into Confirmed Appointments Automatically.',
+    badge: 'WHAT ARE BOOKING FUNNELS?',
+    heroHeadline: 'Let Customers Book Calls or Request Quotes Without Back-and-Forth.',
     heroSubheadline:
-      'We build custom multi-step quote calculators, calendar booking embeds, and webhook pipelines that feed leads directly into your CRM without manual data entry.',
+      'We connect clean quote forms and online booking calendars directly to your website and inbox—so new leads can pick a time or share their needs in seconds.',
     heroVideo: {
       mp4: '/videos/catalog/web-development/video-04.mp4',
       poster: '/videos/catalog/web-development/video-04-poster.webp',

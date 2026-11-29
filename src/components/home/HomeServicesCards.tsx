@@ -138,20 +138,20 @@ export function HomeServicesCards() {
             <div className="inline-flex items-center gap-2.5 mb-4">
               <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
               <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.22em] text-[#52525B]">
-                CAPABILITIES &amp; EXECUTION
+                WHAT WE DO
               </span>
             </div>
             <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0B0B0B] leading-[1.08] text-[clamp(2.25rem,4.2vw,3.85rem)]">
-              Disciplines engineered for{' '}
+              Simple services to{' '}
               <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
-                market leadership.
+                grow your business.
               </span>
             </h2>
           </div>
 
           <div className="flex flex-col items-start lg:items-end gap-4">
             <p className="font-sans text-sm sm:text-base text-[#52525B] max-w-sm lg:text-right leading-relaxed">
-              Every engagement pairs senior channel specialists with clean attribution and conversion engineering.
+              Here is everything our team handles for you—from getting found on Google and running ads to building your website.
             </p>
             <Link
               href="/services"

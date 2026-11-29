@@ -23,21 +23,21 @@ export function HomeHero() {
             <div className="inline-flex items-center gap-2.5 mb-6 sm:mb-7">
               <span className="w-2 h-2 bg-[#C8FF32]" aria-hidden="true" />
               <span className="font-grotesk text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#A1A1A1]">
-                STRATEGY. CREATIVITY. GROWTH.
+                DIGITAL MARKETING &amp; WEB AGENCY
               </span>
             </div>
 
             {/* Primary Editorial Heading */}
-            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[0.98] mb-6 text-[clamp(3rem,5.4vw,5.4rem)]">
-              <span className="block text-white sm:whitespace-nowrap">Built to Lead.</span>
+            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.02] mb-6 text-[clamp(2.75rem,5vw,4.9rem)]">
+              <span className="block text-white sm:whitespace-nowrap">We Help Businesses</span>
               <span className="block text-white sm:whitespace-nowrap">
-                Made to <span className="text-[#C8FF32]">Grow.</span>
+                Get More <span className="text-[#C8FF32]">Customers.</span>
               </span>
             </h1>
 
             {/* Supporting Description */}
             <p className="text-base sm:text-lg text-[#A1A1A1] font-sans font-normal leading-relaxed max-w-xl mb-9">
-              We combine strategy, creativity, and technology to build brands, generate leads, and deliver measurable business growth.
+              We build your website, rank you higher on Google, run profitable ads, and manage your social media—all in one place.
             </p>
 
             {/* Primary & Secondary Calls to Action */}
