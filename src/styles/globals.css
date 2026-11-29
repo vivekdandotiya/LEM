@@ -238,90 +238,126 @@
   opacity: 1;
 }
 
-/* Restrained Custom Cursor System (Electric Lime Accent) */
-.cursor {
+/* Titanium Edge Custom Cursor System */
+@media (hover: hover) and (pointer: fine) {
+  html.titanium-cursor-active,
+  html.titanium-cursor-active * {
+    cursor: none !important;
+  }
+
+  html.titanium-cursor-active input,
+  html.titanium-cursor-active textarea,
+  html.titanium-cursor-active select,
+  html.titanium-cursor-active [contenteditable="true"],
+  html.titanium-cursor-active [data-cursor="text"] {
+    cursor: text !important;
+  }
+
+  html.titanium-cursor-active select {
+    cursor: pointer !important;
+  }
+
+  html.titanium-cursor-active [data-cursor="none"] {
+    cursor: auto !important;
+  }
+}
+
+.titanium-cursor {
   position: fixed;
   top: 0;
   left: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -2px;
+  margin-top: -2px;
   pointer-events: none;
-  z-index: 10001;
+  z-index: 100001;
   will-change: transform;
   display: none;
 }
+
 @media (hover: hover) and (pointer: fine) {
-  .cursor {
+  html.titanium-cursor-active .titanium-cursor {
     display: block;
   }
 }
-.cursor__dot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background: var(--color-primary);
-  transform: translate(-50%, -50%);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+
+.titanium-cursor[data-state="hidden"] {
+  opacity: 0;
 }
-.cursor__ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+
+.titanium-cursor__inner {
   width: 32px;
   height: 32px;
-  border-radius: 9999px;
-  border: 1px solid rgba(200, 255, 50, 0.5);
-  transform: translate(-50%, -50%);
-  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.22s ease,
-              border-color 0.22s ease;
+  transform-origin: 2px 2px;
+  transform: scale(1);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 120ms ease,
+    filter 200ms ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
-.cursor__label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-inter), sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-background-deep);
+
+.titanium-cursor__svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+}
+
+.titanium-cursor__svg .te-graphite-sheen {
   opacity: 0;
-  transition: opacity 0.16s ease;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
+  transition: opacity 200ms ease;
 }
-.cursor[data-state="link"] .cursor__ring {
-  width: 44px;
-  height: 44px;
-  border-color: var(--color-primary);
-  background: rgba(200, 255, 50, 0.08);
+
+.titanium-cursor[data-state="hover"] .titanium-cursor__inner {
+  transform: scale(1.12);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35)) brightness(1.14);
 }
-.cursor[data-state="link"] .cursor__dot {
-  opacity: 0;
+
+.titanium-cursor[data-state="hover"] .te-graphite-face {
+  filter: brightness(1.22) contrast(1.04);
 }
-.cursor[data-state="view"] .cursor__ring,
-.cursor[data-state="drag"] .cursor__ring {
-  width: 68px;
-  height: 68px;
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-accent-hover);
+
+.titanium-cursor[data-state="hover"] .te-lime-face {
+  filter: brightness(1.1);
 }
-.cursor[data-state="view"] .cursor__dot,
-.cursor[data-state="drag"] .cursor__dot {
-  opacity: 0;
+
+.titanium-cursor__inner.te-sheen-active .te-graphite-sheen {
+  animation: titanium-edge-sheen 220ms ease-out forwards;
 }
-.cursor[data-state="view"] .cursor__label,
-.cursor[data-state="drag"] .cursor__label {
-  opacity: 1;
+
+.titanium-cursor[data-state="click"] .titanium-cursor__inner {
+  transform: scale(0.88);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms ease;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)) brightness(1.18);
 }
-.cursor[data-state="none"] {
-  opacity: 0;
+
+.titanium-cursor[data-state="click"] .te-lime-face {
+  filter: brightness(1.22);
+}
+
+@keyframes titanium-edge-sheen {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titanium-cursor__inner,
+  .titanium-cursor[data-state="click"] .titanium-cursor__inner,
+  .titanium-cursor__svg .te-graphite-sheen {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* Below-the-fold render optimization */

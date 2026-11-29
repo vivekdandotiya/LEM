@@ -1,0 +1,26 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="te-graphite" x1="2" y1="2" x2="29" y2="19" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BFC5CC"/>
+      <stop offset="45%" stop-color="#81858D"/>
+      <stop offset="100%" stop-color="#35383F"/>
+    </linearGradient>
+    <linearGradient id="te-lime" x1="2" y1="3" x2="12" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFFF80"/>
+      <stop offset="52%" stop-color="#C8FF32"/>
+      <stop offset="100%" stop-color="#8EB51D"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle dark outline for high contrast on both dark and white sections -->
+  <path d="M2 2L30 16.8L17.2 19.6L12 30L2 2Z" fill="#101010" stroke="#101010" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Surface 1: Titanium Graphite Metallic Upper Wing -->
+  <path d="M2 2L30 16.8L15.2 16.6L2 2Z" fill="url(#te-graphite)"/>
+  <!-- Underside Deep Graphite Bevel -->
+  <path d="M15.2 16.6L30 16.8L17.2 19.6L12 30L15.2 16.6Z" fill="#35383F"/>
+  <!-- Surface 2: Narrow Pure White Internal Highlight -->
+  <path d="M2 2L15.2 16.6L12 30L10.2 19L2 2Z" fill="#FFFFFF"/>
+  <!-- Surface 3: Electric Lime Lower Blade -->
+  <path d="M2 2L10.2 19L12 30L2 2Z" fill="url(#te-lime)"/>
+  <!-- Precision Spine Edge -->
+  <path d="M2 2L15.2 16.6" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.65" stroke-linecap="round"/>
+</svg>
