@@ -302,12 +302,12 @@ export function Footer() {
           aria-hidden="true"
           className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-4 pb-2"
         >
-          <p className="font-display font-black uppercase tracking-[-0.035em] leading-[0.88] whitespace-nowrap text-[clamp(2.4rem,9.2vw,7.75rem)]">
+          <p className="font-display font-black uppercase tracking-[-0.03em] leading-[0.9] whitespace-nowrap text-[clamp(1.5rem,5.4vw,4.85rem)]">
             <span className="bg-gradient-to-b from-[#0B0B0B] via-[#3F3F46] to-white/90 bg-clip-text text-transparent">
-              LEAD
+              LeadEdge{' '}
             </span>
             <span className="bg-gradient-to-b from-[#79CC00] via-[#A3E635] to-white/90 bg-clip-text text-transparent">
-              EDGE
+              Marketers
             </span>
           </p>
         </div>

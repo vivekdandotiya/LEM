@@ -45,8 +45,9 @@ export const MEGAMENU_COLUMNS: MegamenuColumn[] = [
     title: 'Social Media',
     iconName: 'camera',
     items: [
-      { label: 'Content Planning', href: '/services/social-media/content-planning-platform-adaptation' },
-      { label: 'Community & Growth', href: '/services/social-media/community-engagement-inbox-care' },
+      { label: 'SMM Growth', href: '/services/social-media/content-planning-platform-adaptation' },
+      { label: 'Community Manager', href: '/services/social-media/community-engagement-inbox-care' },
+      { label: 'Organic Growth', href: '/services/social-media/performance-tracking-monthly-adjustments' },
     ],
   },
   {
@@ -55,6 +56,8 @@ export const MEGAMENU_COLUMNS: MegamenuColumn[] = [
     iconName: 'layout',
     items: [
       { label: 'Custom Next.js Websites', href: '/services/web-development/nextjs-react-applications' },
+      { label: 'WordPress Websites', href: '/services/web-development/wordpress-websites' },
+      { label: 'Wix Websites', href: '/services/web-development/wix-websites' },
       { label: 'Conversion Optimization', href: '/services/web-development/conversion-rate-optimization' },
       { label: 'Speed & Architecture', href: '/services/web-development/speed-sub-second-edge-infrastructure' },
       { label: 'Lead & Booking Funnels', href: '/services/web-development/custom-lead-booking-funnels' },

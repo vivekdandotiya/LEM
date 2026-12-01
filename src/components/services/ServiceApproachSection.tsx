@@ -862,6 +862,68 @@ export const APPROACH_DATA: Record<string, ApproachData> = {
       },
     },
   },
+
+  'wordpress-websites': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO WORDPRESS',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'CLEAN THEMES,',
+        titleSecondary: 'NO BLOATED BUILDERS',
+        description:
+          'We build lightweight WordPress sites without heavy unused plugins that slow down mobile loading.',
+      },
+      topRight: {
+        titlePrimary: 'EASY EDITING,',
+        titleSecondary: 'FULL CONTROL',
+        description:
+          'Update text, photos, and blog posts yourself in minutes with a clean, organized WordPress dashboard.',
+      },
+      bottomLeft: {
+        titlePrimary: 'SEO & SECURITY,',
+        titleSecondary: 'HARDENED SETUP',
+        description:
+          'Clean URLs, schema markup, SSL, and automated backups keep your WordPress site fast and protected.',
+      },
+      bottomRight: {
+        titlePrimary: 'BUILT TO CONVERT,',
+        titleSecondary: 'MORE INQUIRIES',
+        description:
+          'Clear service pages, fast contact forms, and mobile click-to-call buttons turn visitors into leads.',
+      },
+    },
+  },
+
+  'wix-websites': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO WIX WEBSITES',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'CUSTOM LAYOUTS,',
+        titleSecondary: 'NOT COOKIE-CUTTER',
+        description:
+          'We customize Wix Studio layouts around your brand colors, photography, and offer—so it looks bespoke.',
+      },
+      topRight: {
+        titlePrimary: 'MOBILE POLISH,',
+        titleSecondary: 'CLEAN ON PHONES',
+        description:
+          'Every section is carefully tuned on the mobile editor so buttons, menus, and text never feel cramped.',
+      },
+      bottomLeft: {
+        titlePrimary: 'LOCAL SEO SETUP,',
+        titleSecondary: 'FOUND ON GOOGLE',
+        description:
+          'Proper page titles, clean slugs, and Google Search Console setup help your Wix site rank for local searches.',
+      },
+      bottomRight: {
+        titlePrimary: 'SIMPLE HANDOFF,',
+        titleSecondary: 'MANAGE EASILY',
+        description:
+          'Easy-to-use bookings, forms, and content editing let your team manage day-to-day updates effortlessly.',
+      },
+    },
+  },
 };
 
 const SUBTOPIC_ALIASES: Record<string, string> = {
