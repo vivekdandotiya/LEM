@@ -6,34 +6,33 @@ import {
   ArrowRight,
   Check,
   Code2,
+  Layers,
   Mail,
   Minus,
   Plus,
   Search,
   Share2,
-  Sparkles,
   Target,
 } from 'lucide-react';
-import { MetallicEnvironment } from '@/components/hero/MetallicEnvironment';
-import { WhiteDotPattern } from '@/components/ui/WhiteDotPattern';
 
 const HOURLY_RATE = 10;
-const MIN_HOURS = 5;
-const MAX_HOURS = 40;
-const HOUR_PRESETS = [5, 10, 15, 20, 30, 40];
 
 interface DeliverableTier {
   minHours: number;
   maxHours: number;
-  paceLabel: string;
+  summary: string;
   items: string[];
 }
 
 interface ServicePricingConfig {
   id: string;
-  index: string;
   name: string;
+  roleLabel: string;
   tagline: string;
+  minHours: number;
+  maxHours: number;
+  presets: number[];
+  isFlagship?: boolean;
   icon: React.ReactNode;
   tiers: DeliverableTier[];
 }
@@ -41,320 +40,419 @@ interface ServicePricingConfig {
 const SERVICES_CONFIG: ServicePricingConfig[] = [
   {
     id: 'social-media',
-    index: '01',
     name: 'Social Media',
-    tagline: 'Consistent posts, short-form Reels, and active community replies.',
-    icon: <Share2 className="w-5 h-5 text-[#C8FF32]" />,
+    roleLabel: 'Content, Reels & Community',
+    tagline:
+      'Consistent posts, short-form Reels, and real human replies so your brand stays active without you chasing designers.',
+    minHours: 5,
+    maxHours: 40,
+    presets: [5, 10, 15, 20, 30, 40],
+    icon: <Share2 className="w-5 h-5" />,
     tiers: [
       {
         minHours: 5,
         maxHours: 9,
-        paceLabel: 'Starter Presence',
+        summary: 'Steady weekly presence',
         items: [
-          '2 custom branded social posts per week',
-          '1 edited vertical Reel / short video per week',
-          'Caption writing & hashtag research',
-          'Post scheduling & profile hygiene check',
+          '2 custom designed posts per week',
+          '1 edited vertical Reel or short video per week',
+          'Caption writing & relevant hashtag research',
+          'Scheduling & basic profile tidy-up',
         ],
       },
       {
         minHours: 10,
         maxHours: 14,
-        paceLabel: 'Steady Growth',
+        summary: 'Consistent growth rhythm',
         items: [
           '4 custom branded posts per week',
-          '2 high-retention Reels / Shorts per week',
+          '2 edited Reels / Shorts with hooks per week',
           '3 branded Story frames per week',
-          'Monthly content calendar & comment replies',
+          'Content calendar & regular comment replies',
         ],
       },
       {
         minHours: 15,
         maxHours: 19,
-        paceLabel: 'Momentum Builder',
+        summary: 'Active multi-channel momentum',
         items: [
-          '5–6 custom posts per week across key channels',
-          '3 edited Reels / Shorts with custom hooks',
+          '5–6 custom posts per week across key platforms',
+          '3 edited Reels / Shorts per week',
           'Daily comment & DM inbox management',
-          'Competitor trend tracking & monthly report',
+          'Competitor trend tracking & monthly recap',
         ],
       },
       {
         minHours: 20,
         maxHours: 29,
-        paceLabel: 'Multi-Platform Scale',
+        summary: 'Daily publishing & DM lead care',
         items: [
-          'Daily posting (7+ posts/week) adapted per platform',
-          '4–5 Reels / Shorts per week + carousel series',
-          'Proactive DM lead qualification & routing',
+          'Daily posting (7+ posts/week) tailored per channel',
+          '4–5 Reels / Shorts + carousel series per week',
+          'Proactive DM lead qualification & handoff',
           'Creator / UGC content briefing & coordination',
         ],
       },
       {
         minHours: 30,
         maxHours: 40,
-        paceLabel: 'Dedicated Creative Team',
+        summary: 'Dedicated social creative pod',
         items: [
-          'Full-scale daily publishing across 4+ platforms',
-          '6–8 edited Reels / Shorts & motion graphics/week',
-          '24-hour inbox care & warm lead handoff',
-          'Influencer outreach & bi-weekly strategy reviews',
+          'Full daily publishing across 4+ social channels',
+          '6–8 edited Reels & motion graphics per week',
+          '24-hour inbox care & warm lead routing',
+          'Influencer outreach & bi-weekly creative reviews',
         ],
       },
     ],
   },
   {
     id: 'seo',
-    index: '02',
     name: 'Search & SEO',
-    tagline: 'Rank higher on Google & Google Maps so local and organic buyers find you.',
-    icon: <Search className="w-5 h-5 text-[#C8FF32]" />,
+    roleLabel: 'Google Rankings & Local Maps',
+    tagline:
+      'Clean technical fixes, buyer-intent pages, and Google Maps optimization so people searching for what you sell find you first.',
+    minHours: 5,
+    maxHours: 40,
+    presets: [5, 10, 15, 20, 30, 40],
+    icon: <Search className="w-5 h-5" />,
     tiers: [
       {
         minHours: 5,
         maxHours: 9,
-        paceLabel: 'Foundation SEO',
+        summary: 'Core search hygiene',
         items: [
           'Keyword intent research (10–15 buyer terms)',
           '2 on-page page optimizations per week',
           'Google Business Profile weekly updates',
-          'Basic indexing & broken-link health check',
+          'Indexing & broken-link health checks',
         ],
       },
       {
         minHours: 10,
         maxHours: 14,
-        paceLabel: 'Local & Content Growth',
+        summary: 'Local & content traction',
         items: [
-          '4 on-page service/product optimizations per week',
-          '1 SEO-optimized blog or guide article per week',
+          '4 service or product page optimizations per week',
+          '1 SEO-structured blog or guide per week',
           'Local Map Pack citation fixes & review workflow',
-          'Technical crawl & meta tag cleanup',
+          'Meta titles, headings & internal link cleanup',
         ],
       },
       {
         minHours: 15,
         maxHours: 19,
-        paceLabel: 'Authority Builder',
+        summary: 'Authority & ranking climb',
         items: [
-          '2 SEO-focused articles & landing pages per week',
+          '2 SEO articles or landing pages per week',
           'Core Web Vitals speed & schema markup tuning',
-          '2–3 quality backlink & digital PR outreach tasks',
-          'Competitor keyword gap & internal linking updates',
+          '2–3 quality backlink & PR outreach tasks/week',
+          'Competitor keyword gap tracking',
         ],
       },
       {
         minHours: 20,
         maxHours: 29,
-        paceLabel: 'Competitive Market Push',
+        summary: 'Competitive category push',
         items: [
           '3+ long-form authority guides per week',
-          'AEO & GEO (AI search / ChatGPT) readiness',
-          'Active digital PR & high-trust backlink outreach',
-          'Conversion optimization on top organic pages',
+          'AI search (AEO & GEO) visibility structuring',
+          'Active backlink & digital PR outreach',
+          'Conversion rate improvements on organic pages',
         ],
       },
       {
         minHours: 30,
         maxHours: 40,
-        paceLabel: 'Full SEO Department',
+        summary: 'Full organic growth team',
         items: [
           '4–5 high-intent content & location pages/week',
-          'Continuous technical architecture & schema audits',
-          'Dedicated digital PR & brand authority campaigns',
-          'Live revenue attribution & weekly executive syncs',
+          'Continuous technical crawl & schema audits',
+          'Dedicated digital PR & authority link building',
+          'Live traffic-to-lead attribution reporting',
         ],
       },
     ],
   },
   {
     id: 'web-development',
-    index: '03',
     name: 'Website Development',
-    tagline: 'Fast, mobile-ready WordPress, Wix, and custom Next.js websites built to convert.',
-    icon: <Code2 className="w-5 h-5 text-[#C8FF32]" />,
+    roleLabel: 'WordPress, Wix, Shopify & Next.js',
+    tagline:
+      'Fast, clean pages built to convert visitors into inquiries—whether you need ongoing updates or a fresh build.',
+    minHours: 5,
+    maxHours: 40,
+    presets: [5, 10, 15, 20, 30, 40],
+    icon: <Code2 className="w-5 h-5" />,
     tiers: [
       {
         minHours: 5,
         maxHours: 9,
-        paceLabel: 'Care & Improvements',
+        summary: 'Reliable site care & fixes',
         items: [
-          '1 new section or UI improvement per week',
-          'Mobile layout & browser bug fixes',
-          'Speed optimization & image compression',
-          'WordPress, Wix, or Next.js backups & updates',
+          'Ongoing page edits, text & image updates',
+          'Mobile layout fixes & broken form repairs',
+          'Plugin, security & backup maintenance',
+          'Basic image compression & speed cleanup',
         ],
       },
       {
         minHours: 10,
         maxHours: 14,
-        paceLabel: 'Conversion Sprint',
+        summary: 'New sections & speed tuning',
         items: [
-          '1 full custom landing page built per week',
-          'Contact form, calendar & WhatsApp/chat embeds',
-          'Mobile thumb-friendly navigation polish',
-          'Core Web Vitals & clean SEO structure setup',
+          '1–2 new landing or service sections per week',
+          'Core Web Vitals & asset speed optimization',
+          'Contact, booking & CRM form integrations',
+          'Cross-device QA across desktop & mobile',
         ],
       },
       {
         minHours: 15,
         maxHours: 19,
-        paceLabel: 'Rapid Buildout',
+        summary: 'Active funnel & page building',
         items: [
-          '2 custom pages or feature modules per week',
-          'Full UI/UX redesign of key service/product flows',
-          'CRM, email & analytics tag integrations',
-          'A/B layout improvements for higher bookings',
+          '1 complete custom landing page per week',
+          'WordPress, Wix, Shopify, or Next.js feature work',
+          'Analytics, pixel & event tracking setup',
+          'A/B layout improvements for higher conversion',
         ],
       },
       {
         minHours: 20,
         maxHours: 29,
-        paceLabel: 'Full-Stack Engineering',
+        summary: 'Full site build & iteration',
         items: [
-          'Complete multi-page site build or platform migration',
-          'Custom interactive tools, filters & quote calculators',
-          'Sub-second edge caching & strict QA testing',
-          'Automated lead routing & webhook pipelines',
+          '2+ custom designed & coded pages per week',
+          'Custom UI interactions & responsive components',
+          'Checkout, cart & lead-flow optimization',
+          'Weekly staging previews & QA testing',
         ],
       },
       {
         minHours: 30,
         maxHours: 40,
-        paceLabel: 'Dedicated Web Pod',
+        summary: 'Dedicated web engineering',
         items: [
-          'Full-time frontend + backend development sprint',
-          'Custom web apps, portals & bespoke animations',
-          'Continuous CRO testing & same-day deployments',
-          '100% client-owned clean codebase & documentation',
+          'Full website redesigns & custom web apps',
+          'API integrations, portals & dynamic CMS',
+          'Continuous speed, accessibility & SEO checks',
+          'Priority turnaround on launches & campaigns',
         ],
       },
     ],
   },
   {
     id: 'email-marketing',
-    index: '04',
     name: 'Email Marketing',
-    tagline: 'Clean email campaigns and automated follow-ups that bring buyers back.',
-    icon: <Mail className="w-5 h-5 text-[#C8FF32]" />,
+    roleLabel: 'Campaigns, Flows & Retention',
+    tagline:
+      'Thoughtful newsletters and automated welcome or cart-recovery sequences that bring past visitors and buyers back.',
+    minHours: 5,
+    maxHours: 40,
+    presets: [5, 10, 15, 20, 30, 40],
+    icon: <Mail className="w-5 h-5" />,
     tiers: [
       {
         minHours: 5,
         maxHours: 9,
-        paceLabel: 'Essential Campaigns',
+        summary: 'Weekly newsletter cadence',
         items: [
-          '1 targeted email campaign written & sent/week',
-          'Mobile-friendly branded template design',
-          'Subject line & preview text optimization',
-          'Basic list hygiene & bounce cleanup',
+          '1 designed & written email campaign per week',
+          'Subject line & preview text testing',
+          'Basic list hygiene & unsubscribe cleanup',
+          'Send scheduling & open/click summary',
         ],
       },
       {
         minHours: 10,
         maxHours: 14,
-        paceLabel: 'Campaigns + Flows',
+        summary: 'Campaigns + core automations',
         items: [
-          '2 segmented email campaigns per week',
-          '1 automated flow setup (Welcome or Cart Recovery)',
-          'A/B subject line & send-time split testing',
-          'Audience segmentation by buyer interest',
+          '2 targeted email campaigns per week',
+          'Welcome or abandoned-cart flow setup & tuning',
+          'Audience segmentation by engagement',
+          'SPF, DKIM & DMARC deliverability checks',
         ],
       },
       {
         minHours: 15,
         maxHours: 19,
-        paceLabel: 'Lifecycle Automation',
+        summary: 'Lifecycle retention engine',
         items: [
-          '3 targeted campaigns per week',
-          'Welcome, Browse, Cart & Post-Purchase flows',
-          'Reusable custom email design blocks',
-          'SPF, DKIM & DMARC inbox deliverability care',
+          '3 segmented email campaigns per week',
+          'Multi-step welcome, nurture & win-back flows',
+          'Custom Klaviyo, Mailchimp, or HubSpot templates',
+          'Pop-up & lead-magnet opt-in optimization',
         ],
       },
       {
         minHours: 20,
         maxHours: 29,
-        paceLabel: 'Retention Engine',
+        summary: 'Full CRM & A/B testing',
         items: [
-          '4+ personalized campaigns per week',
-          'VIP loyalty & win-back automation sequences',
-          'High-converting site pop-ups & opt-in testing',
-          'Full Klaviyo / Mailchimp revenue attribution',
+          '4+ tailored campaigns per week across segments',
+          'Full customer lifecycle flows (post-purchase & VIP)',
+          'Continuous A/B testing on copy, offers & timing',
+          'Revenue-per-recipient & retention reporting',
         ],
       },
       {
         minHours: 30,
         maxHours: 40,
-        paceLabel: 'Full Retention Team',
+        summary: 'Dedicated retention department',
         items: [
-          'Daily behavior-triggered & segmented sends',
-          'Advanced predictive churn & LTV optimization',
-          'Custom editorial email graphics & continuous A/B tests',
-          'Weekly retention revenue & deliverability audits',
+          'Daily segmented email & SMS calendar execution',
+          'Behavioral triggers synced with store or CRM',
+          'Dedicated inbox placement & domain reputation care',
+          'Full-funnel retention experiments every week',
         ],
       },
     ],
   },
   {
     id: 'ads',
-    index: '05',
     name: 'Paid Ads (Google & Meta)',
-    tagline: 'Targeted Google, Instagram & Facebook ads managed with 0% ad spend markup.',
-    icon: <Target className="w-5 h-5 text-[#C8FF32]" />,
+    roleLabel: 'Search, Shopping & Paid Social',
+    tagline:
+      'Disciplined ad testing, clean tracking, and weekly creative refreshes focused on real leads and sales—not wasted clicks.',
+    minHours: 5,
+    maxHours: 40,
+    presets: [5, 10, 15, 20, 30, 40],
+    icon: <Target className="w-5 h-5" />,
     tiers: [
       {
         minHours: 5,
         maxHours: 9,
-        paceLabel: 'Focused Ad Care',
+        summary: 'Focused campaign management',
         items: [
-          '1 active campaign managed & optimized/week',
-          '2 fresh ad copy & headline variations/week',
-          'Daily bid & wasted-spend checks',
-          'Conversion pixel & basic event check',
+          'Campaign management on Google or Meta Ads',
+          'Weekly search-term & negative keyword cleanup',
+          '2 fresh ad copy or static creative variations/wk',
+          'Conversion pixel & lead tracking checks',
         ],
       },
       {
         minHours: 10,
         maxHours: 14,
-        paceLabel: 'Growth Acquisition',
+        summary: 'Active creative & bid testing',
         items: [
-          'Google & Meta Ads managed side-by-side',
-          '4 fresh ad creative & hook tests per week',
-          'Negative keyword harvesting & audience tuning',
-          'Landing page alignment recommendations',
+          'Google Search + Meta retargeting management',
+          '4–5 new ad creatives or video hooks per week',
+          'Audience & placement pruning to cut wasted spend',
+          'Weekly CPA, ROAS & lead-quality check-in',
         ],
       },
       {
         minHours: 15,
         maxHours: 19,
-        paceLabel: 'Creative + CAPI Scale',
+        summary: 'Multi-channel acquisition',
         items: [
-          '6–8 static & short video ad variations per week',
-          'Server-side Conversions API (CAPI) & GA4 setup',
-          'Warm retargeting funnel build & monitoring',
-          'Weekly ROAS & cost-per-lead optimization',
+          'Google, Meta & Microsoft Ads scaling together',
+          '6–8 static & short-form video ad variants/week',
+          'Landing page alignment & offer testing',
+          'Server-side CAPI & enhanced conversion setup',
         ],
       },
       {
         minHours: 20,
         maxHours: 29,
-        paceLabel: 'Multi-Channel Scaling',
+        summary: 'High-velocity paid growth',
         items: [
-          'Google Search, Shopping, Meta & YouTube Ads',
-          '10+ weekly ad creative & copy iterations',
-          'Lookalike & intent audience split testing',
-          'Live blended ROAS & profit-margin bid control',
+          'Full-funnel prospecting, retargeting & Shopping',
+          '10+ fresh ad creatives & hook variations/week',
+          'Daily bid, budget & pacing optimization',
+          'Dedicated funnel & creative fatigue monitoring',
         ],
       },
       {
         minHours: 30,
         maxHours: 40,
-        paceLabel: 'Dedicated Ad Squad',
+        summary: 'Dedicated media buying pod',
         items: [
-          'Full-scale omnichannel acquisition & budget scaling',
-          'Daily creative fatigue monitoring & refreshes',
-          'Dedicated landing page CRO coordination',
-          'Real-time revenue dashboard & weekly partner calls',
+          'Aggressive multi-platform scaling & testing',
+          '15+ weekly ad variations (video, UGC & static)',
+          'Daily creative swaps & granular ROAS tuning',
+          'Custom attribution & executive weekly reporting',
+        ],
+      },
+    ],
+  },
+  {
+    id: '360-growth',
+    name: '360° Full-Service (All Works)',
+    roleLabel: 'Social + SEO + Web + Email + Ads Together',
+    tagline:
+      'One coordinated team handling all five channels under one roof—so your website, ads, SEO, social, and email actually reinforce each other. Starts at 15 hours/week.',
+    minHours: 15,
+    maxHours: 60,
+    presets: [15, 20, 30, 40, 50, 60],
+    isFlagship: true,
+    icon: <Layers className="w-5 h-5" />,
+    tiers: [
+      {
+        minHours: 15,
+        maxHours: 19,
+        summary: 'Essential 360° coordination',
+        items: [
+          'Social: 2 branded posts + 1 Reel & scheduling/week',
+          'SEO: Keyword tracking, 2 page updates & GBP care',
+          'Website: Weekly page edits, speed & form upkeep',
+          'Email: 1 targeted campaign/week + list hygiene',
+          'Ads: Google or Meta campaign monitoring & tweaks',
+          '1 unified weekly progress summary across all 5',
+        ],
+      },
+      {
+        minHours: 20,
+        maxHours: 29,
+        summary: 'Balanced multi-channel growth',
+        items: [
+          'Social: 4 posts + 2 Reels/week & comment care',
+          'SEO: 1 SEO article/week + local Map Pack growth',
+          'Website: New landing sections & conversion fixes',
+          'Email: 2 campaigns/week + welcome/cart flow',
+          'Ads: Google + Meta retargeting & 4 creatives/week',
+          'Bi-weekly strategy sync with your account lead',
+        ],
+      },
+      {
+        minHours: 30,
+        maxHours: 39,
+        summary: 'Full-funnel momentum',
+        items: [
+          'Social: 5–6 posts + 3 Reels + daily DM replies',
+          'SEO: 2 SEO guides + schema & backlink outreach',
+          'Website: 1 custom landing page/week + A/B tests',
+          'Email: 3 segmented emails/week + lifecycle flows',
+          'Ads: Multi-channel scaling + 6–8 ad variants/week',
+          'Unified tracking across clicks, leads & revenue',
+        ],
+      },
+      {
+        minHours: 40,
+        maxHours: 49,
+        summary: 'Dedicated growth department',
+        items: [
+          'Social: Daily posting + 4–5 Reels & UGC briefs',
+          'SEO: 3 authority guides/week + AEO/GEO structuring',
+          'Website: 2+ custom pages/week & CRO sprints',
+          'Email: 4 campaigns/week + full retention flows',
+          'Ads: Daily bid tuning + 10+ fresh creatives/week',
+          'Weekly live call & transparent KPI dashboard',
+        ],
+      },
+      {
+        minHours: 50,
+        maxHours: 60,
+        summary: 'All-in flagship 360° pod',
+        items: [
+          'Social: Daily multi-platform + 6–8 Reels & outreach',
+          'SEO: 4–5 pages/week + digital PR & technical SEO',
+          'Website: Full custom engineering & rapid launches',
+          'Email: Daily CRM & SMS retention experiments',
+          'Ads: Aggressive scaling + 15+ creatives/week',
+          'Priority Slack/WhatsApp line with senior leads',
         ],
       },
     ],
@@ -363,112 +461,127 @@ const SERVICES_CONFIG: ServicePricingConfig[] = [
 
 function getTierForHours(service: ServicePricingConfig, hours: number): DeliverableTier {
   return (
-    service.tiers.find((t) => hours >= t.minHours && hours <= t.maxHours) ||
+    service.tiers.find((tier) => hours >= tier.minHours && hours <= tier.maxHours) ??
     service.tiers[service.tiers.length - 1]
   );
 }
 
 export function PricingExperience() {
-  const [hoursByService, setHoursByService] = useState<Record<string, number>>({
-    'social-media': 5,
-    seo: 5,
-    'web-development': 5,
-    'email-marketing': 5,
-    ads: 5,
-  });
+  const [hoursByService, setHoursByService] = useState<Record<string, number>>(() =>
+    Object.fromEntries(SERVICES_CONFIG.map((service) => [service.id, service.minHours]))
+  );
 
-  const updateHours = (serviceId: string, nextVal: number) => {
-    const clamped = Math.max(MIN_HOURS, Math.min(MAX_HOURS, Math.round(nextVal)));
-    setHoursByService((prev) => ({ ...prev, [serviceId]: clamped }));
+  const updateHours = (service: ServicePricingConfig, nextHours: number) => {
+    const clamped = Math.max(service.minHours, Math.min(service.maxHours, nextHours));
+    setHoursByService((prev) => ({ ...prev, [service.id]: clamped }));
   };
 
   return (
-    <main className="bg-[#0B0B0B] text-white select-none overflow-hidden">
+    <main className="min-h-screen bg-[#F6F3EC] text-[#18181B]">
       {/* =====================================================================
-          1. HERO SECTION — CLEAN, DETAILED 7-DAY FREE TRIAL BANNER
+          1. 7-DAY FREE TRIAL HERO BANNER (DEEP INK SLATE + WARM CREAM STUDIO)
           ===================================================================== */}
-      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 bg-[#050505] border-b border-white/[0.09] overflow-hidden">
-        <MetallicEnvironment />
+      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 bg-[#11151C] text-[#F9F7F2] overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-40"
+          style={{
+            background:
+              'radial-gradient(circle at 18% 18%, rgba(232, 155, 76, 0.16), transparent 45%), radial-gradient(circle at 85% 75%, rgba(20, 83, 59, 0.25), transparent 50%)',
+          }}
+        />
 
         <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="rounded-[28px] bg-[#121212]/95 border border-white/[0.12] p-7 sm:p-12 lg:p-14 shadow-[0_28px_80px_rgba(0,0,0,0.65)] relative overflow-hidden">
-            {/* Subtle top accent line */}
-            <div
-              aria-hidden="true"
-              className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#C8FF32] to-transparent opacity-70"
-            />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Column: Clean Editorial Trial Pitch */}
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2.5 text-xs font-sans font-semibold tracking-wide text-[#E89B4C] mb-5">
+                <span className="w-2 h-2 rounded-full bg-[#E89B4C]" />
+                7-Day Free Trial · No Credit Card Required
+              </p>
 
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1B1B1B] border border-[#C8FF32]/35 text-[11px] font-grotesk font-bold uppercase tracking-[0.2em] text-[#C8FF32] mb-6">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>7 DAYS FREE TRIAL · ZERO COMMITMENT</span>
-              </div>
-
-              <h1 className="font-display font-extrabold text-white tracking-[-0.03em] leading-[1.04] text-[clamp(2.35rem,4.8vw,4.35rem)] mb-5">
-                Try Us Free for{' '}
-                <span className="text-[#C8FF32]">7 Days.</span>
-                <span className="block text-white/90 text-[clamp(1.6rem,3vw,2.6rem)] font-bold mt-2">
-                  See our creative thinking &amp; work quality first.
+              <h1 className="font-display font-bold tracking-[-0.03em] text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] text-[#F9F7F2] mb-5">
+                Try us free for 7 days.
+                <span className="block text-[#E89B4C] mt-1">
+                  Judge the work yourself.
                 </span>
               </h1>
 
-              <p className="font-sans text-base sm:text-lg text-[#A1A1A1] leading-relaxed max-w-2xl mb-8">
-                Before you spend a single dollar, our team works on your real brand for 7 days—sharing custom concepts, strategy, and sample deliverables so you can judge our quality firsthand.
+              <p className="font-sans text-base sm:text-lg text-[#C9C5BC] max-w-xl leading-relaxed mb-8">
+                Before you commit to any weekly plan, our team spends 7 days working on your actual business—creating real ad concepts, social posts, SEO fixes, or page improvements so you see our thinking firsthand.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505] font-sans font-semibold text-sm sm:text-[15px] transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#E89B4C] hover:bg-[#F0AA60] text-[#11151C] font-sans font-semibold text-sm sm:text-[15px] transition-all"
                 >
                   <span>Start Your 7-Day Free Trial</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="#weekly-calculator"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-transparent hover:bg-white/[0.04] text-white border border-white/15 hover:border-[#C8FF32]/60 font-sans font-medium text-sm sm:text-[15px] transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#F9F7F2]/20 hover:border-[#F9F7F2]/45 text-[#F9F7F2] font-sans font-medium text-sm sm:text-[15px] transition-colors"
                 >
-                  <span>Customize Weekly Hours ↓</span>
+                  <span>Build Your Weekly Hours</span>
                 </a>
               </div>
             </div>
 
-            {/* Clean 3-Point Trial Details Strip */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-8 border-t border-white/[0.09]">
-              <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#C8FF32]">
-                  01 · REAL SAMPLE WORK
-                </span>
-                <h2 className="font-display font-bold text-base text-white">
-                  Tailored to your business
-                </h2>
-                <p className="text-xs sm:text-sm text-[#A1A1A1] leading-relaxed">
-                  No generic mockups—we produce real ad hooks, SEO fixes, or page designs for your brand.
-                </p>
-              </div>
+            {/* Right Column: Humanized 7-Day Trial Timeline Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#FAF8F3] text-[#18181B] p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.32)] border border-[#E5DFD3]">
+                <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E5DFD3]">
+                  <h2 className="font-display font-bold text-lg text-[#18181B]">
+                    What happens in your 7-day trial
+                  </h2>
+                  <span className="px-2.5 py-1 rounded-full bg-[#0F5132]/10 text-[#0F5132] font-sans font-semibold text-xs shrink-0">
+                    $0 upfront
+                  </span>
+                </div>
 
-              <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#C8FF32]">
-                  02 · FLAT $10 / HOUR AFTER
-                </span>
-                <h2 className="font-display font-bold text-base text-white">
-                  Simple, transparent pricing
-                </h2>
-                <p className="text-xs sm:text-sm text-[#A1A1A1] leading-relaxed">
-                  Start with just 5 hours a week ($50/wk) and scale hours up or down whenever you want.
-                </p>
-              </div>
+                <div className="space-y-5">
+                  <div className="flex items-start gap-3.5">
+                    <span className="w-7 h-7 rounded-full bg-[#11151C] text-[#F9F7F2] font-sans font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      1
+                    </span>
+                    <div>
+                      <h3 className="font-sans font-semibold text-sm text-[#18181B]">
+                        Days 1–2 · Brand &amp; Channel Audit
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#57534E] leading-relaxed mt-0.5">
+                        We review your website, competitors, and current marketing to spot the fastest wins.
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#C8FF32]">
-                  03 · ZERO LOCK-IN
-                </span>
-                <h2 className="font-display font-bold text-base text-white">
-                  Keep everything we create
-                </h2>
-                <p className="text-xs sm:text-sm text-[#A1A1A1] leading-relaxed">
-                  If we are not the right fit after 7 days, you walk away owing nothing and keep all ideas.
-                </p>
+                  <div className="flex items-start gap-3.5">
+                    <span className="w-7 h-7 rounded-full bg-[#0F5132] text-[#F9F7F2] font-sans font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      2
+                    </span>
+                    <div>
+                      <h3 className="font-sans font-semibold text-sm text-[#18181B]">
+                        Days 3–5 · Real Creative &amp; Strategy
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#57534E] leading-relaxed mt-0.5">
+                        We produce real sample posts, ad hooks, SEO edits, or page layouts tailored to you.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <span className="w-7 h-7 rounded-full bg-[#E89B4C] text-[#11151C] font-sans font-semibold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      3
+                    </span>
+                    <div>
+                      <h3 className="font-sans font-semibold text-sm text-[#18181B]">
+                        Days 6–7 · Walk-Through &amp; Your Choice
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#57534E] leading-relaxed mt-0.5">
+                        Continue at $10/hour only if you love the quality. If not, keep all ideas—zero charge.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -476,149 +589,228 @@ export function PricingExperience() {
       </section>
 
       {/* =====================================================================
-          2. INTERACTIVE PER-SERVICE WEEKLY HOURS CALCULATOR (WHITE CANVAS)
+          2. INTERACTIVE WEEKLY HOURS CONFIGURATOR (WARM PAPER STUDIO CANVAS)
           ===================================================================== */}
       <section
         id="weekly-calculator"
-        className="relative py-20 sm:py-28 bg-[#FFFFFF] text-[#0B0B0B] border-b border-black/[0.08] overflow-hidden"
+        className="py-16 sm:py-24 bg-[#F6F3EC] text-[#18181B]"
       >
-        <WhiteDotPattern />
-
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
-          {/* Section Heading */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 bg-[#0B0B0B] ring-2 ring-[#C8FF32]" aria-hidden="true" />
-                <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.22em] text-[#52525B]">
-                  FLEXIBLE WEEKLY HOURS · $10 / HOUR
-                </span>
-              </div>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0B0B0B] text-3xl sm:text-5xl leading-[1.08]">
-                Choose your weekly{' '}
-                <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
-                  hours &amp; output.
-                </span>
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+          {/* Editorial Section Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#0F5132] mb-2.5">
+                Transparent Hourly Pricing · $10 / Hour
+              </p>
+              <h2 className="font-display font-bold tracking-[-0.025em] text-3xl sm:text-4xl lg:text-[42px] leading-[1.1] text-[#18181B]">
+                Pick a service, choose your weekly hours, and see what we deliver.
               </h2>
             </div>
 
-            <p className="font-sans text-sm sm:text-base text-[#52525B] max-w-md leading-relaxed">
-              Every service starts at <strong>5 hours/week ($50/week)</strong>. Slide or toggle more hours on the left to see exactly how much more we create for you each week.
+            <p className="font-sans text-sm sm:text-[15px] text-[#57534E] max-w-md leading-relaxed">
+              Individual services start at <strong className="text-[#18181B]">5 hours/week ($50/wk)</strong>. Want everything handled together? Scroll to our <strong className="text-[#0F5132]">360° Full-Service</strong> plan starting at <strong className="text-[#18181B]">15 hours/week</strong>.
             </p>
           </div>
 
-          {/* 5 Interactive Service Blocks */}
-          <div className="space-y-8">
+          {/* Quick Jump Bar */}
+          <div className="flex flex-wrap gap-2 mb-10 sm:mb-12 pb-6 border-b border-[#E2DDD3]">
+            {SERVICES_CONFIG.map((service) => (
+              <a
+                key={service.id}
+                href={`#pricing-${service.id}`}
+                className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-sans font-medium transition-colors border ${
+                  service.isFlagship
+                    ? 'bg-[#102A20] text-[#F9F7F2] border-[#102A20] hover:bg-[#173B2D]'
+                    : 'bg-white text-[#27272A] border-[#DED8CE] hover:border-[#0F5132] hover:text-[#0F5132]'
+                }`}
+              >
+                {service.name}
+                {service.isFlagship ? ' (15h min)' : ''}
+              </a>
+            ))}
+          </div>
+
+          {/* 6 Service Configurator Sections (5 Individual + 360° All Works) */}
+          <div className="space-y-8 sm:space-y-10">
             {SERVICES_CONFIG.map((service) => {
-              const hours = hoursByService[service.id] ?? MIN_HOURS;
+              const hours = hoursByService[service.id] ?? service.minHours;
               const weeklyPrice = hours * HOURLY_RATE;
               const monthlyEstimate = weeklyPrice * 4;
               const activeTier = getTierForHours(service, hours);
-              const progressPct = ((hours - MIN_HOURS) / (MAX_HOURS - MIN_HOURS)) * 100;
+              const progressPct =
+                ((hours - service.minHours) / (service.maxHours - service.minHours)) * 100;
+              const isFlagship = Boolean(service.isFlagship);
 
               return (
                 <article
                   key={service.id}
                   id={`pricing-${service.id}`}
-                  className="rounded-[24px] bg-[#141414] text-white border border-black/15 shadow-[0_20px_56px_rgba(0,0,0,0.14)] overflow-hidden"
+                  className={`rounded-2xl overflow-hidden border transition-shadow ${
+                    isFlagship
+                      ? 'bg-[#102A20] text-[#F9F7F2] border-[#1D4636] shadow-[0_24px_60px_rgba(16,42,32,0.22)]'
+                      : 'bg-white text-[#18181B] border-[#E4DFD5] shadow-[0_10px_34px_rgba(24,24,27,0.05)]'
+                  }`}
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
-                    {/* LEFT SIDE: Hour Toggle & Controls */}
-                    <div className="lg:col-span-5 p-6 sm:p-8 lg:p-9 bg-[#101010] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between gap-7">
+                    {/* LEFT SIDE: Hours Toggle, Slider & Presets */}
+                    <div
+                      className={`lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-7 border-b lg:border-b-0 lg:border-r ${
+                        isFlagship
+                          ? 'bg-[#0C2119] border-white/10'
+                          : 'bg-[#FAF8F4] border-[#E8E3DA]'
+                      }`}
+                    >
                       <div>
                         <div className="flex items-center justify-between gap-3 mb-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#1D1D1D] border border-white/10 flex items-center justify-center shrink-0">
+                            <div
+                              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                                isFlagship
+                                  ? 'bg-[#E89B4C]/15 text-[#E89B4C]'
+                                  : 'bg-[#0F5132]/10 text-[#0F5132]'
+                              }`}
+                            >
                               {service.icon}
                             </div>
-                            <span className="font-mono text-xs text-[#777777]">
-                              {service.index} / SERVICE
+                            <span
+                              className={`text-xs font-sans font-medium ${
+                                isFlagship ? 'text-[#B5CFC3]' : 'text-[#6B665E]'
+                              }`}
+                            >
+                              {service.roleLabel}
                             </span>
                           </div>
-                          <span className="px-2.5 py-1 rounded-full bg-[#1C1C1C] border border-[#C8FF32]/30 text-[11px] font-mono font-semibold text-[#C8FF32]">
+
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-xs font-sans font-semibold shrink-0 ${
+                              isFlagship
+                                ? 'bg-[#E89B4C]/15 text-[#E89B4C]'
+                                : 'bg-[#0F5132]/10 text-[#0F5132]'
+                            }`}
+                          >
                             $10 / hr
                           </span>
                         </div>
 
-                        <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight mb-2">
+                        <h3
+                          className={`font-display font-bold text-2xl sm:text-[28px] tracking-tight mb-2 ${
+                            isFlagship ? 'text-[#F9F7F2]' : 'text-[#18181B]'
+                          }`}
+                        >
                           {service.name}
                         </h3>
-                        <p className="font-sans text-sm text-[#A1A1A1] leading-relaxed">
+                        <p
+                          className={`font-sans text-sm leading-relaxed ${
+                            isFlagship ? 'text-[#C8DCD3]' : 'text-[#57534E]'
+                          }`}
+                        >
                           {service.tagline}
                         </p>
                       </div>
 
-                      {/* Hour Selector Controls */}
+                      {/* Weekly Hours Controls */}
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
                           <label
                             htmlFor={`slider-${service.id}`}
-                            className="text-xs font-grotesk font-bold uppercase tracking-wider text-[#D4D4D4]"
+                            className={`text-xs font-sans font-semibold uppercase tracking-wider ${
+                              isFlagship ? 'text-[#D6E6DF]' : 'text-[#44403C]'
+                            }`}
                           >
-                            Weekly Hours
+                            Hours per week
                           </label>
 
-                          <div className="inline-flex items-center gap-2 bg-[#1A1A1A] border border-white/10 rounded-full p-1">
+                          <div
+                            className={`inline-flex items-center gap-1.5 rounded-full p-1 border ${
+                              isFlagship
+                                ? 'bg-[#153528] border-white/15'
+                                : 'bg-white border-[#DED8CE]'
+                            }`}
+                          >
                             <button
                               type="button"
-                              onClick={() => updateHours(service.id, hours - 1)}
-                              disabled={hours <= MIN_HOURS}
+                              onClick={() => updateHours(service, hours - 1)}
+                              disabled={hours <= service.minHours}
                               aria-label={`Decrease ${service.name} weekly hours`}
-                              className="w-8 h-8 rounded-full bg-[#242424] hover:bg-[#323232] disabled:opacity-35 flex items-center justify-center text-white transition-colors"
+                              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors disabled:opacity-35 ${
+                                isFlagship
+                                  ? 'hover:bg-white/10 text-[#F9F7F2]'
+                                  : 'hover:bg-[#F2EFE8] text-[#18181B]'
+                              }`}
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
-                            <span className="min-w-[74px] text-center font-display font-extrabold text-sm text-[#C8FF32]">
+                            <span
+                              className={`min-w-[74px] text-center font-display font-bold text-sm ${
+                                isFlagship ? 'text-[#E89B4C]' : 'text-[#0F5132]'
+                              }`}
+                            >
                               {hours} hrs/wk
                             </span>
                             <button
                               type="button"
-                              onClick={() => updateHours(service.id, hours + 1)}
-                              disabled={hours >= MAX_HOURS}
+                              onClick={() => updateHours(service, hours + 1)}
+                              disabled={hours >= service.maxHours}
                               aria-label={`Increase ${service.name} weekly hours`}
-                              className="w-8 h-8 rounded-full bg-[#242424] hover:bg-[#323232] disabled:opacity-35 flex items-center justify-center text-white transition-colors"
+                              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors disabled:opacity-35 ${
+                                isFlagship
+                                  ? 'hover:bg-white/10 text-[#F9F7F2]'
+                                  : 'hover:bg-[#F2EFE8] text-[#18181B]'
+                              }`}
                             >
                               <Plus className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         </div>
 
-                        {/* Smooth Range Slider */}
+                        {/* Range Slider */}
                         <div className="space-y-2">
                           <input
                             id={`slider-${service.id}`}
                             type="range"
-                            min={MIN_HOURS}
-                            max={MAX_HOURS}
+                            min={service.minHours}
+                            max={service.maxHours}
                             step={1}
                             value={hours}
-                            onChange={(e) => updateHours(service.id, Number(e.target.value))}
+                            onChange={(e) => updateHours(service, Number(e.target.value))}
                             aria-label={`${service.name} weekly hours slider`}
-                            className="w-full h-2 rounded-full appearance-none cursor-pointer accent-[#C8FF32]"
+                            className={`w-full h-2 rounded-full appearance-none cursor-pointer ${
+                              isFlagship ? 'accent-[#E89B4C]' : 'accent-[#0F5132]'
+                            }`}
                             style={{
-                              background: `linear-gradient(to right, #C8FF32 0%, #C8FF32 ${progressPct}%, #27272A ${progressPct}%, #27272A 100%)`,
+                              background: isFlagship
+                                ? `linear-gradient(to right, #E89B4C 0%, #E89B4C ${progressPct}%, rgba(255,255,255,0.16) ${progressPct}%, rgba(255,255,255,0.16) 100%)`
+                                : `linear-gradient(to right, #0F5132 0%, #0F5132 ${progressPct}%, #E2DDD3 ${progressPct}%, #E2DDD3 100%)`,
                             }}
                           />
-                          <div className="flex justify-between text-[10.5px] font-mono text-[#777777]">
-                            <span>5 hrs min</span>
-                            <span>20 hrs</span>
-                            <span>40 hrs max</span>
+                          <div
+                            className={`flex justify-between text-[11px] font-sans ${
+                              isFlagship ? 'text-[#A6C2B5]' : 'text-[#78716C]'
+                            }`}
+                          >
+                            <span>{service.minHours} hrs minimum</span>
+                            <span>{Math.round((service.minHours + service.maxHours) / 2)} hrs</span>
+                            <span>{service.maxHours} hrs max</span>
                           </div>
                         </div>
 
-                        {/* Quick Hour Preset Pills */}
+                        {/* Preset Pills */}
                         <div className="flex flex-wrap gap-1.5 pt-1">
-                          {HOUR_PRESETS.map((preset) => {
+                          {service.presets.map((preset) => {
                             const active = hours === preset;
                             return (
                               <button
                                 key={preset}
                                 type="button"
-                                onClick={() => updateHours(service.id, preset)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all border ${
+                                onClick={() => updateHours(service, preset)}
+                                className={`px-3 py-1.5 rounded-lg text-xs font-sans font-semibold transition-all border ${
                                   active
-                                    ? 'bg-[#C8FF32] text-[#050505] border-[#C8FF32]'
-                                    : 'bg-[#1A1A1A] text-[#A1A1A1] border-white/10 hover:text-white hover:border-white/25'
+                                    ? isFlagship
+                                      ? 'bg-[#E89B4C] text-[#11151C] border-[#E89B4C]'
+                                      : 'bg-[#0F5132] text-white border-[#0F5132]'
+                                    : isFlagship
+                                    ? 'bg-[#153528] text-[#D2E4DB] border-white/15 hover:border-white/35'
+                                    : 'bg-white text-[#57534E] border-[#DED8CE] hover:border-[#0F5132] hover:text-[#18181B]'
                                 }`}
                               >
                                 {preset}h
@@ -629,41 +821,81 @@ export function PricingExperience() {
                       </div>
                     </div>
 
-                    {/* RIGHT SIDE: Dynamic Deliverables + Price Calculation */}
+                    {/* RIGHT SIDE: Dynamic Deliverables & Weekly / Monthly Cost */}
                     <div className="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6">
-                      {/* Top Price & Tier Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+                      {/* Top Tier & Price Row */}
+                      <div
+                        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b ${
+                          isFlagship ? 'border-white/10' : 'border-[#ECE7DE]'
+                        }`}
+                      >
                         <div>
-                          <span className="inline-block px-2.5 py-1 rounded-md bg-[#C8FF32]/15 border border-[#C8FF32]/30 text-[11px] font-grotesk font-bold uppercase tracking-wider text-[#C8FF32] mb-2">
-                            {activeTier.paceLabel}
+                          <span
+                            className={`inline-block text-xs font-sans font-semibold mb-1 ${
+                              isFlagship ? 'text-[#E89B4C]' : 'text-[#0F5132]'
+                            }`}
+                          >
+                            {activeTier.summary}
                           </span>
-                          <p className="text-xs font-sans text-[#A1A1A1]">
-                            What we deliver in <strong className="text-white">{hours} hours / week</strong>:
+                          <p
+                            className={`text-sm font-sans ${
+                              isFlagship ? 'text-[#D0E2DA]' : 'text-[#57534E]'
+                            }`}
+                          >
+                            Included in{' '}
+                            <strong className={isFlagship ? 'text-white' : 'text-[#18181B]'}>
+                              {hours} hours / week
+                            </strong>
+                            :
                           </p>
                         </div>
 
                         <div className="sm:text-right">
                           <div className="flex items-baseline sm:justify-end gap-1.5">
-                            <span className="font-display font-extrabold text-3xl sm:text-4xl text-[#C8FF32] tracking-tight">
+                            <span
+                              className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
+                                isFlagship ? 'text-[#E89B4C]' : 'text-[#18181B]'
+                              }`}
+                            >
                               ${weeklyPrice}
                             </span>
-                            <span className="text-sm font-sans text-[#A1A1A1]">/ week</span>
+                            <span
+                              className={`text-sm font-sans ${
+                                isFlagship ? 'text-[#C8DCD3]' : 'text-[#57534E]'
+                              }`}
+                            >
+                              / week
+                            </span>
                           </div>
-                          <p className="text-[11px] font-mono text-[#777777] mt-0.5">
-                            ${HOURLY_RATE}/hr × {hours} hrs · ~${monthlyEstimate}/mo
+                          <p
+                            className={`text-xs font-sans mt-0.5 ${
+                              isFlagship ? 'text-[#A6C2B5]' : 'text-[#78716C]'
+                            }`}
+                          >
+                            ${HOURLY_RATE}/hr × {hours} hrs · approx. ${monthlyEstimate}/month
                           </p>
                         </div>
                       </div>
 
-                      {/* Dynamic Deliverables List */}
+                      {/* Deliverables Checklist */}
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         {activeTier.items.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 rounded-xl bg-[#0B0B0B] border border-white/[0.07] p-3.5 text-xs sm:text-[13px] text-[#EAEAEA] leading-snug"
+                            className={`flex items-start gap-2.5 rounded-xl p-3.5 text-xs sm:text-[13.5px] leading-snug border ${
+                              isFlagship
+                                ? 'bg-[#153528]/70 border-white/10 text-[#F3F0E8]'
+                                : 'bg-[#FAF8F4] border-[#ECE7DE] text-[#27272A]'
+                            }`}
                           >
-                            <span className="w-5 h-5 rounded-full bg-[#C8FF32]/15 text-[#C8FF32] flex items-center justify-center shrink-0 mt-0.5">
-                              <Check className="w-3 h-3 stroke-[2.75]" />
+                            <span
+                              className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                                isFlagship
+                                  ? 'bg-[#E89B4C]/20 text-[#E89B4C]'
+                                  : 'bg-[#0F5132]/12 text-[#0F5132]'
+                              }`}
+                            >
+                              <Check className="w-3 h-3 stroke-[2.5]" />
                             </span>
                             <span>{item}</span>
                           </li>
@@ -672,13 +904,21 @@ export function PricingExperience() {
 
                       {/* Bottom CTA */}
                       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <span className="text-xs font-sans text-[#777777]">
-                          Includes your 7-day free trial before any weekly billing starts.
+                        <span
+                          className={`text-xs font-sans ${
+                            isFlagship ? 'text-[#B5CFC3]' : 'text-[#78716C]'
+                          }`}
+                        >
+                          Starts with your 7-day free trial. Pause or adjust hours anytime.
                         </span>
 
                         <Link
                           href="/contact"
-                          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#C8FF32] hover:bg-[#D8FF65] text-[#050505] font-sans font-semibold text-xs sm:text-sm transition-all shrink-0"
+                          className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-sans font-semibold text-xs sm:text-sm transition-all shrink-0 ${
+                            isFlagship
+                              ? 'bg-[#E89B4C] hover:bg-[#F0AA60] text-[#11151C]'
+                              : 'bg-[#18181B] hover:bg-[#0F5132] text-white'
+                          }`}
                         >
                           <span>Start 7-Day Free Trial ({hours}h/wk)</span>
                           <ArrowRight className="w-3.5 h-3.5" />
