@@ -151,11 +151,11 @@ export function generateLocalEdgeAiReply(params: {
   }
 
   // 4. Pricing / Contract questions
-  if (/\b(price|prcing|pricing|cost|retainer|contract|lock|how much|kitna|fee|rate)\b/i.test(lower)) {
+  if (/\b(price|prcing|pricing|cost|retainer|contract|lock|how much|kitna|fee|rate|trial)\b/i.test(lower)) {
     const adminPricing = settings.pricingInfoOverride?.trim()
       ? `\n\n${settings.pricingInfoOverride.trim()}`
       : '';
-    return `LeadEdge pricing is **custom-tailored to your scope and goals** rather than rigid one-size-fits-all tiers:\n\n- **Fixed Monthly Retainers** — Clear deliverables with zero hidden fees\n- **Month-to-Month Flexibility** — No long-term lock-in contracts after launch\n- **0% Ad Spend Markup** — You pay Google and Meta directly${adminPricing}\n\nWant a custom estimate? Share your goals or request a free blueprint at [/contact](/contact).`;
+    return `Every LeadEdge plan starts with a **7-Day Free Trial** so you can see our creative thinking and work quality before paying anything.\n\nAfter your trial, pricing is a simple flat **$10/hour** (**₹850/hour**):\n- **Individual Services** (Social Media, SEO, Website Dev, Email Marketing, Paid Ads) — Start at **5 hours/week** ($50/wk or ₹4,250/wk)\n- **360° Full-Service (All Works)** — Starts at **15 hours/week** ($150/wk or ₹12,750/wk)\n- **Zero Lock-In** — Scale weekly hours up or down anytime${adminPricing}\n\nCustomize your weekly hours on [/pricing](/pricing) or book your trial at [/contact](/contact).`;
   }
 
   // 5. Broad overview questions -> concise summary + smart clarifying question

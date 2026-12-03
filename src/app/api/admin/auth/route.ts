@@ -55,23 +55,31 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Invalid administrator credentials.' }, { status: 401 });
   }
 
+  const isHttps =
+    req.nextUrl.protocol === 'https:' ||
+    req.headers.get('x-forwarded-proto') === 'https';
+
   const res = NextResponse.json({ ok: true, authorized: true });
   res.cookies.set(ADMIN_COOKIE_NAME, parsed.data.secret, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttps,
     path: '/',
     maxAge: 60 * 60 * 12,
   });
   return res;
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
+  const isHttps =
+    req.nextUrl.protocol === 'https:' ||
+    req.headers.get('x-forwarded-proto') === 'https';
+
   const res = NextResponse.json({ ok: true, authorized: false });
   res.cookies.set(ADMIN_COOKIE_NAME, '', {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttps,
     path: '/',
     maxAge: 0,
   });

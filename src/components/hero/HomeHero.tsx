@@ -28,10 +28,10 @@ export function HomeHero() {
             </div>
 
             {/* Primary Editorial Heading */}
-            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.02] mb-6 text-[clamp(2.75rem,5vw,4.9rem)]">
-              <span className="block text-white sm:whitespace-nowrap">Smart Marketing.</span>
+            <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.04] mb-6 text-[clamp(2.65rem,4.9vw,4.75rem)]">
+              <span className="block text-white sm:whitespace-nowrap">Grow Your Brand.</span>
               <span className="block text-white sm:whitespace-nowrap">
-                Real Business <span className="text-[#C8FF32]">Growth.</span>
+                Get More <span className="text-[#C8FF32]">Customers.</span>
               </span>
             </h1>
 
