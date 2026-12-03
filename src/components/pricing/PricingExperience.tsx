@@ -15,7 +15,20 @@ import {
   Target,
 } from 'lucide-react';
 
-const HOURLY_RATE = 10;
+type Currency = 'USD' | 'INR';
+
+const CURRENCY_CONFIG: Record<
+  Currency,
+  { symbol: string; hourlyRate: number; locale: string; shortLabel: string }
+> = {
+  USD: { symbol: '$', hourlyRate: 10, locale: 'en-US', shortLabel: 'USD ($)' },
+  INR: { symbol: '₹', hourlyRate: 850, locale: 'en-IN', shortLabel: 'INR (₹)' },
+};
+
+function formatMoney(amount: number, currency: Currency): string {
+  const cfg = CURRENCY_CONFIG[currency];
+  return `${cfg.symbol}${amount.toLocaleString(cfg.locale)}`;
+}
 
 interface DeliverableTier {
   minHours: number;
@@ -467,6 +480,9 @@ function getTierForHours(service: ServicePricingConfig, hours: number): Delivera
 }
 
 export function PricingExperience() {
+  const [currency, setCurrency] = useState<Currency>('USD');
+  const hourlyRate = CURRENCY_CONFIG[currency].hourlyRate;
+
   const [hoursByService, setHoursByService] = useState<Record<string, number>>(() =>
     Object.fromEntries(SERVICES_CONFIG.map((service) => [service.id, service.minHours]))
   );
@@ -494,10 +510,38 @@ export function PricingExperience() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Clean Editorial Trial Pitch */}
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2.5 text-xs font-sans font-semibold tracking-wide text-[#E89B4C] mb-5">
-                <span className="w-2 h-2 rounded-full bg-[#E89B4C]" />
-                7-Day Free Trial · No Credit Card Required
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <p className="inline-flex items-center gap-2.5 text-xs font-sans font-semibold tracking-wide text-[#E89B4C]">
+                  <span className="w-2 h-2 rounded-full bg-[#E89B4C]" />
+                  7-Day Free Trial · No Credit Card Required
+                </p>
+
+                {/* Currency Switcher (USD / INR) */}
+                <div
+                  role="group"
+                  aria-label="Select pricing currency"
+                  className="inline-flex items-center rounded-full bg-white/[0.07] border border-white/15 p-1"
+                >
+                  {(['USD', 'INR'] as const).map((code) => {
+                    const active = currency === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => setCurrency(code)}
+                        aria-pressed={active}
+                        className={`px-3 py-1 rounded-full text-xs font-sans font-semibold transition-all ${
+                          active
+                            ? 'bg-[#E89B4C] text-[#11151C]'
+                            : 'text-[#C9C5BC] hover:text-white'
+                        }`}
+                      >
+                        {CURRENCY_CONFIG[code].shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <h1 className="font-display font-bold tracking-[-0.03em] text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] text-[#F9F7F2] mb-5">
                 Try us free for 7 days.
@@ -535,7 +579,7 @@ export function PricingExperience() {
                     What happens in your 7-day trial
                   </h2>
                   <span className="px-2.5 py-1 rounded-full bg-[#0F5132]/10 text-[#0F5132] font-sans font-semibold text-xs shrink-0">
-                    $0 upfront
+                    {formatMoney(0, currency)} upfront
                   </span>
                 </div>
 
@@ -577,7 +621,7 @@ export function PricingExperience() {
                         Days 6–7 · Walk-Through &amp; Your Choice
                       </h3>
                       <p className="text-xs sm:text-[13px] text-[#57534E] leading-relaxed mt-0.5">
-                        Continue at $10/hour only if you love the quality. If not, keep all ideas—zero charge.
+                        Continue at {formatMoney(hourlyRate, currency)}/hour only if you love the quality. If not, keep all ideas—zero charge.
                       </p>
                     </div>
                   </div>
@@ -600,16 +644,42 @@ export function PricingExperience() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#0F5132] mb-2.5">
-                Transparent Hourly Pricing · $10 / Hour
+                Transparent Hourly Pricing · {formatMoney(hourlyRate, currency)} / Hour
               </p>
               <h2 className="font-display font-bold tracking-[-0.025em] text-3xl sm:text-4xl lg:text-[42px] leading-[1.1] text-[#18181B]">
                 Pick a service, choose your weekly hours, and see what we deliver.
               </h2>
             </div>
 
-            <p className="font-sans text-sm sm:text-[15px] text-[#57534E] max-w-md leading-relaxed">
-              Individual services start at <strong className="text-[#18181B]">5 hours/week ($50/wk)</strong>. Want everything handled together? Scroll to our <strong className="text-[#0F5132]">360° Full-Service</strong> plan starting at <strong className="text-[#18181B]">15 hours/week</strong>.
-            </p>
+            <div className="flex flex-col items-start lg:items-end gap-3.5 max-w-md">
+              <div
+                role="group"
+                aria-label="Switch pricing currency"
+                className="inline-flex items-center rounded-full bg-white border border-[#DED8CE] p-1 shadow-xs"
+              >
+                {(['USD', 'INR'] as const).map((code) => {
+                  const active = currency === code;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setCurrency(code)}
+                      aria-pressed={active}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-sans font-semibold transition-all ${
+                        active
+                          ? 'bg-[#0F5132] text-white'
+                          : 'text-[#57534E] hover:text-[#18181B]'
+                      }`}
+                    >
+                      {CURRENCY_CONFIG[code].shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="font-sans text-sm sm:text-[15px] text-[#57534E] lg:text-right leading-relaxed">
+                Individual services start at <strong className="text-[#18181B]">5 hours/week ({formatMoney(5 * hourlyRate, currency)}/wk)</strong>. Want everything handled together? Scroll to our <strong className="text-[#0F5132]">360° Full-Service</strong> plan starting at <strong className="text-[#18181B]">15 hours/week</strong>.
+              </p>
+            </div>
           </div>
 
           {/* Quick Jump Bar */}
@@ -634,7 +704,7 @@ export function PricingExperience() {
           <div className="space-y-8 sm:space-y-10">
             {SERVICES_CONFIG.map((service) => {
               const hours = hoursByService[service.id] ?? service.minHours;
-              const weeklyPrice = hours * HOURLY_RATE;
+              const weeklyPrice = hours * hourlyRate;
               const monthlyEstimate = weeklyPrice * 4;
               const activeTier = getTierForHours(service, hours);
               const progressPct =
@@ -688,7 +758,7 @@ export function PricingExperience() {
                                 : 'bg-[#0F5132]/10 text-[#0F5132]'
                             }`}
                           >
-                            $10 / hr
+                            {formatMoney(hourlyRate, currency)} / hr
                           </span>
                         </div>
 
@@ -857,7 +927,7 @@ export function PricingExperience() {
                                 isFlagship ? 'text-[#E89B4C]' : 'text-[#18181B]'
                               }`}
                             >
-                              ${weeklyPrice}
+                              {formatMoney(weeklyPrice, currency)}
                             </span>
                             <span
                               className={`text-sm font-sans ${
@@ -872,7 +942,7 @@ export function PricingExperience() {
                               isFlagship ? 'text-[#A6C2B5]' : 'text-[#78716C]'
                             }`}
                           >
-                            ${HOURLY_RATE}/hr × {hours} hrs · approx. ${monthlyEstimate}/month
+                            {formatMoney(hourlyRate, currency)}/hr × {hours} hrs · approx. {formatMoney(monthlyEstimate, currency)}/month
                           </p>
                         </div>
                       </div>
