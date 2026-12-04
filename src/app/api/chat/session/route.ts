@@ -13,10 +13,12 @@ import { getPublicProviderDiagnostics } from '@/lib/edge-ai/provider';
 
 const createSessionSchema = z
   .object({
-    sessionId: z.string().regex(/^[a-zA-Z0-9_-]{8,64}$/).optional(),
+    sessionId: z.string().optional(),
     reset: z.boolean().optional(),
   })
   .optional();
+
+const SESSION_ID_REGEX = /^[a-zA-Z0-9_-]{8,64}$/;
 
 const STARTER_SUGGESTIONS = [
   'How can LeadEdge help grow my business?',
@@ -54,7 +56,8 @@ export async function POST(req: NextRequest) {
   }
 
   const settings = await getSettings();
-  const requestedId = parsed.data?.sessionId;
+  const rawRequestedId = parsed.data?.sessionId;
+  const requestedId = rawRequestedId && SESSION_ID_REGEX.test(rawRequestedId) ? rawRequestedId : undefined;
   const reset = parsed.data?.reset === true;
   const cookieToken = extractSessionCookie(req);
 

@@ -120,7 +120,13 @@ export function FloatingChatWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sessionId: savedId, reset: forceReset }),
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        if (savedId && !forceReset) {
+          window.localStorage.removeItem(SESSION_STORAGE_KEY);
+          return initSession(true);
+        }
+        return null;
+      }
       const data = await res.json();
       if (!data.ok) return null;
 
