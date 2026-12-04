@@ -29,9 +29,9 @@ export function HomeHero() {
 
             {/* Primary Editorial Heading */}
             <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[1.04] mb-6 text-[clamp(2.65rem,4.9vw,4.75rem)]">
-              <span className="block text-white sm:whitespace-nowrap">Grow Your Brand.</span>
+              <span className="block text-white sm:whitespace-nowrap">Thoughtful Marketing</span>
               <span className="block text-white sm:whitespace-nowrap">
-                Get More <span className="text-[#C8FF32]">Customers.</span>
+                for Modern <span className="text-[#C8FF32]">Brands.</span>
               </span>
             </h1>
 

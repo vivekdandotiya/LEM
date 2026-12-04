@@ -46,6 +46,8 @@ export const MEGAMENU_COLUMNS: MegamenuColumn[] = [
     iconName: 'camera',
     items: [
       { label: 'SMM Growth', href: '/services/social-media/content-planning-platform-adaptation' },
+      { label: 'Instagram Growth', href: '/services/social-media/instagram-growth' },
+      { label: 'FB Growth', href: '/services/social-media/facebook-growth' },
       { label: 'Community Manager', href: '/services/social-media/community-engagement-inbox-care' },
       { label: 'Organic Growth', href: '/services/social-media/performance-tracking-monthly-adjustments' },
     ],

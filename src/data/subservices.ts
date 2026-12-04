@@ -946,6 +946,112 @@ export const SUBSERVICES: SubService[] = [
       { question: 'What metrics do you track?', answer: 'We track net audience growth, reach, post saves, profile visits, link clicks, and direct inquiry counts.' },
     ],
   },
+  {
+    slug: 'instagram-growth',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'Instagram Growth',
+    tagline: 'Consistent Reels, Carousels, and Profile Optimization Built for Real Reach',
+    badge: 'WHAT IS INSTAGRAM GROWTH?',
+    heroHeadline: 'Turn Your Instagram Profile Into a Consistent Discovery Channel.',
+    heroSubheadline:
+      'We plan, design, and publish scroll-stopping Reels, educational carousels, and daily Stories tailored to how the Instagram algorithm surfaces new accounts.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-02.mp4',
+      poster: '/videos/catalog/social-media/video-02-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-02-poster.webp',
+    statPill: {
+      label: 'Organic Reach Lift',
+      value: '3.4x Non-Follower Reach',
+    },
+    guideIntroduction:
+      'Sustainable Instagram growth comes from pairing high-retention Reels with save-worthy carousels and clear bio positioning so profile visitors know exactly what you offer.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Profile & Content Pillar Setup',
+        description: 'Optimizing your bio, highlights, and visual grid alongside repeatable weekly content pillars.',
+        deliverables: ['Instagram bio & link-in-bio overhaul', 'Reels & carousel pillar roadmap', 'Keyword-rich caption templates'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Reels Production & Organic Discovery',
+        description: 'Editing short-form vertical Reels with strong 3-second hooks, captions, and consistent posting cadence.',
+        deliverables: ['Edited Reels & cover graphics', 'Save-worthy carousel posts', 'Monthly reach & follower insights'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Non-Follower Reach', description: 'Reels structured for Instagram Explore and Reels feed discovery.' },
+      { title: 'Save & Share Focus', description: 'Carousels designed to earn saves, shares, and profile visits.' },
+    ],
+    review: {
+      clientName: 'Maya Chen',
+      clientRole: 'Founder',
+      company: 'Atelier Solis',
+      quote: 'Our Reels finally started reaching people outside our existing followers, and profile inquiries picked up within the first month.',
+      rating: '5.0 / 5.0',
+      metric: '3.4x Non-Follower Reach',
+      image: '/images/about/about-hero.webp',
+    },
+    faqs: [
+      { question: 'Do you handle both Reels and static carousels?', answer: 'Yes. We combine short-form Reels for new audience discovery with carousels and Stories to build trust and convert profile visitors.' },
+    ],
+  },
+  {
+    slug: 'facebook-growth',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'FB Growth',
+    tagline: 'Consistent Facebook Page Publishing, Community Groups, and Local Visibility',
+    badge: 'WHAT IS FACEBOOK GROWTH?',
+    heroHeadline: 'Keep Your Facebook Page Active, Trusted, and Visible to Local Buyers.',
+    heroSubheadline:
+      'We manage your Facebook Page content, native video posts, community engagement, and local shareability so your brand stays top-of-mind with ready buyers.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-03.mp4',
+      poster: '/videos/catalog/social-media/video-03-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-03-poster.webp',
+    statPill: {
+      label: 'Page Engagement',
+      value: '+240% Page Reach',
+    },
+    guideIntroduction:
+      'Facebook remains one of the strongest channels for local businesses, service brands, and community-driven products when paired with consistent native posts and fast Messenger replies.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Page Hygiene & Content Adaptation',
+        description: 'Cleaning up your Facebook Page details, call-to-action buttons, and native post formats.',
+        deliverables: ['Facebook Page & CTA audit', 'Native post & Reel formatting', 'Local community sharing plan'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Consistent Publishing & Messenger Care',
+        description: 'Regular weekly publishing, comment moderation, and timely Messenger inquiry routing.',
+        deliverables: ['Scheduled weekly posts & videos', 'Comment & Messenger moderation', 'Monthly page reach report'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Local & Community Reach', description: 'Shareable native posts built for Facebook feeds and local groups.' },
+      { title: 'Fast Messenger Replies', description: 'Prompt responses that turn page messages into booked calls.' },
+    ],
+    review: {
+      clientName: 'David Miller',
+      clientRole: 'Director',
+      company: 'Kestrel Home Services',
+      quote: 'Our Facebook Page went from inactive to generating steady weekly Messenger inquiries from local homeowners.',
+      rating: '5.0 / 5.0',
+      metric: '+240% Page Reach',
+      image: '/images/about/about-team-table.webp',
+    },
+    faqs: [
+      { question: 'Can you cross-post and adapt content from Instagram to Facebook?', answer: 'Yes. We adapt aspect ratios, captions, and links specifically for Facebook rather than blindly cross-posting.' },
+    ],
+  },
 
   // =========================================================================
   // 4. EMAIL MARKETING SERVICES — 4 CORE DISCIPLINES
@@ -1473,6 +1579,22 @@ export const SUBSERVICE_BEFORE_AFTER: Record<string, SubServiceBeforeAfter> = {
     beforePoints: ['Zero Pipeline Data', 'No Sprint Audits'],
     afterHeadline: 'Revenue-Linked Intelligence',
     afterPoints: ['Weekly Hook Pivots', '+165% Lead Share'],
+  },
+  'instagram-growth': {
+    beforeImage: '/images/services/social-media/social-calendar.webp',
+    afterImage: '/images/subservices/social/community-engagement-after.jpg',
+    beforeHeadline: 'Low Non-Follower Reach',
+    beforePoints: ['Inconsistent Reels', 'Static Grid Only'],
+    afterHeadline: 'Algorithmic Reels & Carousels',
+    afterPoints: ['3.4x Explore Reach', 'Daily Story Funnels'],
+  },
+  'facebook-growth': {
+    beforeImage: '/images/services/social-media/social-calendar.webp',
+    afterImage: '/images/subservices/social/performance-tracking-after.jpg',
+    beforeHeadline: 'Quiet Facebook Page',
+    beforePoints: ['Missed Messenger Leads', 'Low Local Shares'],
+    afterHeadline: 'Active Community & Page Reach',
+    afterPoints: ['+240% Page Reach', 'Fast Messenger Care'],
   },
   'targeted-email-campaigns': {
     beforeImage: '/images/hero/hero-07-ember-roasters-coffee-4x5.webp',
