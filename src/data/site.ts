@@ -29,9 +29,9 @@ export const siteConfig = {
   ogImage: "/logo/logo-stacked.svg",
   contact: {
     email: "hello@leadedge.agency",
-    phone: "+44 (0) 20 7946 0921",
-    address: "100 Bishopsgate, London EC2N 4AG",
-    hours: "Monday – Friday: 09:00 – 18:00 GMT",
+    phone: "+91 7300196069",
+    address: "Mohali, Punjab",
+    hours: "Monday – Friday: 09:00 – 18:00 IST",
   },
   socials: [
     { name: "LinkedIn", href: "https://linkedin.com/company/lead-edge-marketing", label: "Connect on LinkedIn" },

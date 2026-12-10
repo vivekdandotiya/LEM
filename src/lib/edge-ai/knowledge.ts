@@ -24,7 +24,7 @@ function buildVerifiedBaseChunks(): KnowledgeChunk[] {
       category: 'Contact',
       url: '/contact',
       content: `Email: ${siteConfig.contact.email}. Phone: ${siteConfig.contact.phone}. Address: ${siteConfig.contact.address} (with Sydney & global studio collaboration). Business hours: ${siteConfig.contact.hours}. Consultation: Free 15-minute strategy review / Free Strategy Blueprint evaluated within 24 business hours at /contact.`,
-      keywords: ['contact', 'email', 'phone', 'call', 'address', 'office', 'london', 'sydney', 'hours', 'talk', 'meeting', 'book', 'appointment', 'consultation', 'callback', 'hire', 'start'],
+      keywords: ['contact', 'email', 'phone', 'call', 'address', 'office', 'mohali', 'punjab', 'india', 'hours', 'talk', 'meeting', 'book', 'appointment', 'consultation', 'callback', 'hire', 'start'],
     },
     {
       id: 'kb-pricing-contracts',

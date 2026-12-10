@@ -272,6 +272,14 @@ export function Footer() {
                       {siteConfig.contact.email}
                     </a>
                   </li>
+                  <li>
+                    <a
+                      href={`tel:${siteConfig.contact.phone.replace(/\s+/g, '')}`}
+                      className="text-[#0B0B0B] font-medium hover:underline transition-colors"
+                    >
+                      {siteConfig.contact.phone}
+                    </a>
+                  </li>
                   <li className="text-[#71717A] text-xs leading-relaxed">
                     {siteConfig.contact.address}
                   </li>
