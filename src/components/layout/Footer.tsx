@@ -305,17 +305,20 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Balanced Bottom Agency Wordmark with Soft White Sheen (Visible on Every Page) */}
+        {/* Balanced Bottom Agency Wordmark in Capital Melty Horror Font (Visible on Every Page) */}
         <div
           aria-hidden="true"
-          className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-4 pb-2"
+          className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-4 pt-2 pb-4"
         >
-          <p className="font-display font-black tracking-[-0.03em] leading-[0.95] whitespace-nowrap text-[clamp(1.6rem,5.4vw,4.85rem)]">
-            <span className="bg-gradient-to-b from-[#0B0B0B] via-[#3F3F46] to-white/90 bg-clip-text text-transparent">
-              Leadedge{' '}
+          <p
+            style={{ fontFamily: 'var(--font-melty), cursive' }}
+            className="uppercase tracking-[0.02em] leading-[1.08] whitespace-nowrap text-[clamp(1.45rem,4.9vw,4.35rem)]"
+          >
+            <span className="bg-gradient-to-b from-[#0B0B0B] via-[#27272A] to-[#71717A]/80 bg-clip-text text-transparent">
+              LEADEDGE{' '}
             </span>
-            <span className="bg-gradient-to-b from-[#79CC00] via-[#A3E635] to-white/90 bg-clip-text text-transparent">
-              Marketers
+            <span className="bg-gradient-to-b from-[#65B800] via-[#8CE000] to-[#C8FF32]/85 bg-clip-text text-transparent">
+              MARKETERS
             </span>
           </p>
         </div>

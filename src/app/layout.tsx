@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Space_Grotesk } from "next/font/google";
+import { Manrope, Inter, Space_Grotesk, Rubik_Wet_Paint } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/data/site";
 import { getBaseUrl } from "@/data/routes";
@@ -31,6 +31,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const rubikWetPaint = Rubik_Wet_Paint({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-melty",
   display: "swap",
 });
 
@@ -96,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth dark ${manrope.variable} ${inter.variable} ${spaceGrotesk.variable}`}
+      className={`scroll-smooth dark ${manrope.variable} ${inter.variable} ${spaceGrotesk.variable} ${rubikWetPaint.variable}`}
       data-theme="dark"
     >
       <body className="min-h-screen flex flex-col bg-[#0B0B0B] text-white selection:bg-[#C8FF32] selection:text-[#050505] antialiased relative">
