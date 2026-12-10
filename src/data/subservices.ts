@@ -1052,6 +1052,271 @@ export const SUBSERVICES: SubService[] = [
       { question: 'Can you cross-post and adapt content from Instagram to Facebook?', answer: 'Yes. We adapt aspect ratios, captions, and links specifically for Facebook rather than blindly cross-posting.' },
     ],
   },
+  {
+    slug: 'facebook-marketing',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'Facebook Marketing',
+    tagline: 'Native Feed Reach, Community Groups, and Messenger Lead Flows That Build Local Trust',
+    badge: 'WHAT IS FACEBOOK MARKETING?',
+    heroHeadline: 'Build an Active Facebook Presence That Drives Local Trust and Inquiries.',
+    heroSubheadline:
+      'We plan and publish native Facebook posts, short-form Reels, local group shareables, and responsive Messenger workflows tailored to how buyers discover service and retail brands on Facebook.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-03.mp4',
+      poster: '/videos/catalog/social-media/video-03-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-03-poster.webp',
+    statPill: {
+      label: 'Organic & Local Reach',
+      value: '+240% Page Reach',
+    },
+    guideIntroduction:
+      'Facebook’s algorithm rewards native video, meaningful comment conversations, and active Messenger responsiveness rather than cold outbound link drops.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Page Architecture & Native Content',
+        description: 'Optimizing your Page tabs, pinned offers, CTA button, and native post formats built for feed distribution.',
+        deliverables: ['Facebook Page & CTA audit', 'Native Reels & photo story calendar', 'Link-in-comments & shareable formats'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Community Engagement & Messenger Routing',
+        description: 'Prompt comment moderation, local group engagement, and fast Messenger replies that capture warm leads.',
+        deliverables: ['Daily comment & Messenger care', 'Customer proof & review highlights', 'Monthly reach & inquiry summary'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Native Feed Reach', description: 'Formats built for Facebook distribution instead of low-reach external links.' },
+      { title: 'Messenger Lead Care', description: 'Fast, human replies that turn page messages into booked calls.' },
+    ],
+    review: {
+      clientName: 'David Miller',
+      clientRole: 'Director',
+      company: 'Kestrel Home Services',
+      quote: 'Our Facebook Page went from inactive to generating steady weekly Messenger inquiries from local homeowners.',
+      rating: '5.0 / 5.0',
+      metric: '+240% Page Reach',
+      image: '/images/about/about-team-table.webp',
+    },
+    faqs: [
+      { question: 'Do you manage both Facebook Page posts and Messenger replies?', answer: 'Yes. We handle weekly native publishing, comment replies, and routing genuine Messenger inquiries straight to your team.' },
+    ],
+  },
+  {
+    slug: 'instagram-marketing',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'Instagram Marketing',
+    tagline: 'High-Retention Reels, Save-Worthy Carousels, and Instagram SEO for Non-Follower Reach',
+    badge: 'WHAT IS INSTAGRAM MARKETING?',
+    heroHeadline: 'Turn Instagram Into a Repeatable Discovery Channel for New Buyers.',
+    heroSubheadline:
+      'We combine 3-second Reels hooks, educational carousels, keyword-searchable bios, and daily Story sequences so your account reaches non-followers and converts profile visits into DMs.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-02.mp4',
+      poster: '/videos/catalog/social-media/video-02-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-02-poster.webp',
+    statPill: {
+      label: 'Non-Follower Reach',
+      value: '3.4x Explore Reach',
+    },
+    guideIntroduction:
+      'Modern Instagram growth relies on watch-time in Reels, saves/shares on carousels, and searchable captions—not random static quotes.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Instagram SEO & Visual Grid Identity',
+        description: 'Aligning your bio keywords, Story highlights, and pinned posts so profile visitors convert immediately.',
+        deliverables: ['Keyword-rich bio & handle optimization', '3 pinned authority posts', 'Visual grid & Story highlight kit'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Reels Production & Carousel Series',
+        description: 'Weekly vertical Reels edited for retention alongside step-by-step carousels built for saves and DM triggers.',
+        deliverables: ['Edited vertical Reels with captions', 'Educational carousel series', 'DM keyword & Story CTA workflows'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Explore & Reels Reach', description: 'Short-form hooks engineered to reach audiences beyond existing followers.' },
+      { title: 'Save & DM Conversions', description: 'Carousels and Stories designed to spark profile clicks and direct messages.' },
+    ],
+    review: {
+      clientName: 'Maya Chen',
+      clientRole: 'Founder',
+      company: 'Atelier Solis',
+      quote: 'Our Reels finally started reaching people outside our existing followers, and DM inquiries picked up within the first month.',
+      rating: '5.0 / 5.0',
+      metric: '3.4x Non-Follower Reach',
+      image: '/images/about/about-hero.webp',
+    },
+    faqs: [
+      { question: 'Do we need to film everything ourselves?', answer: 'We work with your raw clips, product footage, or remote creator briefings—and handle all scripting, editing, covers, and captions.' },
+    ],
+  },
+  {
+    slug: 'linkedin-marketing',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'LinkedIn Marketing',
+    tagline: 'Executive Thought Leadership, Document Carousels, and B2B Authority Building',
+    badge: 'WHAT IS LINKEDIN MARKETING?',
+    heroHeadline: 'Build B2B Credibility With Decision-Makers Before the First Sales Call.',
+    heroSubheadline:
+      'We ghostwrite founder posts, design high-dwell PDF document carousels, optimize Company Pages, and engage in target buyer threads so your brand earns trust across LinkedIn.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-01.mp4',
+      poster: '/videos/catalog/social-media/video-01-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-01-poster.webp',
+    statPill: {
+      label: 'B2B Profile Impressions',
+      value: '+380% Buyer Reach',
+    },
+    guideIntroduction:
+      'LinkedIn buyers ignore generic corporate announcements. They engage with real founder stories, PDF frameworks, and sharp industry breakdowns.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Executive Profile & Company Page Positioning',
+        description: 'Rewriting your headline, About section, Featured links, and Company Page banner around buyer outcomes.',
+        deliverables: ['Founder & executive profile overhaul', 'Featured CTA & lead-magnet setup', 'Voice & topic interview session'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Document Carousels & Decision-Maker Engagement',
+        description: 'Weekly ghostwritten posts, swipeable PDF carousels, and thoughtful commenting on target ICP accounts.',
+        deliverables: ['Weekly founder ghostwriting & posts', 'Swipeable PDF document carousels', 'Target buyer comment & DM follow-up'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Human Founder Voice', description: 'Authentic B2B posts distilled from quick 15-minute interviews with your team.' },
+      { title: 'High-Dwell PDF Carousels', description: 'Visual frameworks that keep decision-makers reading and visiting your profile.' },
+    ],
+    review: {
+      clientName: 'Marcus Vance',
+      clientRole: 'Managing Partner',
+      company: 'Strata Advisory',
+      quote: 'Prospects now mention our LinkedIn carousels on every intro call. It shortened our enterprise trust-building cycle dramatically.',
+      rating: '5.0 / 5.0',
+      metric: '+380% ICP Impressions',
+      image: '/images/about/about-team-table.webp',
+    },
+    faqs: [
+      { question: 'How much time does LinkedIn ghostwriting take from our founders?', answer: 'Just one 20-minute call every two weeks—we handle all writing, PDF carousel design, scheduling, and comment engagement.' },
+    ],
+  },
+  {
+    slug: 'youtube-marketing',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'YouTube',
+    tagline: 'Search-Driven Long-Form Videos, High-CTR Thumbnails, and Shorts Discovery Funnels',
+    badge: 'WHAT IS YOUTUBE GROWTH?',
+    heroHeadline: 'Turn YouTube Into an Evergreen Library That Ranks and Converts 24/7.',
+    heroSubheadline:
+      'We research buyer search topics, script retention-paced videos, design click-worthy thumbnails, and repurpose Shorts so every upload compounds views and qualified traffic.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-04.mp4',
+      poster: '/videos/catalog/social-media/video-04-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-04-poster.webp',
+    statPill: {
+      label: 'Watch-Time & CTR',
+      value: '2.9x Avg Watch Time',
+    },
+    guideIntroduction:
+      'Unlike social feeds where posts vanish in 24 hours, YouTube videos rank in both YouTube and Google Search for years when packaged and edited around real viewer intent.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Topic Research & Packaging Before Filming',
+        description: 'Identifying high-intent search queries and designing clickable title + thumbnail concepts upfront.',
+        deliverables: ['Search-intent video topic roadmap', 'Pre-shoot title & thumbnail concepts', 'Retention-focused hook & outline'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Retention Editing, SEO & Shorts Repurposing',
+        description: 'Tight editing, chapters, keyword descriptions, end-screens, and YouTube Shorts cut from each long-form video.',
+        deliverables: ['Edited long-form videos with chapters', 'A/B tested thumbnail variants', '3–5 YouTube Shorts per episode'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Evergreen Search Traffic', description: 'Videos structured to rank in YouTube Search and Google video carousels.' },
+      { title: 'Title & Thumbnail Packaging', description: 'Built for strong click-through rate before a single frame is filmed.' },
+    ],
+    review: {
+      clientName: 'Hannah Brooks',
+      clientRole: 'Head of Growth',
+      company: 'Veridian Labs',
+      quote: 'Our tutorials now rank on page one of Google and YouTube and bring us educated inbound demos every week.',
+      rating: '5.0 / 5.0',
+      metric: '2.9x Watch-Time Lift',
+      image: '/images/about/about-hero.webp',
+    },
+    faqs: [
+      { question: 'Do you manage both long-form YouTube videos and YouTube Shorts?', answer: 'Yes. We pair searchable long-form authority videos with vertical YouTube Shorts to drive top-of-funnel discovery.' },
+    ],
+  },
+  {
+    slug: 'pinterest-marketing',
+    serviceCategory: 'social-media',
+    serviceCategoryName: 'Social Media',
+    parentHref: '/services/social-media',
+    title: 'Pinterest',
+    tagline: 'Visual Search SEO, High-Save Vertical Pins, and Evergreen Storefront Traffic',
+    badge: 'WHAT IS PINTEREST MARKETING?',
+    heroHeadline: 'Capture High-Intent Visual Searchers Ready to Save, Click, and Buy.',
+    heroSubheadline:
+      'Pinterest works like a visual search engine. We structure keyword-rich boards, design 2:3 vertical Pins, plan seasonal trends 45 days early, and link every Pin to high-converting pages.',
+    heroVideo: {
+      mp4: '/videos/catalog/social-media/video-02.mp4',
+      poster: '/videos/catalog/social-media/video-02-poster.webp',
+    },
+    heroImage: '/videos/catalog/social-media/video-02-poster.webp',
+    statPill: {
+      label: 'Evergreen Referral Clicks',
+      value: '+290% Outbound Clicks',
+    },
+    guideIntroduction:
+      'Pinterest users plan purchases weeks in advance. Well-indexed vertical Pins with clean typography and keyword-aligned boards keep driving referral traffic for months.',
+    guidePhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Pinterest SEO & Seasonal Trend Mapping',
+        description: 'Setting up verified Rich Pins, keyword-researched board structures, and 45-day-ahead seasonal calendars.',
+        deliverables: ['Business account & Rich Pins setup', 'Keyword-mapped board architecture', 'Seasonal & trend publishing calendar'],
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Vertical Pin Design & Link Attribution',
+        description: 'Designing fresh 2:3 static and video Pins linking directly to product collections, guides, and lead magnets.',
+        deliverables: ['Custom 2:3 static & video Pins', 'Keyword-rich titles & alt text', 'Monthly outbound click & save report'],
+      },
+    ],
+    keyBenefits: [
+      { title: 'Visual Search Intent', description: 'Reaches shoppers actively planning home, fashion, beauty, lifestyle, and B2B projects.' },
+      { title: 'Long-Tail Traffic Lifespan', description: 'Pins continue earning impressions and website clicks long after publishing.' },
+    ],
+    review: {
+      clientName: 'Claire Bennett',
+      clientRole: 'Ecommerce Director',
+      company: 'Lumina Homeware',
+      quote: 'Pinterest quietly became our second-largest organic traffic driver for product collections without ongoing ad spend.',
+      rating: '5.0 / 5.0',
+      metric: '+290% Referral Traffic',
+      image: '/images/about/about-team-table.webp',
+    },
+    faqs: [
+      { question: 'Which businesses get the best results from Pinterest?', answer: 'Ecommerce, home & interiors, fashion, beauty, food, wellness, events, and visually driven SaaS or service brands.' },
+    ],
+  },
 
   // =========================================================================
   // 4. EMAIL MARKETING SERVICES — 4 CORE DISCIPLINES
@@ -1595,6 +1860,46 @@ export const SUBSERVICE_BEFORE_AFTER: Record<string, SubServiceBeforeAfter> = {
     beforePoints: ['Missed Messenger Leads', 'Low Local Shares'],
     afterHeadline: 'Active Community & Page Reach',
     afterPoints: ['+240% Page Reach', 'Fast Messenger Care'],
+  },
+  'facebook-marketing': {
+    beforeImage: '/images/services/social-media/social-calendar.webp',
+    afterImage: '/images/subservices/social/performance-tracking-after.jpg',
+    beforeHeadline: 'Low-Reach Link Drops',
+    beforePoints: ['Ignored Messenger Inbox', 'Quiet Page Feed'],
+    afterHeadline: 'Native Reach & Messenger Leads',
+    afterPoints: ['+240% Page Reach', 'Fast Lead Routing'],
+  },
+  'instagram-marketing': {
+    beforeImage: '/images/services/social-media/social-calendar.webp',
+    afterImage: '/images/subservices/social/community-engagement-after.jpg',
+    beforeHeadline: 'Low Non-Follower Reach',
+    beforePoints: ['Static Posts Only', 'Zero Search SEO'],
+    afterHeadline: 'Reels Hooks & Searchable Grid',
+    afterPoints: ['3.4x Explore Reach', 'Daily Story & DM Flow'],
+  },
+  'linkedin-marketing': {
+    beforeImage: '/images/services/seo/seo-reporting.webp',
+    afterImage: '/images/subservices/social/content-planning-after.jpg',
+    beforeHeadline: 'Generic Company Updates',
+    beforePoints: ['Low Dwell Time', 'Zero Inbound DMs'],
+    afterHeadline: 'Founder Voice & PDF Carousels',
+    afterPoints: ['+380% Buyer Reach', 'Inbound B2B Calls'],
+  },
+  'youtube-marketing': {
+    beforeImage: '/images/services/social-media/social-production.webp',
+    afterImage: '/images/subservices/social/performance-tracking-after.jpg',
+    beforeHeadline: 'Low-CTR Unstructured Uploads',
+    beforePoints: ['No Search Packaging', 'Early Drop-Off'],
+    afterHeadline: 'Search-Intent Video & Shorts',
+    afterPoints: ['2.9x Watch Time', 'Evergreen Rankings'],
+  },
+  'pinterest-marketing': {
+    beforeImage: '/images/services/social-media/social-calendar.webp',
+    afterImage: '/images/subservices/social/content-planning-after.jpg',
+    beforeHeadline: 'Untagged Repins Only',
+    beforePoints: ['No Keyword Boards', 'Dead Outbound Links'],
+    afterHeadline: 'Visual Search & Rich Pins',
+    afterPoints: ['+290% Referral Clicks', '45-Day Trend Lead'],
   },
   'targeted-email-campaigns': {
     beforeImage: '/images/hero/hero-07-ember-roasters-coffee-4x5.webp',

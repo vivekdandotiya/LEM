@@ -481,6 +481,7 @@ function getTierForHours(service: ServicePricingConfig, hours: number): Delivera
 
 export function PricingExperience() {
   const [currency, setCurrency] = useState<Currency>('USD');
+  const [activeServiceId, setActiveServiceId] = useState<string>(SERVICES_CONFIG[0].id);
   const hourlyRate = CURRENCY_CONFIG[currency].hourlyRate;
 
   const [hoursByService, setHoursByService] = useState<Record<string, number>>(() =>
@@ -682,190 +683,251 @@ export function PricingExperience() {
             </div>
           </div>
 
-          {/* Quick Jump Bar */}
-          <div className="flex flex-wrap gap-2 mb-10 sm:mb-12 pb-6 border-b border-[#E2DDD3]">
-            {SERVICES_CONFIG.map((service) => (
-              <a
-                key={service.id}
-                href={`#pricing-${service.id}`}
-                className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-sans font-medium transition-colors border ${
-                  service.isFlagship
-                    ? 'bg-[#102A20] text-[#F9F7F2] border-[#102A20] hover:bg-[#173B2D]'
-                    : 'bg-white text-[#27272A] border-[#DED8CE] hover:border-[#0F5132] hover:text-[#0F5132]'
-                }`}
-              >
-                {service.name}
-                {service.isFlagship ? ' (15h min)' : ''}
-              </a>
-            ))}
-          </div>
+          {/* Master-Detail Split: Left Service Headlines -> Right Interactive Pricing */}
+          {(() => {
+            const service =
+              SERVICES_CONFIG.find((s) => s.id === activeServiceId) ?? SERVICES_CONFIG[0];
+            const hours = hoursByService[service.id] ?? service.minHours;
+            const weeklyPrice = hours * hourlyRate;
+            const monthlyEstimate = weeklyPrice * 4;
+            const activeTier = getTierForHours(service, hours);
+            const progressPct =
+              ((hours - service.minHours) / (service.maxHours - service.minHours)) * 100;
+            const isFlagship = Boolean(service.isFlagship);
 
-          {/* 6 Service Configurator Sections (5 Individual + 360° All Works) */}
-          <div className="space-y-8 sm:space-y-10">
-            {SERVICES_CONFIG.map((service) => {
-              const hours = hoursByService[service.id] ?? service.minHours;
-              const weeklyPrice = hours * hourlyRate;
-              const monthlyEstimate = weeklyPrice * 4;
-              const activeTier = getTierForHours(service, hours);
-              const progressPct =
-                ((hours - service.minHours) / (service.maxHours - service.minHours)) * 100;
-              const isFlagship = Boolean(service.isFlagship);
-
-              return (
-                <article
-                  key={service.id}
-                  id={`pricing-${service.id}`}
-                  className={`rounded-2xl overflow-hidden border transition-shadow ${
-                    isFlagship
-                      ? 'bg-[#102A20] text-[#F9F7F2] border-[#1D4636] shadow-[0_24px_60px_rgba(16,42,32,0.22)]'
-                      : 'bg-white text-[#18181B] border-[#E4DFD5] shadow-[0_10px_34px_rgba(24,24,27,0.05)]'
-                  }`}
+            return (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                {/* LEFT COLUMN: All Service Headlines */}
+                <div
+                  role="tablist"
+                  aria-label="Select a service to configure pricing"
+                  className="lg:col-span-4 flex flex-col gap-2.5"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12">
-                    {/* LEFT SIDE: Hours Toggle, Slider & Presets */}
-                    <div
-                      className={`lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-7 border-b lg:border-b-0 lg:border-r ${
-                        isFlagship
-                          ? 'bg-[#0C2119] border-white/10'
-                          : 'bg-[#FAF8F4] border-[#E8E3DA]'
-                      }`}
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-3 mb-4">
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                                isFlagship
-                                  ? 'bg-[#E89B4C]/15 text-[#E89B4C]'
-                                  : 'bg-[#0F5132]/10 text-[#0F5132]'
-                              }`}
-                            >
-                              {service.icon}
-                            </div>
-                            <span
-                              className={`text-xs font-sans font-medium ${
-                                isFlagship ? 'text-[#B5CFC3]' : 'text-[#6B665E]'
-                              }`}
-                            >
-                              {service.roleLabel}
-                            </span>
-                          </div>
+                  {SERVICES_CONFIG.map((item) => {
+                    const isSelected = item.id === service.id;
+                    const itemHours = hoursByService[item.id] ?? item.minHours;
+                    const itemWeekly = itemHours * hourlyRate;
+                    const itemFlagship = Boolean(item.isFlagship);
 
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        onClick={() => setActiveServiceId(item.id)}
+                        className={`w-full text-left rounded-2xl p-4 sm:p-5 border transition-all flex items-center justify-between gap-3 ${
+                          isSelected
+                            ? itemFlagship
+                              ? 'bg-[#102A20] text-[#F9F7F2] border-[#1D4636] shadow-[0_14px_34px_rgba(16,42,32,0.2)]'
+                              : 'bg-[#18181B] text-white border-[#18181B] shadow-[0_14px_34px_rgba(24,24,27,0.14)]'
+                            : 'bg-white text-[#18181B] border-[#E4DFD5] hover:border-[#0F5132]/50 hover:bg-[#FAF8F4]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5 min-w-0">
                           <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-sans font-semibold shrink-0 ${
-                              isFlagship
-                                ? 'bg-[#E89B4C]/15 text-[#E89B4C]'
-                                : 'bg-[#0F5132]/10 text-[#0F5132]'
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                              isSelected
+                                ? itemFlagship
+                                  ? 'bg-[#E89B4C]/20 text-[#E89B4C]'
+                                  : 'bg-[#0F5132] text-white'
+                                : itemFlagship
+                                ? 'bg-[#102A20]/10 text-[#102A20]'
+                                : 'bg-[#F2EFE8] text-[#0F5132]'
                             }`}
                           >
-                            {formatMoney(hourlyRate, currency)} / hr
+                            {item.icon}
                           </span>
+                          <div className="min-w-0">
+                            <span
+                              className={`block font-display font-bold text-base sm:text-[17px] leading-snug truncate ${
+                                isSelected ? 'text-white' : 'text-[#18181B]'
+                              }`}
+                            >
+                              {item.name}
+                            </span>
+                            <span
+                              className={`block text-xs font-sans truncate mt-0.5 ${
+                                isSelected ? 'text-[#C8DCD3]' : 'text-[#78716C]'
+                              }`}
+                            >
+                              {item.minHours}h/wk min · {formatMoney(itemWeekly, currency)}/wk
+                            </span>
+                          </div>
                         </div>
 
-                        <h3
-                          className={`font-display font-bold text-2xl sm:text-[28px] tracking-tight mb-2 ${
-                            isFlagship ? 'text-[#F9F7F2]' : 'text-[#18181B]'
+                        <ArrowRight
+                          className={`w-4 h-4 shrink-0 transition-transform ${
+                            isSelected ? 'translate-x-0.5 text-[#E89B4C]' : 'text-[#A8A29E]'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* RIGHT COLUMN: Active Service Interactive Pricing & Deliverables */}
+                <article
+                  id={`pricing-${service.id}`}
+                  role="tabpanel"
+                  className={`lg:col-span-8 rounded-2xl overflow-hidden border transition-all ${
+                    isFlagship
+                      ? 'bg-[#102A20] text-[#F9F7F2] border-[#1D4636] shadow-[0_24px_60px_rgba(16,42,32,0.22)]'
+                      : 'bg-white text-[#18181B] border-[#E4DFD5] shadow-[0_14px_40px_rgba(24,24,27,0.06)]'
+                  }`}
+                >
+                  {/* Top Header + Live Weekly Price */}
+                  <div
+                    className={`p-6 sm:p-8 border-b flex flex-col sm:flex-row sm:items-start justify-between gap-5 ${
+                      isFlagship
+                        ? 'bg-[#0C2119] border-white/10'
+                        : 'bg-[#FAF8F4] border-[#E8E3DA]'
+                    }`}
+                  >
+                    <div className="max-w-lg">
+                      <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-xs font-sans font-semibold ${
+                            isFlagship
+                              ? 'bg-[#E89B4C]/15 text-[#E89B4C]'
+                              : 'bg-[#0F5132]/10 text-[#0F5132]'
                           }`}
                         >
-                          {service.name}
-                        </h3>
-                        <p
-                          className={`font-sans text-sm leading-relaxed ${
+                          {formatMoney(hourlyRate, currency)} / hr
+                        </span>
+                        <span
+                          className={`text-xs font-sans font-medium ${
+                            isFlagship ? 'text-[#B5CFC3]' : 'text-[#6B665E]'
+                          }`}
+                        >
+                          {service.roleLabel}
+                        </span>
+                      </div>
+
+                      <h3
+                        className={`font-display font-bold text-2xl sm:text-3xl tracking-tight mb-2 ${
+                          isFlagship ? 'text-[#F9F7F2]' : 'text-[#18181B]'
+                        }`}
+                      >
+                        {service.name}
+                      </h3>
+                      <p
+                        className={`font-sans text-sm leading-relaxed ${
+                          isFlagship ? 'text-[#C8DCD3]' : 'text-[#57534E]'
+                        }`}
+                      >
+                        {service.tagline}
+                      </p>
+                    </div>
+
+                    <div className="sm:text-right shrink-0">
+                      <div className="flex items-baseline sm:justify-end gap-1.5">
+                        <span
+                          className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
+                            isFlagship ? 'text-[#E89B4C]' : 'text-[#18181B]'
+                          }`}
+                        >
+                          {formatMoney(weeklyPrice, currency)}
+                        </span>
+                        <span
+                          className={`text-sm font-sans ${
                             isFlagship ? 'text-[#C8DCD3]' : 'text-[#57534E]'
                           }`}
                         >
-                          {service.tagline}
-                        </p>
+                          / week
+                        </span>
                       </div>
+                      <p
+                        className={`text-xs font-sans mt-1 ${
+                          isFlagship ? 'text-[#A6C2B5]' : 'text-[#78716C]'
+                        }`}
+                      >
+                        {formatMoney(hourlyRate, currency)}/hr × {hours} hrs · approx.{' '}
+                        {formatMoney(monthlyEstimate, currency)}/month
+                      </p>
+                    </div>
+                  </div>
 
-                      {/* Weekly Hours Controls */}
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <label
-                            htmlFor={`slider-${service.id}`}
-                            className={`text-xs font-sans font-semibold uppercase tracking-wider ${
-                              isFlagship ? 'text-[#D6E6DF]' : 'text-[#44403C]'
-                            }`}
-                          >
-                            Hours per week
-                          </label>
+                  {/* Interactive Hours Control Bar */}
+                  <div
+                    className={`p-6 sm:p-8 border-b space-y-4 ${
+                      isFlagship ? 'border-white/10' : 'border-[#ECE7DE]'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <label
+                        htmlFor={`slider-${service.id}`}
+                        className={`text-xs font-sans font-semibold uppercase tracking-wider ${
+                          isFlagship ? 'text-[#D6E6DF]' : 'text-[#44403C]'
+                        }`}
+                      >
+                        Choose Weekly Hours ({service.minHours}h min – {service.maxHours}h max)
+                      </label>
 
-                          <div
-                            className={`inline-flex items-center gap-1.5 rounded-full p-1 border ${
-                              isFlagship
-                                ? 'bg-[#153528] border-white/15'
-                                : 'bg-white border-[#DED8CE]'
-                            }`}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => updateHours(service, hours - 1)}
-                              disabled={hours <= service.minHours}
-                              aria-label={`Decrease ${service.name} weekly hours`}
-                              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors disabled:opacity-35 ${
-                                isFlagship
-                                  ? 'hover:bg-white/10 text-[#F9F7F2]'
-                                  : 'hover:bg-[#F2EFE8] text-[#18181B]'
-                              }`}
-                            >
-                              <Minus className="w-3.5 h-3.5" />
-                            </button>
-                            <span
-                              className={`min-w-[74px] text-center font-display font-bold text-sm ${
-                                isFlagship ? 'text-[#E89B4C]' : 'text-[#0F5132]'
-                              }`}
-                            >
-                              {hours} hrs/wk
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => updateHours(service, hours + 1)}
-                              disabled={hours >= service.maxHours}
-                              aria-label={`Increase ${service.name} weekly hours`}
-                              className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors disabled:opacity-35 ${
-                                isFlagship
-                                  ? 'hover:bg-white/10 text-[#F9F7F2]'
-                                  : 'hover:bg-[#F2EFE8] text-[#18181B]'
-                              }`}
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        </div>
+                      <div
+                        className={`inline-flex items-center gap-1.5 rounded-full p-1 border ${
+                          isFlagship
+                            ? 'bg-[#153528] border-white/15'
+                            : 'bg-[#FAF8F4] border-[#DED8CE]'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateHours(service, hours - 1)}
+                          disabled={hours <= service.minHours}
+                          aria-label={`Decrease ${service.name} weekly hours`}
+                          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors disabled:opacity-35 ${
+                            isFlagship
+                              ? 'hover:bg-white/10 text-[#F9F7F2]'
+                              : 'hover:bg-white text-[#18181B]'
+                          }`}
+                        >
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span
+                          className={`min-w-[74px] text-center font-display font-bold text-sm ${
+                            isFlagship ? 'text-[#E89B4C]' : 'text-[#0F5132]'
+                          }`}
+                        >
+                          {hours} hrs/wk
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => updateHours(service, hours + 1)}
+                          disabled={hours >= service.maxHours}
+                          aria-label={`Increase ${service.name} weekly hours`}
+                          className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors disabled:opacity-35 ${
+                            isFlagship
+                              ? 'hover:bg-white/10 text-[#F9F7F2]'
+                              : 'hover:bg-white text-[#18181B]'
+                          }`}
+                        >
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
 
-                        {/* Range Slider */}
-                        <div className="space-y-2">
-                          <input
-                            id={`slider-${service.id}`}
-                            type="range"
-                            min={service.minHours}
-                            max={service.maxHours}
-                            step={1}
-                            value={hours}
-                            onChange={(e) => updateHours(service, Number(e.target.value))}
-                            aria-label={`${service.name} weekly hours slider`}
-                            className={`w-full h-2 rounded-full appearance-none cursor-pointer ${
-                              isFlagship ? 'accent-[#E89B4C]' : 'accent-[#0F5132]'
-                            }`}
-                            style={{
-                              background: isFlagship
-                                ? `linear-gradient(to right, #E89B4C 0%, #E89B4C ${progressPct}%, rgba(255,255,255,0.16) ${progressPct}%, rgba(255,255,255,0.16) 100%)`
-                                : `linear-gradient(to right, #0F5132 0%, #0F5132 ${progressPct}%, #E2DDD3 ${progressPct}%, #E2DDD3 100%)`,
-                            }}
-                          />
-                          <div
-                            className={`flex justify-between text-[11px] font-sans ${
-                              isFlagship ? 'text-[#A6C2B5]' : 'text-[#78716C]'
-                            }`}
-                          >
-                            <span>{service.minHours} hrs minimum</span>
-                            <span>{Math.round((service.minHours + service.maxHours) / 2)} hrs</span>
-                            <span>{service.maxHours} hrs max</span>
-                          </div>
-                        </div>
-
-                        {/* Preset Pills */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
+                    <div className="space-y-2">
+                      <input
+                        id={`slider-${service.id}`}
+                        type="range"
+                        min={service.minHours}
+                        max={service.maxHours}
+                        step={1}
+                        value={hours}
+                        onChange={(e) => updateHours(service, Number(e.target.value))}
+                        aria-label={`${service.name} weekly hours slider`}
+                        className={`w-full h-2 rounded-full appearance-none cursor-pointer ${
+                          isFlagship ? 'accent-[#E89B4C]' : 'accent-[#0F5132]'
+                        }`}
+                        style={{
+                          background: isFlagship
+                            ? `linear-gradient(to right, #E89B4C 0%, #E89B4C ${progressPct}%, rgba(255,255,255,0.16) ${progressPct}%, rgba(255,255,255,0.16) 100%)`
+                            : `linear-gradient(to right, #0F5132 0%, #0F5132 ${progressPct}%, #E2DDD3 ${progressPct}%, #E2DDD3 100%)`,
+                        }}
+                      />
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {service.presets.map((preset) => {
                             const active = hours === preset;
                             return (
@@ -880,7 +942,7 @@ export function PricingExperience() {
                                       : 'bg-[#0F5132] text-white border-[#0F5132]'
                                     : isFlagship
                                     ? 'bg-[#153528] text-[#D2E4DB] border-white/15 hover:border-white/35'
-                                    : 'bg-white text-[#57534E] border-[#DED8CE] hover:border-[#0F5132] hover:text-[#18181B]'
+                                    : 'bg-[#FAF8F4] text-[#57534E] border-[#DED8CE] hover:border-[#0F5132] hover:text-[#18181B]'
                                 }`}
                               >
                                 {preset}h
@@ -888,118 +950,81 @@ export function PricingExperience() {
                             );
                           })}
                         </div>
-                      </div>
-                    </div>
-
-                    {/* RIGHT SIDE: Dynamic Deliverables & Weekly / Monthly Cost */}
-                    <div className="lg:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6">
-                      {/* Top Tier & Price Row */}
-                      <div
-                        className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b ${
-                          isFlagship ? 'border-white/10' : 'border-[#ECE7DE]'
-                        }`}
-                      >
-                        <div>
-                          <span
-                            className={`inline-block text-xs font-sans font-semibold mb-1 ${
-                              isFlagship ? 'text-[#E89B4C]' : 'text-[#0F5132]'
-                            }`}
-                          >
-                            {activeTier.summary}
-                          </span>
-                          <p
-                            className={`text-sm font-sans ${
-                              isFlagship ? 'text-[#D0E2DA]' : 'text-[#57534E]'
-                            }`}
-                          >
-                            Included in{' '}
-                            <strong className={isFlagship ? 'text-white' : 'text-[#18181B]'}>
-                              {hours} hours / week
-                            </strong>
-                            :
-                          </p>
-                        </div>
-
-                        <div className="sm:text-right">
-                          <div className="flex items-baseline sm:justify-end gap-1.5">
-                            <span
-                              className={`font-display font-bold text-3xl sm:text-4xl tracking-tight ${
-                                isFlagship ? 'text-[#E89B4C]' : 'text-[#18181B]'
-                              }`}
-                            >
-                              {formatMoney(weeklyPrice, currency)}
-                            </span>
-                            <span
-                              className={`text-sm font-sans ${
-                                isFlagship ? 'text-[#C8DCD3]' : 'text-[#57534E]'
-                              }`}
-                            >
-                              / week
-                            </span>
-                          </div>
-                          <p
-                            className={`text-xs font-sans mt-0.5 ${
-                              isFlagship ? 'text-[#A6C2B5]' : 'text-[#78716C]'
-                            }`}
-                          >
-                            {formatMoney(hourlyRate, currency)}/hr × {hours} hrs · approx. {formatMoney(monthlyEstimate, currency)}/month
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Deliverables Checklist */}
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        {activeTier.items.map((item) => (
-                          <li
-                            key={item}
-                            className={`flex items-start gap-2.5 rounded-xl p-3.5 text-xs sm:text-[13.5px] leading-snug border ${
-                              isFlagship
-                                ? 'bg-[#153528]/70 border-white/10 text-[#F3F0E8]'
-                                : 'bg-[#FAF8F4] border-[#ECE7DE] text-[#27272A]'
-                            }`}
-                          >
-                            <span
-                              className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                                isFlagship
-                                  ? 'bg-[#E89B4C]/20 text-[#E89B4C]'
-                                  : 'bg-[#0F5132]/12 text-[#0F5132]'
-                              }`}
-                            >
-                              <Check className="w-3 h-3 stroke-[2.5]" />
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Bottom CTA */}
-                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <span
-                          className={`text-xs font-sans ${
-                            isFlagship ? 'text-[#B5CFC3]' : 'text-[#78716C]'
+                          className={`text-xs font-sans font-semibold ${
+                            isFlagship ? 'text-[#E89B4C]' : 'text-[#0F5132]'
                           }`}
                         >
-                          Starts with your 7-day free trial. Pause or adjust hours anytime.
+                          {activeTier.summary}
                         </span>
-
-                        <Link
-                          href="/contact"
-                          className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-sans font-semibold text-xs sm:text-sm transition-all shrink-0 ${
-                            isFlagship
-                              ? 'bg-[#E89B4C] hover:bg-[#F0AA60] text-[#11151C]'
-                              : 'bg-[#18181B] hover:bg-[#0F5132] text-white'
-                          }`}
-                        >
-                          <span>Start 7-Day Free Trial ({hours}h/wk)</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
                       </div>
                     </div>
                   </div>
+
+                  {/* Dynamic Deliverables & CTA */}
+                  <div className="p-6 sm:p-8 space-y-6">
+                    <p
+                      className={`text-sm font-sans ${
+                        isFlagship ? 'text-[#D0E2DA]' : 'text-[#57534E]'
+                      }`}
+                    >
+                      What we deliver in{' '}
+                      <strong className={isFlagship ? 'text-white' : 'text-[#18181B]'}>
+                        {hours} hours / week
+                      </strong>
+                      :
+                    </p>
+
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {activeTier.items.map((item) => (
+                        <li
+                          key={item}
+                          className={`flex items-start gap-2.5 rounded-xl p-3.5 text-xs sm:text-[13.5px] leading-snug border ${
+                            isFlagship
+                              ? 'bg-[#153528]/70 border-white/10 text-[#F3F0E8]'
+                              : 'bg-[#FAF8F4] border-[#ECE7DE] text-[#27272A]'
+                          }`}
+                        >
+                          <span
+                            className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+                              isFlagship
+                                ? 'bg-[#E89B4C]/20 text-[#E89B4C]'
+                                : 'bg-[#0F5132]/12 text-[#0F5132]'
+                            }`}
+                          >
+                            <Check className="w-3 h-3 stroke-[2.5]" />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <span
+                        className={`text-xs font-sans ${
+                          isFlagship ? 'text-[#B5CFC3]' : 'text-[#78716C]'
+                        }`}
+                      >
+                        Starts with your 7-day free trial. Pause or adjust hours anytime.
+                      </span>
+
+                      <Link
+                        href="/contact"
+                        className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-sans font-semibold text-xs sm:text-sm transition-all shrink-0 ${
+                          isFlagship
+                            ? 'bg-[#E89B4C] hover:bg-[#F0AA60] text-[#11151C]'
+                            : 'bg-[#18181B] hover:bg-[#0F5132] text-white'
+                        }`}
+                      >
+                        <span>Start 7-Day Free Trial ({hours}h/wk)</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
                 </article>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
     </main>

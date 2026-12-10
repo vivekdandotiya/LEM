@@ -117,6 +117,7 @@ export function FloatingChatWidget() {
       const savedId = !forceReset ? window.localStorage.getItem(SESSION_STORAGE_KEY) || undefined : undefined;
       const res = await fetch('/api/chat/session', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sessionId: savedId, reset: forceReset }),
       });
@@ -200,8 +201,9 @@ export function FloatingChatWidget() {
       abortRef.current = controller;
 
       try {
-        const res = await fetch('/api/chat/message', {
+        let res = await fetch('/api/chat/message', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             sessionId: activeSessionId,
@@ -210,6 +212,25 @@ export function FloatingChatWidget() {
           }),
           signal: controller.signal,
         });
+
+        // Auto-recover if session cookie expired or reset across server restarts
+        if (res.status === 403) {
+          const freshId = await initSession(true);
+          if (freshId) {
+            activeSessionId = freshId;
+            res = await fetch('/api/chat/message', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                sessionId: activeSessionId,
+                message: trimmed,
+                regenerate,
+              }),
+              signal: controller.signal,
+            });
+          }
+        }
 
         const contentType = res.headers.get('content-type') || '';
 

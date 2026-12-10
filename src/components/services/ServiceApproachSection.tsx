@@ -924,6 +924,161 @@ export const APPROACH_DATA: Record<string, ApproachData> = {
       },
     },
   },
+
+  'facebook-marketing': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO FACEBOOK MARKETING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'COMMUNITY FIRST,',
+        titleSecondary: 'NOT BROADCASTING',
+        description:
+          'We craft native posts, polls, and group-friendly updates that spark real local shares and comments.',
+      },
+      topRight: {
+        titlePrimary: 'NATIVE VIDEO,',
+        titleSecondary: 'NOT EXTERNAL LINKS',
+        description:
+          'Short-form Reels and native uploads that Facebook’s feed actively distributes instead of burying.',
+      },
+      bottomLeft: {
+        titlePrimary: 'FAST MESSENGER,',
+        titleSecondary: 'ZERO MISSED LEADS',
+        description:
+          'Prompt, warm replies to page comments and Messenger inquiries that turn questions into booked calls.',
+      },
+      bottomRight: {
+        titlePrimary: 'LOCAL TRUST,',
+        titleSecondary: 'REAL PROOF',
+        description:
+          'Customer stories, behind-the-scenes proof, and reviews that build neighborhood buyer confidence.',
+      },
+    },
+  },
+
+  'instagram-marketing': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO INSTAGRAM MARKETING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'REELS HOOKS,',
+        titleSecondary: '3-SECOND RETENTION',
+        description:
+          'Vertical Reels engineered around early watch-time and shares so Explore surfaces your brand to new buyers.',
+      },
+      topRight: {
+        titlePrimary: 'CAROUSELS,',
+        titleSecondary: 'BUILT FOR SAVES',
+        description:
+          'Step-by-step visual carousels designed to earn saves, shares, and high-intent profile visits.',
+      },
+      bottomLeft: {
+        titlePrimary: 'INSTAGRAM SEO,',
+        titleSecondary: 'SEARCHABLE BIOS',
+        description:
+          'Keyword-aligned bios, alt text, and captions so buyers find you directly in Instagram Search.',
+      },
+      bottomRight: {
+        titlePrimary: 'STORIES & DMS,',
+        titleSecondary: 'WARM CONVERSIONS',
+        description:
+          'Daily Stories and friendly DM conversations that move profile visitors naturally into inquiries.',
+      },
+    },
+  },
+
+  'linkedin-marketing': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO LINKEDIN MARKETING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'FOUNDER VOICE,',
+        titleSecondary: 'NOT CORPORATE FLUFF',
+        description:
+          'Practical B2B insights written in a real leader’s voice rather than stiff company press releases.',
+      },
+      topRight: {
+        titlePrimary: 'PDF CAROUSELS,',
+        titleSecondary: 'DEEP ENGAGEMENT',
+        description:
+          'High-dwell-time document carousels and case breakdowns that LinkedIn’s feed rewards with reach.',
+      },
+      bottomLeft: {
+        titlePrimary: 'BUYER NETWORK,',
+        titleSecondary: 'DECISION-MAKERS',
+        description:
+          'Consistent, thoughtful commenting and connection-building with your actual target B2B buyers.',
+      },
+      bottomRight: {
+        titlePrimary: 'PIPELINE TRUST,',
+        titleSecondary: 'BEFORE THE CALL',
+        description:
+          'Visible expertise and real client outcomes so prospects already trust your team before booking.',
+      },
+    },
+  },
+
+  'youtube-marketing': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO YOUTUBE GROWTH',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'SEARCH INTENT,',
+        titleSecondary: 'EVERGREEN TOPICS',
+        description:
+          'Video topics mapped directly to what buyers actively search on YouTube and Google every day.',
+      },
+      topRight: {
+        titlePrimary: 'THUMBNAIL & TITLE,',
+        titleSecondary: 'FIRST CLICK',
+        description:
+          'Clear, curiosity-driven packaging planned before filming so your videos earn high click-through rates.',
+      },
+      bottomLeft: {
+        titlePrimary: 'RETENTION EDITING,',
+        titleSecondary: 'ZERO FILLER',
+        description:
+          'Tight pacing, visual chapters, and clean motion graphics that keep viewers watching to the CTA.',
+      },
+      bottomRight: {
+        titlePrimary: 'SHORTS + LONG-FORM,',
+        titleSecondary: 'COMPOUNDING',
+        description:
+          'YouTube Shorts used as top-of-funnel discovery that feeds viewers into your deeper authority videos.',
+      },
+    },
+  },
+
+  'pinterest-marketing': {
+    centerTop: 'OUR APPROACH',
+    centerBottom: 'TO PINTEREST MARKETING',
+    tenets: {
+      topLeft: {
+        titlePrimary: 'VISUAL SEARCH,',
+        titleSecondary: 'KEYWORD BOARDS',
+        description:
+          'Pin titles, descriptions, and boards structured around Pinterest’s high-intent visual search queries.',
+      },
+      topRight: {
+        titlePrimary: 'DESIGNED PINS,',
+        titleSecondary: 'HIGH-SAVE FORMATS',
+        description:
+          'Crisp 2:3 vertical Pin creatives with clear typography that earn repins and outbound clicks.',
+      },
+      bottomLeft: {
+        titlePrimary: 'SEASONAL TIMING,',
+        titleSecondary: '45 DAYS AHEAD',
+        description:
+          'Publishing seasonal boards early so your Pins index before peak shopper planning windows.',
+      },
+      bottomRight: {
+        titlePrimary: 'EVERGREEN TRAFFIC,',
+        titleSecondary: 'DIRECT LINKS',
+        description:
+          'Every Pin links cleanly to product pages, guides, or lead magnets that compound traffic for months.',
+      },
+    },
+  },
 };
 
 const SUBTOPIC_ALIASES: Record<string, string> = {
@@ -932,6 +1087,8 @@ const SUBTOPIC_ALIASES: Record<string, string> = {
   'bid-budget-optimization': 'budget-control-optimization-scaling',
   'nextjs-15-applications': 'nextjs-react-applications',
   'content-planning-adaptation': 'content-planning-platform-adaptation',
+  'instagram-growth': 'instagram-marketing',
+  'facebook-growth': 'facebook-marketing',
 };
 
 interface ServiceApproachSectionProps {

@@ -284,7 +284,7 @@ export function Footer() {
           {/* Bottom Copyright & Legal */}
           <div className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717A]">
             <p>
-              © {new Date().getFullYear()} LeadEdge Marketing Agency. All rights reserved.
+              © {new Date().getFullYear()} Leadedge Marketers. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               <Link href="/contact" className="hover:text-[#0B0B0B] transition-colors">
@@ -302,9 +302,9 @@ export function Footer() {
           aria-hidden="true"
           className="relative z-10 w-full overflow-hidden select-none pointer-events-none flex justify-center px-4 pb-2"
         >
-          <p className="font-display font-black uppercase tracking-[-0.03em] leading-[0.9] whitespace-nowrap text-[clamp(1.5rem,5.4vw,4.85rem)]">
+          <p className="font-display font-black tracking-[-0.03em] leading-[0.95] whitespace-nowrap text-[clamp(1.6rem,5.4vw,4.85rem)]">
             <span className="bg-gradient-to-b from-[#0B0B0B] via-[#3F3F46] to-white/90 bg-clip-text text-transparent">
-              LeadEdge{' '}
+              Leadedge{' '}
             </span>
             <span className="bg-gradient-to-b from-[#79CC00] via-[#A3E635] to-white/90 bg-clip-text text-transparent">
               Marketers

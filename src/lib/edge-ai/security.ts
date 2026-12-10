@@ -8,7 +8,10 @@ declare global {
 
 function getFallbackSecret(): string {
   if (!globalThis.__edgeAiFallbackSecret) {
-    globalThis.__edgeAiFallbackSecret = crypto.randomBytes(32).toString('hex');
+    globalThis.__edgeAiFallbackSecret = crypto
+      .createHash('sha256')
+      .update(`edge-ai-session-fallback:${process.cwd()}`)
+      .digest('hex');
   }
   return globalThis.__edgeAiFallbackSecret;
 }

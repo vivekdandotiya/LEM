@@ -245,7 +245,7 @@
     cursor: none !important;
   }
 
-  html.titanium-cursor-active input,
+  html.titanium-cursor-active input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
   html.titanium-cursor-active textarea,
   html.titanium-cursor-active select,
   html.titanium-cursor-active [contenteditable="true"],
@@ -291,11 +291,8 @@
   height: 32px;
   transform-origin: 2px 2px;
   transform: scale(1);
-  transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 120ms ease,
-    filter 200ms ease;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .titanium-cursor__svg {
@@ -307,36 +304,32 @@
 
 .titanium-cursor__svg .te-graphite-sheen {
   opacity: 0;
-  transition: opacity 200ms ease;
+  transition: opacity 160ms ease;
 }
 
 .titanium-cursor[data-state="hover"] .titanium-cursor__inner {
-  transform: scale(1.12);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35)) brightness(1.14);
+  transform: scale(1.1);
 }
 
 .titanium-cursor[data-state="hover"] .te-graphite-face {
-  filter: brightness(1.22) contrast(1.04);
+  opacity: 0.94;
 }
 
 .titanium-cursor[data-state="hover"] .te-lime-face {
-  filter: brightness(1.1);
+  opacity: 1;
 }
 
 .titanium-cursor__inner.te-sheen-active .te-graphite-sheen {
-  animation: titanium-edge-sheen 220ms ease-out forwards;
+  animation: titanium-edge-sheen 200ms ease-out forwards;
 }
 
 .titanium-cursor[data-state="click"] .titanium-cursor__inner {
   transform: scale(0.88);
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 150ms ease;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)) brightness(1.18);
+  transition: transform 100ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .titanium-cursor[data-state="click"] .te-lime-face {
-  filter: brightness(1.22);
+  opacity: 0.9;
 }
 
 @keyframes titanium-edge-sheen {
