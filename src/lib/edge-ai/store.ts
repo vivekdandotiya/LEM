@@ -61,13 +61,17 @@ const DEFAULT_DB: EdgeAiDatabase = {
 
 declare global {
   var __edgeAiWriteQueue: Promise<unknown> | undefined;
+  var __edgeAiMemoryDb: EdgeAiDatabase | undefined;
 }
 
 async function readDatabase(): Promise<EdgeAiDatabase> {
+  if (globalThis.__edgeAiMemoryDb) {
+    return globalThis.__edgeAiMemoryDb;
+  }
   try {
     const raw = await fs.readFile(DB_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<EdgeAiDatabase>;
-    return {
+    const db: EdgeAiDatabase = {
       settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
       sessions: parsed.sessions || {},
       leads: Array.isArray(parsed.leads) ? parsed.leads : [],
@@ -75,8 +79,10 @@ async function readDatabase(): Promise<EdgeAiDatabase> {
       usageEvents: Array.isArray(parsed.usageEvents) ? parsed.usageEvents : [],
       unanswered: Array.isArray(parsed.unanswered) ? parsed.unanswered : [],
     };
+    globalThis.__edgeAiMemoryDb = db;
+    return db;
   } catch {
-    return {
+    const db: EdgeAiDatabase = {
       settings: { ...DEFAULT_SETTINGS, customKnowledge: [] },
       sessions: {},
       leads: [],
@@ -84,14 +90,19 @@ async function readDatabase(): Promise<EdgeAiDatabase> {
       usageEvents: [],
       unanswered: [],
     };
+    globalThis.__edgeAiMemoryDb = db;
+    return db;
   }
 }
 
 async function writeDatabase(db: EdgeAiDatabase): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tmpPath = `${DB_PATH}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(db, null, 2), 'utf8');
-  await fs.rename(tmpPath, DB_PATH);
+  globalThis.__edgeAiMemoryDb = db;
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(DB_PATH, JSON.stringify(db, null, 2), 'utf8');
+  } catch {
+    // Keep serving cleanly from in-memory cache if OneDrive or filesystem locks db.json
+  }
 }
 
 function serializeDbMutation<T>(fn: (db: EdgeAiDatabase) => Promise<T> | T): Promise<T> {

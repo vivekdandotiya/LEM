@@ -141,7 +141,7 @@ export function HomeServicesCards() {
                 WHAT WE DO
               </span>
             </div>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0B0B0B] leading-[1.08] text-[clamp(2.25rem,4.2vw,3.85rem)]">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0B0B0B] leading-[1.1] text-[clamp(1.75rem,3.1vw,2.75rem)]">
               Simple services to{' '}
               <span className="inline-block px-2 py-0.5 bg-[#C8FF32] text-[#050505] rounded-lg">
                 grow your business.
@@ -153,15 +153,6 @@ export function HomeServicesCards() {
             <p className="font-sans text-sm sm:text-base text-[#52525B] max-w-sm lg:text-right leading-relaxed">
               Here is everything our team handles for you—from getting found on Google and running ads to building your website.
             </p>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2.5 text-sm font-sans font-bold text-[#0B0B0B] hover:opacity-80 transition-opacity group"
-            >
-              <span>Explore All Services</span>
-              <span className="w-7 h-7 rounded-full bg-[#0B0B0B] text-[#C8FF32] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </Link>
           </div>
         </div>
 
