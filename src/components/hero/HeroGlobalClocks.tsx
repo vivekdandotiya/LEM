@@ -13,10 +13,10 @@ interface ClockConfig {
 const CLOCKS: ClockConfig[] = [
   {
     id: 'europe',
-    city: 'London',
-    region: 'Europe',
-    tz: 'Europe/London',
-    code: 'GMT',
+    city: 'Mohali, Punjab',
+    region: 'India HQ',
+    tz: 'Asia/Kolkata',
+    code: 'IST',
   },
   {
     id: 'asia',
@@ -118,7 +118,7 @@ export function HeroGlobalClocks() {
     setMounted(true);
     const updateAll = () => {
       setTimes({
-        europe: getTimeForZone('Europe/London'),
+        europe: getTimeForZone('Asia/Kolkata'),
         asia: getTimeForZone('Asia/Singapore'),
         americas: getTimeForZone('America/New_York'),
       });

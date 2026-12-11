@@ -1027,6 +1027,141 @@ export function PricingExperience() {
           })()}
         </div>
       </section>
+
+      {/* =====================================================================
+          3. RECOMMENDED PRICING ARCHITECTURE (3 ENGAGEMENT MODELS)
+          ===================================================================== */}
+      <section className="py-16 sm:py-24 bg-[#FAF8F4] text-[#18181B] border-t border-[#E4DFD5]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-2xl mb-10 sm:mb-12">
+            <p className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#0F5132] mb-2.5">
+              Engagement Models
+            </p>
+            <h2 className="font-display font-bold tracking-[-0.025em] text-3xl sm:text-4xl leading-[1.1] text-[#18181B] mb-3">
+              Recommended pricing architecture
+            </h2>
+            <p className="font-sans text-sm sm:text-[15px] text-[#57534E] leading-relaxed">
+              Prefer a structured engagement model over hourly blocks? Choose the stage that matches where your business is today.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* 01. Brand Starter */}
+            <div className="rounded-2xl bg-white border border-[#E4DFD5] p-7 flex flex-col justify-between gap-6 shadow-[0_8px_28px_rgba(24,24,27,0.04)]">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-[#F2EFE8] text-[#44403C] font-sans font-semibold text-xs mb-4">
+                  Project-based pricing
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#18181B] mb-1.5">
+                  01. Brand Starter
+                </h3>
+                <p className="font-sans text-sm text-[#57534E] mb-5">
+                  For businesses establishing their digital presence.
+                </p>
+                <ul className="space-y-2.5 pt-4 border-t border-[#ECE7DE]">
+                  {[
+                    'Brand and digital audit',
+                    'Website or landing page',
+                    'Basic SEO setup',
+                    'Social media foundation',
+                  ].map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-center gap-2.5 text-sm text-[#27272A]"
+                    >
+                      <Check className="w-4 h-4 text-[#0F5132] shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#FAF8F4] hover:bg-[#0F5132] text-[#18181B] hover:text-white border border-[#DED8CE] font-sans font-semibold text-xs sm:text-sm transition-colors"
+              >
+                <span>Request Starter Scope</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* 02. Growth Partnership */}
+            <div className="rounded-2xl bg-white border-2 border-[#0F5132]/30 p-7 flex flex-col justify-between gap-6 shadow-[0_14px_36px_rgba(15,81,50,0.08)]">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-[#0F5132]/12 text-[#0F5132] font-sans font-semibold text-xs mb-4">
+                  Monthly retainer
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#18181B] mb-1.5">
+                  02. Growth Partnership
+                </h3>
+                <p className="font-sans text-sm text-[#57534E] mb-5">
+                  For businesses seeking consistent marketing.
+                </p>
+                <ul className="space-y-2.5 pt-4 border-t border-[#ECE7DE]">
+                  {[
+                    'Monthly marketing strategy',
+                    'SEO or social media management',
+                    'Content and creative support',
+                    'Performance reporting',
+                  ].map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-center gap-2.5 text-sm text-[#27272A]"
+                    >
+                      <Check className="w-4 h-4 text-[#0F5132] shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#0F5132] hover:bg-[#146C43] text-white font-sans font-semibold text-xs sm:text-sm transition-colors"
+              >
+                <span>Start Growth Partnership</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            {/* 03. Performance & Scale */}
+            <div className="rounded-2xl bg-[#102A20] text-[#F9F7F2] border border-[#1D4636] p-7 flex flex-col justify-between gap-6 shadow-[0_18px_44px_rgba(16,42,32,0.18)]">
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full bg-[#E89B4C]/20 text-[#E89B4C] font-sans font-semibold text-xs mb-4">
+                  Full-scale operations
+                </span>
+                <h3 className="font-display font-bold text-xl text-[#F9F7F2] mb-1.5">
+                  03. Performance &amp; Scale
+                </h3>
+                <p className="font-sans text-sm text-[#C8DCD3] mb-5">
+                  For businesses ready to expand acquisition and marketing operations.
+                </p>
+                <ul className="space-y-2.5 pt-4 border-t border-white/10">
+                  {[
+                    'Paid advertising management',
+                    'Conversion optimization',
+                    'Marketing automation',
+                    'Advanced reporting',
+                  ].map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-center gap-2.5 text-sm text-[#F3F0E8]"
+                    >
+                      <Check className="w-4 h-4 text-[#E89B4C] shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#E89B4C] hover:bg-[#F0AA60] text-[#11151C] font-sans font-semibold text-xs sm:text-sm transition-colors"
+              >
+                <span>Plan Scale Operations</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
